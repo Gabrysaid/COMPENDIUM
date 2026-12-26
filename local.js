@@ -1,0 +1,70 @@
+// Guarda los datos de Rumbo en este dispositivo (localStorage).
+{
+  const K = 'rumbo-datos', oyen = new Set();
+  const lee = () => { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch { return {}; } };
+  let D = lee();
+  const avisa = () => oyen.forEach(f => f());
+  const guarda = N => { localStorage.setItem(K, JSON.stringify(N)); D = N; avisa(); };
+  const cambia = f => { const N = structuredClone(D); f(N); guarda(N); };
+  const META = { fromCache: false, hasPendingWrites: false };
+  const foto = (c, i) => { const x = D[c]?.[i]; return { id: i, exists: !!x, data: () => x && structuredClone(x), metadata: META }; };
+  const sus = f => { oyen.add(f); queueMicrotask(f); return () => oyen.delete(f); };
+  const doc = (c, i) => ({
+    id: i,
+    async set(o) { cambia(N => { (N[c] ??= {})[i] = o; }); },
+    async update(o) { if (!D[c]?.[i]) throw { code: 'invalid_argument' }; cambia(N => Object.assign(N[c][i], o)); },
+    async delete() { cambia(N => { if (N[c]) delete N[c][i]; }); },
+    onSnapshot: f => sus(() => f(foto(c, i))),
+  });
+  const coleccion = (c, campo, dir = 'asc', max = 1000) => ({
+    doc: i => doc(c, i || Date.now().toString(36) + Math.random().toString(36).slice(2, 8)),
+    orderBy: (k, d) => coleccion(c, k, d, max),
+    limit: n => coleccion(c, campo, dir, n),
+    onSnapshot: f => sus(() => {
+      const ids = Object.keys(D[c] || {});
+      if (campo) ids.sort((a, b) => (D[c][a][campo] - D[c][b][campo]) * (dir === 'desc' ? -1 : 1));
+      const docs = ids.slice(0, max).map(i => foto(c, i));
+      f({ docs, size: docs.length, empty: !docs.length, metadata: META });
+    }),
+  });
+  const db = { collection: c => coleccion(c), doc: p => doc(...p.split('/')) };
+  window.claude = { use: async n => (n === 'db' ? db : null) };
+  addEventListener('storage', e => { if (e.key === K) { D = lee(); avisa(); } });
+
+  // Copia de seguridad
+  const TABLAS = ['movimientos', 'config', 'habitos', 'rutinas', 'sesiones', 'comidas'];
+  const FECHA = /^\d{4}-\d\d-\d\d$/, obj = x => x && typeof x === 'object' && !Array.isArray(x), n = x => Number.isFinite(x);
+  const OK = {
+    movimientos: x => ['gasto', 'ingreso'].includes(x.tipo) && n(x.monto) && FECHA.test(x.dia),
+    config: x => Array.isArray(x.planes),
+    habitos: x => typeof x.nombre === 'string' && Array.isArray(x.dias) && Array.isArray(x.hechos) && x.hechos.every(d => FECHA.test(d)),
+    rutinas: x => typeof x.nombre === 'string' && Array.isArray(x.ejercicios),
+    sesiones: x => FECHA.test(x.dia) && n(x.min) && Array.isArray(x.ej) && x.ej.every(e => Array.isArray(e.sets)),
+    comidas: x => typeof x.nombre === 'string' && n(x.kcal) && FECHA.test(x.dia),
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    const $ = i => document.getElementById(i), di = t => { $('cp-nota').textContent = t; };
+    $('cp-guardar').onclick = () => {
+      const d = new Date(), a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'rumbo', version: 1, datos: D })], { type: 'application/json' }));
+      a.download = `rumbo-copia-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); di('Copia guardada en tus descargas.');
+    };
+    $('cp-abrir').onclick = () => $('cp-archivo').click();
+    $('cp-archivo').onchange = async e => {
+      const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      try {
+        const j = JSON.parse(await f.text()), N = {};
+        if (j?.app !== 'rumbo' || !obj(j.datos)) throw 0;
+        for (const t of TABLAS) if (j.datos[t] !== undefined) {
+          if (!obj(j.datos[t]) || !Object.values(j.datos[t]).every(x => obj(x) && OK[t](x))) throw 0;
+          N[t] = j.datos[t];
+        }
+        if (!confirm('Esto reemplaza todo lo que tienes ahora en Rumbo por lo que hay en la copia. ¿Continuar?')) return;
+        guarda(N); di('Copia restaurada.');
+      } catch { di('Ese archivo no es una copia válida de Rumbo. No se cambió nada.'); }
+    };
+  });
+  navigator.storage?.persist?.().catch(() => {});
+  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}

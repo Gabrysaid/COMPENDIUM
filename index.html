@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rumbo, tu día en una sola app</title>
+<meta name="description" content="App gratuita en español para llevar hábitos, ejercicio, comida y dinero. Se instala desde el navegador y guarda tus datos en tu celular.">
+<meta name="theme-color" content="#4fb3e8">
+<meta property="og:title" content="Rumbo"><meta property="og:description" content="Hábitos, ejercicio, comida y dinero en una sola app."><meta property="og:image" content="https://gabrysaid.github.io/RUMBO/icono-512.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf3fb);--sky:light-dark(#4fb3e8,#16425f);--soft:light-dark(#e8f4fb,#14263a);--or:light-dark(#ff7a1a,#ff8d3a)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(64px,13vw,132px)}h2{font-size:clamp(30px,5vw,46px)}h3{font-size:22px}p{margin:0;max-width:62ch}
+.band{padding:clamp(40px,6vw,80px) max(5vw,20px)}.in{max-width:1100px;margin:auto}
+a{color:inherit}:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border:0;border-radius:12px;font:600 18px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;background:var(--bg);color:var(--ink)}.pri{background:var(--or);color:#10223a}
+.hero{background:var(--sky);padding-bottom:0;overflow:hidden}.hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero p{font-size:22px;margin:18px 0 28px}.acc{display:flex;flex-wrap:wrap;gap:12px}.hero small{display:block;margin-top:16px;font-size:15px}
+.tel{background:#10223a;border-radius:44px 44px 0 0;padding:14px 14px 0;width:min(100%,340px);justify-self:center;align-self:end}
+.tel img{display:block;width:100%;height:auto;aspect-ratio:390/620;object-fit:cover;object-position:top;border-radius:32px 32px 0 0}
+.fun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:36px}
+.fun img{width:100%;height:auto;aspect-ratio:390/560;object-fit:cover;object-position:top;border-radius:20px;border:1px solid light-dark(#cfe3ef,#2b4259);display:block;margin-bottom:18px}
+.fun h3{margin-bottom:6px}.nota{font-size:14px;margin-top:20px;opacity:.8}
+.soft{background:var(--soft)}.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:40px;margin-top:30px}ol{padding-left:1.3em;margin:12px 0 0}li{margin-bottom:8px}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:32px 48px;margin-top:28px}
+footer{background:var(--sky)}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.acc .btn{flex:1 1 200px}.fun{grid-template-columns:1fr}.fun img{aspect-ratio:390/400}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+ <div><h1>Rumbo</h1><p>Tus hábitos, tu ejercicio, tu comida y tu dinero en una sola app.</p>
+  <div class="acc"><button class="btn pri" id="instalar" type="button">Instalar gratis</button><a class="btn" href="app.html">Probar sin instalar</a></div>
+  <small id="aviso" role="status">Sin cuenta y sin anuncios. Funciona sin internet.</small></div>
+ <div class="tel"><img src="capturas/hoy.png" width="780" height="1688" alt="Pantalla Hoy de Rumbo, con hábitos marcados y resumen del día"></div>
+</div></header>
+<main>
+<section class="band"><div class="in"><h2>Lo que haces cada día, a la vista</h2>
+ <div class="fun">
+  <div><img loading="lazy" src="capturas/habitos.png" width="780" height="1688" alt="Lista de hábitos con sus rachas"><h3>Rachas de hábitos</h3><p>Crea los tuyos y elige qué días tocan. Los días libres no rompen la racha.</p></div>
+  <div><img loading="lazy" src="capturas/ejercicio.png" width="780" height="1688" alt="Entrenamiento en curso con series y descanso"><h3>Rutinas de ejercicio</h3><p>Anota repeticiones y peso, con cronómetro de descanso entre series.</p></div>
+  <div><img loading="lazy" src="capturas/dinero.png" width="780" height="1688" alt="Dinero que queda en la semana"><h3>Dinero de la semana</h3><p>Mira cuánto te queda y cuánto puedes gastar por día.</p></div>
+ </div><p class="nota">También lleva un registro de comidas y calorías que anotas tú. Las capturas usan datos de ejemplo.</p></div></section>
+<section class="band soft" id="pasos"><div class="in"><h2>Cómo instalarla</h2><div class="pasos">
+ <div><h3>Android</h3><ol><li>Abre esta página en Chrome.</li><li>Toca Instalar gratis. Si no aparece nada, abre el menú de tres puntos y elige Agregar a la pantalla principal.</li><li>Confirma. El icono queda junto a tus demás apps.</li></ol></div>
+ <div><h3>iPhone</h3><ol><li>Abre esta página en Safari.</li><li>Toca Compartir.</li><li>Elige Agregar a inicio y confirma.</li></ol></div>
+ <div><h3>Computadora</h3><ol><li>Abre esta página en Chrome o Edge.</li><li>Toca Instalar gratis, o el icono de instalar en la barra de direcciones.</li></ol></div>
+</div></div></section>
+<section class="band"><div class="in"><h2>Tus datos se quedan contigo</h2><div class="dos">
+ <div><h3>Se guardan en tu dispositivo</h3><p>Rumbo no tiene servidor: nadie más recibe lo que anotas. Tampoco se pasan solos a otro celular.</p></div>
+ <div><h3>Haz copias de seguridad</h3><p>Si borras los datos del navegador, se borran también los de Rumbo. En la pantalla Hoy puedes guardar una copia y restaurarla cuando quieras.</p></div>
+</div></div></section>
+</main>
+<footer class="band"><div class="in"><p>Hecha por Gabrysaid. <a href="https://github.com/Gabrysaid/RUMBO">Ver el código en GitHub</a></p></div></footer>
+<script>
+{
+let ev=null;const b=document.getElementById('instalar'),a=document.getElementById('aviso');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
+addEventListener('appinstalled',()=>{a.textContent='Listo. Rumbo ya está con tus demás apps.'});
+b.onclick=async()=>{if(!ev){a.textContent='Sigue los pasos para tu dispositivo aquí abajo.';document.getElementById('pasos').scrollIntoView();return}const e=ev;ev=null;await e.prompt()};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
