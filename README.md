@@ -1,12 +1,14 @@
 # Rumbo
 
-App personal en español para llevar hábitos, enfoque, ejercicio, comida y dinero.
+App personal en español para llevar hábitos, diario, enfoque, ejercicio, comida y dinero.
 
 **Instalar:** https://gabrysaid.github.io/RUMBO/
 
 ## Qué hace
 
 - **Hábitos:** rachas con los días que tú elijas.
+- **Diario:** lo que piensas y sientes, con fecha, hora, ánimo y sentimientos.
+- **Análisis:** compara tu ánimo con tus hábitos, ejercicio y comida, sin IA y dentro del dispositivo.
 - **Enfoque:** temporizador pomodoro con descansos e historial.
 - **Ejercicio:** rutinas, series, peso y cronómetro de descanso.
 - **Comida:** registro de comidas y calorías.
