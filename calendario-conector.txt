@@ -1,0 +1,44 @@
+// Conector de Compendium con Google Calendar.
+// Vive en tu cuenta de Google. Quien tenga la liga puede ver tu calendario: no la compartas.
+// Solo lee tus calendarios y solo cambia los eventos que creó Compendium.
+function doPost(e) {
+  var candado = LockService.getScriptLock(), r = { ok: true, hechos: [], cals: [] };
+  try {
+    candado.waitLock(20000);
+    var p = JSON.parse(e.postData.contents);
+    (p.ops || []).slice(0, 300).forEach(function (o) {
+      if (!/^rumbo[0-9a-f]+$/.test(o.id)) return r.hechos.push('mal');
+      var ya = null;
+      try { ya = Calendar.Events.get('primary', o.id); } catch (x) { if (!/not found/i.test(x.message)) return r.hechos.push('luego'); }
+      try {
+        if (o.t === 'borra') { if (ya && ya.status !== 'cancelled') Calendar.Events.remove('primary', o.id); }
+        else if (ya) { for (var k in o.e) ya[k] = o.e[k]; Calendar.Events.update(ya, 'primary', o.id); }
+        else { o.e.id = o.id; o.e.reminders = { useDefault: true }; Calendar.Events.insert(o.e, 'primary'); }
+        r.hechos.push('ok');
+      } catch (x) { r.hechos.push(/limit|quota|internal|backend/i.test(x.message) ? 'luego' : 'mal'); }
+    });
+    var pag = '';
+    do {
+      var l = Calendar.CalendarList.list({ maxResults: 250, pageToken: pag || undefined });
+      (l.items || []).forEach(function (c) {
+        if (c.primary) r.correo = c.id;
+        if (!c.primary && (!c.selected || c.hidden || c.accessRole === 'freeBusyReader')) return;
+        try { r.cals.push({ id: c.id, items: eventos(c.id, p.min, p.max) }); } catch (x) { if (c.primary) throw x; }
+      });
+      pag = l.nextPageToken;
+    } while (pag);
+  } catch (x) { r = { ok: false, msg: String(x.message || x) }; }
+  finally { candado.releaseLock(); }
+  return ContentService.createTextOutput(JSON.stringify(r)).setMimeType(ContentService.MimeType.JSON);
+}
+function eventos(id, min, max) {
+  var o = [], pag = '';
+  do {
+    var q = { singleEvents: true, orderBy: 'startTime', maxResults: 2500, timeMin: min, timeMax: max, fields: 'nextPageToken,items(id,iCalUID,status,eventType,summary,location,colorId,htmlLink,start,end,attendees(self,responseStatus),extendedProperties)' };
+    if (pag) q.pageToken = pag;
+    var l = Calendar.Events.list(id, q);
+    o = o.concat(l.items || []); pag = l.nextPageToken;
+  } while (pag);
+  return o;
+}
+function doGet() { return ContentService.createTextOutput('El conector de Compendium está listo. Copia esta liga y pégala en tu app.'); }
