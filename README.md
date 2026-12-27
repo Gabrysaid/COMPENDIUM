@@ -12,6 +12,9 @@ App personal en español para llevar hábitos, diario, enfoque, ejercicio, comid
 - **Diario:** lo que hiciste en el día, con fecha, hora, actividades, ánimo y sentimientos.
 - **Análisis:** compara tu ánimo con tus hábitos, ejercicio y comida, sin IA y dentro del dispositivo.
 - **Enfoque:** temporizador pomodoro con descansos e historial.
+- **Calculadora:** científica, con historial.
+- **Convertidor:** 29 tipos de medidas.
+- **Nivel:** inclinación, ángulo de un borde y giro con los sensores del teléfono.
 - **Ejercicio:** rutinas, series, peso y cronómetro de descanso.
 - **Comida:** registro de comidas y calorías.
 - **Dinero:** cuánto te queda en la semana y cuánto puedes gastar por día, y el total por cuentas y deudas.
