@@ -4,7 +4,7 @@
   const PERM = ['https://www.googleapis.com/auth/calendar.readonly', 'https://www.googleapis.com/auth/calendar.events.owned'];
   const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const $ = i => document.getElementById(i), j = JSON.stringify, dos = n => String(n).padStart(2, '0');
-  // g.cuentas: una por correo. g.principal: la que recibe los eventos de Rumbo.
+  // g.cuentas: una por correo. g.principal: la que recibe los eventos de Shortcut.
   let g = lee(K, null), evs = lee(KE, {}), corre = false, otra = false, reloj = 0, aviso = '';
   if (g?.cid) { const { cid, correo = '', hora = 0, mapa = {}, borrar = [] } = g; g = { v: 2, principal: correo, cuentas: [{ cid, correo, tok: '', exp: 0, hora, mapa, borrar }] }; }
   if (!Array.isArray(g?.cuentas)) g = { v: 2, principal: '', cuentas: [] };
@@ -25,7 +25,7 @@
     if (!r.ok) { const e = await r.json().catch(() => null); throw { st: r.status, por: e?.error?.errors?.[0]?.reason || '', msg: e?.error?.message || '' }; }
     return r.status === 204 ? null : r.json();
   }
-  // Un evento de Google pasa a uno o varios días de Rumbo
+  // Un evento de Google pasa a uno o varios días de Shortcut
   function traduce(x, c, base) {
     if (!x.start || x.status === 'cancelled' || x.eventType === 'workingLocation' || x.attendees?.some(a => a.self && a.responseStatus === 'declined')) return [];
     const b = { titulo: x.summary || 'Sin título', nota: x.location || '', color: DE[x.colorId] ?? base, rep: '', dias: [], menos: [], hasta: '', ts: 0, g: x.htmlLink, u: (x.iCalUID || x.id) + (x.start.dateTime ? new Date(x.start.dateTime).getTime() : x.start.date) }, o = [];
@@ -48,7 +48,7 @@
   }
   async function sube(c) {
     const D = L.datos().eventos || {}, mia = c.correo === g.principal;
-    // Solo se borra en Google lo que borraste a mano en Rumbo, o la copia de una cuenta que ya no es la elegida
+    // Solo se borra en Google lo que borraste a mano en Shortcut, o la copia de una cuenta que ya no es la elegida
     for (const i of [...c.borrar]) {
       if ((!D[i] || !mia) && c.mapa[i]) { try { await api(c, `${API}/${idG(i)}`, { method: 'DELETE' }); } catch (e) { if (e.st !== 404 && e.st !== 410) throw e; } delete c.mapa[i]; }
       c.borrar = c.borrar.filter(x => x !== i); graba();
@@ -98,7 +98,7 @@
     for (const c of g.cuentas.filter(vale)) {
       try {
         const mal = await sube(c), o = await trae(c); if (!g.cuentas.includes(c)) continue;
-        evs[c.correo] = o; c.hora = Date.now(); if (mal) aviso = `Google no aceptó ${mal === 1 ? 'un evento' : mal + ' eventos'} de Rumbo.`;
+        evs[c.correo] = o; c.hora = Date.now(); if (mal) aviso = `Google no aceptó ${mal === 1 ? 'un evento' : mal + ' eventos'} de Shortcut.`;
         graba(); grabaEv();
       } catch (e) {
         if (!g.cuentas.includes(c)) continue;
@@ -132,7 +132,7 @@
       clientes[cid] ??= google.accounts.oauth2.initTokenClient({
         client_id: cid, scope: PERM.join(' '),
         callback: r => { if (r.error || !google.accounts.oauth2.hasGrantedAllScopes(r, ...PERM)) { aviso = 'No diste todos los permisos del calendario. Intenta otra vez y marca las casillas.'; return pinta(); } recibe(cid, r); },
-        error_callback: e => { aviso = e?.type === 'popup_failed_to_open' ? 'Tu teléfono bloqueó la ventana de Google. Abre Rumbo desde Chrome, conecta ahí y vuelve.' : 'Se cerró la ventana de Google antes de terminar.'; pinta(); },
+        error_callback: e => { aviso = e?.type === 'popup_failed_to_open' ? 'Tu teléfono bloqueó la ventana de Google. Abre Shortcut desde Chrome, conecta ahí y vuelve.' : 'Se cerró la ventana de Google antes de terminar.'; pinta(); },
       });
       clientes[cid].requestAccessToken(correo ? { prompt: '', login_hint: correo } : { prompt: 'select_account' });
     } catch { aviso = 'No pude abrir Google. Revisa tu internet e intenta otra vez.'; pinta(); }
@@ -169,7 +169,7 @@
     $('gc-bs').addEventListener('click', e => { const b = e.target.closest('[data-gy]'); if (!b) return; aviso = ''; const c = g.cuentas[b.dataset.gy]; c && b.dataset.gy !== '' ? permiso(c.cid, c.correo) : sincroniza(); });
     $('gc-ctas').addEventListener('click', e => {
       const c = g.cuentas[e.target.closest('[data-go]')?.dataset.go]; if (!c) return;
-      if (!confirm(`Los eventos de ${c.correo || 'esta cuenta'} dejarán de verse en Rumbo. En Google no se borra nada. ¿Quitar?`)) return;
+      if (!confirm(`Los eventos de ${c.correo || 'esta cuenta'} dejarán de verse en Shortcut. En Google no se borra nada. ¿Quitar?`)) return;
       if (vale(c)) try { google.accounts.oauth2.revoke(c.tok, () => {}); } catch {}
       g.cuentas = g.cuentas.filter(x => x !== c); delete evs[c.correo]; if (g.principal === c.correo) g.principal = g.cuentas[0]?.correo || '';
       aviso = ''; graba(); grabaEv(); pinta(); window.RUMBO_CAL.pinta(); programa();

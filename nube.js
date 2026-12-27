@@ -96,7 +96,7 @@
       b.disabled = false;
     });
     $('nb-ya').onclick = sincroniza;
-    $('nb-off').onclick = () => { if (!confirm('Rumbo dejará de guardar en la nube. Tus datos se quedan en este dispositivo y en GitHub. ¿Desconectar?')) return; n = null; clearTimeout(reloj); localStorage.removeItem(K); localStorage.removeItem(KB); pinta(); };
+    $('nb-off').onclick = () => { if (!confirm('Shortcut dejará de guardar en la nube. Tus datos se quedan en este dispositivo y en GitHub. ¿Desconectar?')) return; n = null; clearTimeout(reloj); localStorage.removeItem(K); localStorage.removeItem(KB); pinta(); };
     sincroniza();
   });
   L.alCambiar(programa);

@@ -1,7 +1,7 @@
 {
   "id": "./app.html",
-  "name": "Rumbo",
-  "short_name": "Rumbo",
+  "name": "Shortcut",
+  "short_name": "Shortcut",
   "description": "Hábitos, diario, enfoque, ejercicio, comida y dinero en una sola app.",
   "lang": "es",
   "start_url": "./app.html",

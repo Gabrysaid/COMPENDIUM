@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rumbo, tu día en una sola app</title>
+<title>Shortcut, tu día en una sola app</title>
 <meta name="description" content="App gratuita en español para llevar hábitos, diario, enfoque, ejercicio, comida y dinero. Se instala desde el navegador y guarda tus datos en tu celular.">
 <meta name="theme-color" content="#140b22">
-<meta property="og:title" content="Rumbo"><meta property="og:description" content="Hábitos, ejercicio, comida y dinero en una sola app."><meta property="og:image" content="https://gabrysaid.github.io/RUMBO/rumbo-512.png">
+<meta property="og:title" content="Shortcut"><meta property="og:description" content="Hábitos, ejercicio, comida y dinero en una sola app."><meta property="og:image" content="https://gabrysaid.github.io/RUMBO/rumbo-512.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="rumbo-192.png"><link rel="apple-touch-icon" href="rumbo-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
@@ -33,10 +33,10 @@ footer{border-top:var(--borde)}.btn.pri{font-family:var(--ft);font-weight:700;bo
 </head>
 <body>
 <header class="band hero"><picture><source media="(prefers-color-scheme:dark)" srcset="escena-oscura.png"><img class="pai" src="escena-clara.png" width="360" height="190" alt=""></picture><div class="in">
- <div><h1>Rumbo</h1><p>Tus hábitos, tu ejercicio, tu comida y tu dinero en una sola app.</p>
+ <div><h1>Shortcut</h1><p>Tus hábitos, tu ejercicio, tu comida y tu dinero en una sola app.</p>
   <div class="acc"><button class="btn pri" id="instalar" type="button">Instalar gratis</button><a class="btn" href="app.html">Probar sin instalar</a></div>
   <small id="aviso" role="status">Sin cuenta y sin anuncios. Funciona sin internet.</small></div>
- <div class="tel"><picture><source media="(prefers-color-scheme:dark)" srcset="capturas/hoy-oscuro.png"><img src="capturas/hoy.png" width="780" height="1688" alt="Pantalla Hoy de Rumbo, con hábitos marcados y resumen del día"></picture></div>
+ <div class="tel"><picture><source media="(prefers-color-scheme:dark)" srcset="capturas/hoy-oscuro.png"><img src="capturas/hoy.png" width="780" height="1688" alt="Pantalla Hoy de Shortcut, con hábitos marcados y resumen del día"></picture></div>
 </div></header>
 <main>
 <section class="band"><div class="in"><h2>Lo que haces cada día, a la vista</h2>
@@ -51,8 +51,8 @@ footer{border-top:var(--borde)}.btn.pri{font-family:var(--ft);font-weight:700;bo
  <div><h3>Computadora</h3><ol><li>Abre esta página en Chrome o Edge.</li><li>Toca Instalar gratis, o el icono de instalar en la barra de direcciones.</li></ol></div>
 </div></div></section>
 <section class="band"><div class="in"><h2>Tus datos se quedan contigo</h2><div class="dos">
- <div><h3>Se guardan en tu dispositivo</h3><p>Rumbo no tiene servidor: nadie más recibe lo que anotas, a menos que tú conectes tu propia nube.</p></div>
- <div><h3>Haz copias de seguridad</h3><p>Si borras los datos del navegador, se borran también los de Rumbo. En la pantalla Hoy puedes guardar una copia, o conectar tu propio repositorio privado de GitHub para que se guarde sola.</p></div>
+ <div><h3>Se guardan en tu dispositivo</h3><p>Shortcut no tiene servidor: nadie más recibe lo que anotas, a menos que tú conectes tu propia nube.</p></div>
+ <div><h3>Haz copias de seguridad</h3><p>Si borras los datos del navegador, se borran también los de Shortcut. En la pantalla Hoy puedes guardar una copia, o conectar tu propio repositorio privado de GitHub para que se guarde sola.</p></div>
 </div></div></section>
 </main>
 <footer class="band"><div class="in"><p>Hecha por Gabrysaid. <a href="https://github.com/Gabrysaid/RUMBO">Ver el código en GitHub</a></p></div></footer>
@@ -60,7 +60,7 @@ footer{border-top:var(--borde)}.btn.pri{font-family:var(--ft);font-weight:700;bo
 {
 let ev=null;const b=document.getElementById('instalar'),a=document.getElementById('aviso');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
-addEventListener('appinstalled',()=>{a.textContent='Listo. Rumbo ya está con tus demás apps.'});
+addEventListener('appinstalled',()=>{a.textContent='Listo. Shortcut ya está con tus demás apps.'});
 b.onclick=async()=>{if(!ev){a.textContent='Sigue los pasos para tu dispositivo aquí abajo.';document.getElementById('pasos').scrollIntoView();return}const e=ev;ev=null;await e.prompt()};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

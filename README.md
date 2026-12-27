@@ -1,4 +1,4 @@
-# Rumbo
+# Shortcut
 
 App personal en español para llevar hábitos, diario, enfoque, ejercicio, comida y dinero.
 
