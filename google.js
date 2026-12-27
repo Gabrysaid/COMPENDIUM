@@ -67,6 +67,7 @@
       const q = new URLSearchParams({ singleEvents: 'true', orderBy: 'startTime', maxResults: '2500', timeMin: new Date(suma(h, -60) + 'T00:00:00').toISOString(), timeMax: new Date(suma(h, 365) + 'T00:00:00').toISOString() });
       if (p) q.set('pageToken', p);
       const r = await api(API + '?' + q);
+      if (g && /^\S+@\S+$/.test(r.summary || '')) g.correo = r.summary;
       for (const x of r.items || []) if (!x.extendedProperties?.private?.rumbo) o.push(...traduce(x));
       p = r.nextPageToken;
     } while (p);
@@ -108,7 +109,7 @@
     });
   }
   async function permiso(id) {
-    try { await libreria(); prepara(id); cliente.requestAccessToken(); }
+    try { await libreria(); prepara(id); cliente.requestAccessToken(g?.correo ? { prompt: '', login_hint: g.correo } : { prompt: 'select_account' }); }
     catch { aviso = 'No pude abrir Google. Revisa tu internet e intenta otra vez.'; pinta(); }
   }
   function pinta(t) {
@@ -116,7 +117,7 @@
     $('gc-fila').hidden = !g; $('gc-pasos').hidden = !!g; $('gc-si').hidden = !g; $('ev-g').hidden = !!g;
     const h = g?.hora ? new Date(g.hora).toLocaleString('es-MX', { ...(dia(new Date(g.hora)) === dia(new Date()) ? {} : { day: 'numeric', month: 'short' }), hour: 'numeric', minute: '2-digit', hour12: true }) : '';
     $('gc-hora').textContent = t || aviso || (h ? vale() ? `Google al día: ${h}` : `Toca Actualizar para ver lo nuevo de Google. Última vez: ${h}` : 'Google conectado. Toca Actualizar.');
-    $('gc-nota').textContent = g ? '' : aviso; $('gc-ya').disabled = corre;
+    $('gc-nota').textContent = g ? '' : aviso; $('gc-cta').textContent = g?.correo ? `Conectado con ${g.correo}` : ''; $('gc-ya').disabled = corre;
   }
   window.RUMBO_GOOGLE = { de: d => g ? evs.filter(e => e.dia === d) : [], busca: i => evs.find(e => e.id === i), borra: i => { if (g && g.mapa[i]) { g.borrar.push(i); graba(); programa(); } } };
   document.addEventListener('DOMContentLoaded', () => {
