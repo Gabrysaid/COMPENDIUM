@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rumbo</title>
 <meta name="theme-color" content="#0a1d27">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="aura-192.png"><link rel="apple-touch-icon" href="aura-192.png">
 <script src="local.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
 <script>try{const m=localStorage.getItem("rumbo-modo");if(m)document.documentElement.dataset.modo=m}catch{}</script>
@@ -559,7 +559,7 @@ const pGraba=()=>graba('rumbo-pomo',P),pQueda=()=>P.fin?Math.max(0,P.fin-Date.no
 async function pLuz(on){try{if(on&&!luz&&!document.hidden){luz=await navigator.wakeLock?.request('screen')??null;luz?.addEventListener('release',()=>luz=null)}else if(!on){const l=luz;luz=null;await l?.release()}}catch{luz=null}}
 function pSuena(){if(!pSon||!actx)return;try{[0,.35,.7].forEach((t,i)=>{const o=actx.createOscillator(),g=actx.createGain(),a=actx.currentTime+t;o.frequency.value=[660,784,988][i];g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.35,a+.03);g.gain.exponentialRampToValueAtTime(.001,a+.6);o.connect(g).connect(actx.destination);o.start(a);o.stop(a+.65)})}catch{}}
 async function pAvisa(t){try{navigator.vibrate?.([200,100,200])}catch{}
- if(window.RUMBO_LOCAL&&document.hidden&&'Notification' in window&&Notification.permission==='granted')try{(await navigator.serviceWorker.ready).showNotification('Rumbo',{body:t,icon:'icono-192.png',tag:'pomodoro'})}catch{}}
+ if(window.RUMBO_LOCAL&&document.hidden&&'Notification' in window&&Notification.permission==='granted')try{(await navigator.serviceWorker.ready).showNotification('Rumbo',{body:t,icon:'aura-192.png',tag:'pomodoro'})}catch{}}
 async function pGuarda(){if(pSube||!db||!carg.enfoques)return;pSube=true;try{while(pPend.length){const{id,...o}=pPend[0];await col('enfoques').doc(id).set(o);pPend.shift();graba('rumbo-pomo-pend',pPend)}}catch{toast('Ese pomodoro se guardará cuando vuelva la conexión.')}pSube=false}
 function pSigue(hecho){const f=P.fase,t=P.fin;let m;
  if(f==='foco'){let r=P.ronda;if(hecho){pPend.push({id:'p'+t,tarea:P.tarea,min:P.min,dia:iso(new Date(t)),ts:t});graba('rumbo-pomo-pend',pPend);r++;pGuarda()}
