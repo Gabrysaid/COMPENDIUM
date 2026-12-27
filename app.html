@@ -214,6 +214,10 @@ main,body{position:relative}#cf-abre{position:absolute;top:max(14px,env(safe-are
 .ltc{display:flex;flex-wrap:wrap;gap:10px}.ltc button,.lto{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;border:2px solid var(--cb)}.ltc [aria-pressed=true],.lto.si{outline:3px solid var(--ink);outline-offset:2px}.lto{position:relative;display:grid;place-items:center;font-size:13px;cursor:pointer;width:auto;min-width:46px;padding:0 10px;border-radius:23px}.lto input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 #lt-g{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;overflow:hidden}#lt-cv{display:block;width:100%;height:100%}#lt-ctl{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .2s}#lt-ctl.ve{opacity:1;pointer-events:auto}#lt-ctl button{background:#120a24;color:#fff;border:1px solid #fff;min-height:50px;padding:8px 24px}
 @media(max-height:620px){.ltp{position:static;width:min(100%,420px)}}
+.cft{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}#cf .cft .cfi{flex-direction:column;justify-content:center;gap:6px;min-height:88px;margin:0;font-size:15px;text-align:center;position:relative}.cft .cfi svg{width:28px;height:28px}.cft .cfi small{position:absolute;top:8px;right:10px;margin:0;font-size:13px;color:var(--or)}
+#bj-como,#bj-d{color:var(--mute)}#bj-como{margin:0 0 14px}.bjd{width:min(78vw,42dvh,360px)}.bjd text{fill:var(--ink);font-weight:700;font-size:17px;text-anchor:middle}.bjd text.p{font-size:10px;fill:var(--mute)}.bjd text.n{fill:#ff5fb0;font-size:21px}.bjd .t{fill:var(--ink)}.bjd .nn{fill:#ff5fb0}.bjd .ns{fill:var(--mute)}.bjd .bc{fill:var(--bg)}.bjd .mk{fill:light-dark(#0a8f4f,#5dfaa0)}#bj-s,#bj-d{text-align:center;min-height:26px;margin-top:6px}#bj-s{font-weight:600;font-size:18px}#bj-d{margin-bottom:14px}
+.ntb{display:flex;gap:10px;align-items:center;margin-bottom:14px}#nt-b{flex:1;min-width:0;min-height:50px;border:1.5px solid var(--cb);border-radius:16px;padding:8px 16px;background:var(--campo);color:var(--ink)}#nt-g{margin-left:auto;color:var(--mute);font-size:14px}.nt{display:grid;gap:4px;width:100%;text-align:start;background:var(--soft);border:var(--borde);border-radius:14px;padding:14px;margin-bottom:10px;font-weight:400}.nt b,.nt span{overflow-wrap:anywhere}.nt span{color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nt small{color:var(--mute);font-size:13px}.nt svg{width:16px;height:16px;fill:none;stroke:var(--or);stroke-width:2;margin-right:6px;vertical-align:-2px}
+#nt-t{width:100%;border:0;background:none;color:var(--ink);font-size:24px;font-weight:700;padding:4px 0;min-height:48px}#nt-x{width:100%;resize:none;overflow:hidden;border:1.5px solid var(--cb);border-radius:16px;padding:14px;background:var(--campo);color:var(--ink);line-height:1.55;margin:8px 0 14px}
 </style>
 </head>
 <body>
@@ -412,6 +416,14 @@ const d=window.claude?.hot?.data;if(!d||!Object.keys(d).length)abre();
   <fieldset><legend>Color de fondo</legend><div class="ltc" id="lt-cf"></div></fieldset></div></details>
  <details class="cfs"><summary>Audio<small id="lt-an">Sin audio</small></summary><div class="cfb"><p style="color:var(--mute);margin-bottom:12px">Se repite mientras se muestra el letrero. No se sube a ningún lado y se elige otra vez al volver a abrir Rumbo.</p><div class="act"><button type="button" id="lt-au">Elegir audio</button><button type="button" id="lt-aq" hidden>Quitar</button></div><input type="file" id="lt-af" accept="audio/*" hidden></div></details></div></section>
 <dialog id="lt-g" aria-label="Letrero en pantalla completa"><canvas id="lt-cv"></canvas><div id="lt-ctl"><button type="button" id="lt-pau">Pausar</button><button type="button" id="lt-x">Salir</button></div></dialog>
+<section class="v tool" id="v-brujula" hidden><div class="in"><h1>Brújula</h1>
+ <p id="bj-como">Pon el teléfono acostado y lejos de metales o imanes.</p>
+ <div class="nvd bjd"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle class="a" r="96"/><g id="bj-r"></g><path class="t" d="M0-99l-7-1 7 14 7-14z"/></svg></div>
+ <p class="nvn"><b id="bj-n">–</b></p><p id="bj-s" role="status"></p><p id="bj-d"></p>
+ <div class="act"><button type="button" class="pri" id="bj-f" disabled>Fijar esta dirección</button><button type="button" id="bj-q" hidden>Quitar</button></div><button type="button" class="pri" id="bj-p" hidden>Activar brújula</button></div></section>
+<section class="v tool" id="v-notas" hidden><div class="in"><h1>Notas</h1>
+ <div id="nt-l"><div class="ntb"><input id="nt-b" type="search" autocomplete="off" placeholder="Buscar" aria-label="Buscar en tus notas"><button type="button" class="pri" id="nt-n">Nueva</button></div><div id="nt-ls"></div></div>
+ <div id="nt-e" hidden><div class="ntb"><button type="button" id="nt-v">‹ Notas</button><span id="nt-g" role="status"></span></div><input id="nt-t" type="text" maxlength="120" autocomplete="off" placeholder="Título" aria-label="Título"><textarea id="nt-x" rows="12" maxlength="20000" placeholder="Escribe aquí" aria-label="Nota"></textarea><div class="act"><button type="button" id="nt-f" aria-pressed="false">Fijar arriba</button><button type="button" id="nt-c">Copiar</button><button type="button" id="nt-d">Borrar</button></div></div></div></section>
 <dialog id="ev"><form id="ev-form" class="f" novalidate><h2 id="ev-t">Nuevo evento</h2>
   <div><label class="lb" for="ev-tit">Título</label><input id="ev-tit" type="text" maxlength="80" autocomplete="off" placeholder="Ej. Clase de control"></div>
   <div><label class="lb" for="ev-dia">Día</label><input id="ev-dia" type="date"></div>
@@ -426,11 +438,15 @@ const d=window.claude?.hot?.data;if(!d||!Object.keys(d).length)abre();
   <div class="act" id="ev-mas" hidden><a id="ev-g" target="_blank" rel="noopener">Agregar a Google Calendar</a><button type="button" id="ev-solo">Quitar solo este día</button><button type="button" id="ev-del">Borrar</button></div></form></dialog>
 <button type="button" id="cf-abre" aria-label="Ver más" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <dialog id="cf" aria-labelledby="cf-t"><div class="row"><h2 id="cf-t">Ver más</h2><button type="button" id="cf-x" aria-label="Cerrar">✕</button></div>
- <button type="button" class="cfi" data-ir="enfoque"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>Pomodoro</span><small id="cf-p"></small></button>
- <button type="button" class="cfi" data-ir="calculadora"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span>Calculadora</span></button>
- <button type="button" class="cfi" data-ir="unidades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg><span>Convertidor de medidas</span></button>
- <button type="button" class="cfi" data-ir="nivel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="3"/><path d="M9 7v10M15 7v10"/><circle cx="12" cy="12" r="1.5"/></svg><span>Nivel e inclinómetro</span></button>
- <button type="button" class="cfi" data-ir="letrero"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10v4M6 12h3M9 10v4M13 10v4h3M19 10v4"/></svg><span>Letrero LED</span></button>
+ <div class="cft">
+  <button type="button" class="cfi" data-ir="notas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM9 9h6M9 13h6M9 17h3"/></svg><span>Notas</span></button>
+  <button type="button" class="cfi" data-ir="enfoque"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>Pomodoro</span><small id="cf-p"></small></button>
+  <button type="button" class="cfi" data-ir="calculadora"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span>Calculadora</span></button>
+  <button type="button" class="cfi" data-ir="unidades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg><span>Convertidor</span></button>
+  <button type="button" class="cfi" data-ir="nivel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="3"/><path d="M9 7v10M15 7v10"/><circle cx="12" cy="12" r="1.5"/></svg><span>Nivel</span></button>
+  <button type="button" class="cfi" data-ir="brujula"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Brújula</span></button>
+  <button type="button" class="cfi" data-ir="letrero"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10v4M6 12h3M9 10v4M13 10v4h3M19 10v4"/></svg><span>Letrero LED</span></button>
+ </div>
  <details class="cfg" id="cf-conf"><summary class="cfi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>Configuración</span></summary><div class="cfn">
  <details class="cfs"><summary>Apariencia<small id="cf-m"></small></summary><div class="cfb"><div class="tabs" id="modo"></div></div></details>
  <details class="cfs" id="cf-g"><summary>Google Calendar<small id="cf-gs"></small></summary><div class="cfb">
@@ -597,19 +613,19 @@ function pintaGraf(){const H=hoy(),u=[6,5,4,3,2,1,0].map(i=>{const d=add(H,-i);r
  html('h-graf',u.map(({d,p})=>{const n=p===null?0:Math.round(p*100);return`<div class="${d===H?'h':''}" role="img" aria-label="${cuando(d)}: ${p===null?'sin hábitos':n+'%'}"><span>${p===null?'–':n+'%'}</span><div class="t"><i style="height:${Math.round(n/10)*10||(n?10:0)}%"></i></div><b>${d===H?'Hoy':DL[dsem(d)]}</b></div>`}).join(''))}
 
 // ---- Compartido
-const V=['hoy','habitos','diario','analisis','enfoque','ejercicio','comida','dinero','cuentas','calendario','calculadora','unidades','nivel','letrero'],DL=[...'LMMJVSD'],DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const V=['hoy','habitos','diario','analisis','enfoque','ejercicio','comida','dinero','cuentas','calendario','calculadora','unidades','nivel','letrero','brujula','notas'],DL=[...'LMMJVSD'],DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const dsem=s=>(dt(s).getDay()+6)%7,col=c=>db.collection(c),pl=(n,a,b)=>`${n.toLocaleString('es-MX')} ${n===1?a:b}`;
 const cuando=d=>d===hoy()?'Hoy':d===add(hoy(),-1)?'Ayer':corto(d);
 const lee=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},graba=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const D={habitos:[],rutinas:[],sesiones:[],comidas:[],enfoques:[],diario:[],racha:[],cuentas:[],eventos:[]},carg={};
-const TODO=['movimientos','config','habitos','rutinas','sesiones','comidas','enfoques','diario','racha','cuentas','eventos'];
+const D={habitos:[],rutinas:[],sesiones:[],comidas:[],enfoques:[],diario:[],racha:[],cuentas:[],eventos:[],notas:[]},carg={};
+const TODO=['movimientos','config','habitos','rutinas','sesiones','comidas','enfoques','diario','racha','cuentas','eventos','notas'];
 let vista='hoy';
 // Cambia el HTML solo si es distinto y devuelve el foco
 function html(id,s){const e=$(id);if(e._s===s)return;const f=e.contains(document.activeElement)&&document.activeElement.id;e.innerHTML=e._s=s;if(f)$(f)?.focus()}
 function ver(v){if(!V.includes(v))v='hoy';if(v!==vista)scrollTo(0,0);vista=v;V.forEach(x=>$('v-'+x).hidden=x!==v);
  if(v==='analisis'&&TODO.every(c=>carg[c])){if(new Set(D.diario.map(x=>x.dia)).size>=8){graba('rumbo-analisis',Date.now());$('h-ana').hidden=true}pintaAna()}
  if(v==='calendario'&&carg.eventos){qBaja=true;pintaCal()}
- nivelVe(v==='nivel');letreroVe(v==='letrero');
+ nivelVe(v==='nivel');letreroVe(v==='letrero');brujulaVe(v==='brujula');if(v!=='notas')oCierra();
  const na=v==='analisis'?'diario':v==='cuentas'?'dinero':v;
  document.querySelectorAll('#nav button').forEach(b=>b.dataset.ir===na?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));centra(true)}
 // La barra se desliza con el dedo; la sección activa queda a la vista
@@ -1103,6 +1119,41 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 $('lt-ya').onclick=tEntra;$('lt-x').onclick=tSale;$('lt-pau').onclick=()=>{tPau=!tPau;$('lt-pau').textContent=tPau?'Seguir':'Pausar';tAud&&(tPau?tAud.pause():tAud.play().catch(()=>{}));tBarra()};$('lt-cv').addEventListener('click',tBarra);
 document.fonts?.load?.('700 40px "Chakra Petch"').then(()=>tMem.clear()).catch(()=>{});tUI();
 
+// ---- Brújula
+const BP=['Norte','Noreste','Este','Sureste','Sur','Suroeste','Oeste','Noroeste'],BC=['N','NE','E','SE','S','SO','O','NO'];
+let bH=null,bOn=false,bT=0,bRaf=0,bFija=null,bPed=false,bLuz=null;
+$('bj-r').innerHTML=Array.from({length:72},(_,i)=>`<path class="${i%9?'c':'m'}" d="M0-94V${i%9?i%2?-89:-86:-82}" transform="rotate(${i*5})"/>`).join('')+BC.map((l,i)=>`<g transform="rotate(${i*45})"><text class="${i?i%2?'p':'':'n'}" y="${i%2?-66:-62}">${l}</text></g>`).join('')+'<path class="nn" d="M0-46L9 0H-9z"/><path class="ns" d="M0 46L9 0H-9z"/><circle class="bc" r="4"/><path id="bj-m" class="mk" d="M0-96L-7-108H7z" style="display:none"/>';
+const b360=x=>(x%360+360)%360;
+// Dirección a la que apunta la parte de arriba del teléfono, o la cámara si está parado
+function bRumbo(e){if(Number.isFinite(e.webkitCompassHeading))return e.webkitCompassHeading>=0?e.webkitCompassHeading:null;if(e.alpha===null||!e.absolute)return null;const r=Math.PI/180,a=e.alpha*r,b=(e.beta||0)*r,g=(e.gamma||0)*r;if(Math.abs(Math.cos(b))>.42)return b360(-e.alpha+(Math.cos(b)<0?180:0));return b360(Math.atan2(-(Math.cos(a)*Math.sin(g)+Math.sin(a)*Math.sin(b)*Math.cos(g)),-(Math.sin(a)*Math.sin(g)-Math.cos(a)*Math.sin(b)*Math.cos(g)))/r)}
+function bLee(e){let h=bRumbo(e);if(h===null)return;h=b360(h+(screen.orientation?.angle||0));if(bH===null){bH=h;$('bj-p').hidden=true}else bH=b360(bH+nVuelta(h-bH)*.2);if(!bRaf)bRaf=requestAnimationFrame(()=>{bRaf=0;bPinta()})}
+function bPinta(){if(vista!=='brujula')return;$('bj-f').disabled=bH===null;$('bj-q').hidden=bFija===null;$('bj-f').textContent=bFija===null?'Fijar esta dirección':'Fijar otra vez';if(bH===null){$('bj-n').textContent='–';return}
+ const g=Math.round(bH)%360;$('bj-r').setAttribute('transform',`rotate(${(-bH).toFixed(1)})`);$('bj-n').textContent=g+'°';$('bj-s').textContent=BP[Math.round(bH/45)%8];const m=$('bj-m');m.style.display=bFija===null?'none':'';
+ if(bFija===null)$('bj-d').textContent='Norte magnético';else{m.setAttribute('transform',`rotate(${bFija.toFixed(1)})`);const d=Math.round(nVuelta(bFija-bH));$('bj-d').textContent=Math.abs(d)<=2?`Vas directo a ${Math.round(bFija)%360}°`:`Gira ${Math.abs(d)}° a la ${d>0?'derecha':'izquierda'} para llegar a ${Math.round(bFija)%360}°`}}
+function bPon(){if(bOn)return;bOn=true;addEventListener('deviceorientationabsolute',bLee);addEventListener('deviceorientation',bLee);bT=setTimeout(()=>{if(!bOn||bH!==null)return;const p=typeof DeviceOrientationEvent!=='undefined'&&!!DeviceOrientationEvent.requestPermission&&!bPed;$('bj-p').hidden=!p;$('bj-s').textContent=p?'Falta permiso para usar la brújula.':'No recibo la brújula. Ábrela en tu teléfono; algunos modelos no traen este sensor.'},1500);navigator.wakeLock?.request('screen').then(l=>{bOn?bLuz=l:l.release()}).catch(()=>{})}
+function bQuita(){if(!bOn)return;bOn=false;clearTimeout(bT);removeEventListener('deviceorientationabsolute',bLee);removeEventListener('deviceorientation',bLee);bLuz?.release().catch(()=>{});bLuz=null;bH=null}
+function brujulaVe(si){if(!si)return bQuita();if(!bOn)$('bj-s').textContent='';bPinta();bPon()}
+$('bj-p').onclick=async()=>{try{if(await DeviceOrientationEvent.requestPermission(true)!=='granted')throw 0;bPed=true;$('bj-p').hidden=true;bQuita();brujulaVe(true)}catch{$('bj-s').textContent='Sin permiso no puedo medir. Actívalo en los ajustes del navegador.'}};
+$('bj-f').onclick=()=>{if(bH!==null){bFija=bH;bPinta()}};$('bj-q').onclick=()=>{bFija=null;bPinta()};
+document.addEventListener('visibilitychange',()=>{if(vista==='brujula')brujulaVe(!document.hidden)});
+// ---- Notas: se guardan solas mientras escribes
+let oE=null,oT=0,oSucia=false,oCola=Promise.resolve();
+const oLee=()=>({titulo:$('nt-t').value.trim(),texto:$('nt-x').value,fija:$('nt-f').getAttribute('aria-pressed')==='true'});
+function pintaNot(){const q=sinA($('nt-b').value.trim()),l=D.notas.filter(n=>!q||sinA(n.titulo+' '+n.texto).includes(q)).sort((a,b)=>b.fija-a.fija||b.mod-a.mod);
+ html('nt-ls',l.map(n=>{const li=n.texto.trim().split('\n').filter(x=>x.trim()),t=n.titulo||li[0]||'Sin título',r=(n.titulo?li:li.slice(1)).join(' ').slice(0,120);return`<button type="button" class="nt" data-nt="${esc(n.id)}"><b>${n.fija?'<svg viewBox="0 0 24 24" role="img" aria-label="Fijada"><path d="M8 3h8l-1 7 3 3v2H6v-2l3-3zM12 15v6"/></svg>':''}${esc(t.slice(0,90))}</b>${r?`<span>${esc(r)}</span>`:''}<small>${cuando(iso(new Date(n.mod)))}, ${h12(hm(new Date(n.mod).getHours()*60+new Date(n.mod).getMinutes()))}</small></button>`}).join('')||`<p class="em">${q?'Ninguna nota dice eso.':'Aún no tienes notas. Toca Nueva para escribir la primera.'}</p>`)}
+function oGuarda(){clearTimeout(oT);if(!oSucia||!oE)return oCola;oSucia=false;const id=oE.id,o=oLee(),ts=oE.ts;if(!o.titulo&&!o.texto.trim()){if(D.notas.some(n=>n.id===id))oCola=oCola.then(()=>col('notas').doc(id).delete()).catch(()=>{});return oCola}
+ return oCola=oCola.then(async()=>{await col('notas').doc(id).set({...o,ts,mod:Date.now()});if(oE?.id===id&&!oSucia)$('nt-g').textContent='Guardada'}).catch(()=>{if(oE?.id===id){oSucia=true;$('nt-g').textContent='No se guardó';oT=setTimeout(oGuarda,4000)}else toast('Una nota no se guardó.')})}
+const oCambio=()=>{oSucia=true;$('nt-g').textContent='Guardando…';clearTimeout(oT);oT=setTimeout(oGuarda,600);oAlto()};
+const oAlto=()=>{const x=$('nt-x'),y=scrollY;x.style.height='auto';x.style.height=Math.max(260,x.scrollHeight+4)+'px';scrollTo(0,y)};
+function oAbre(n){if(!listo('notas'))return;oE={id:n?.id||col('notas').doc().id,ts:n?.ts||Date.now()};oSucia=false;$('nt-t').value=n?.titulo||'';$('nt-x').value=n?.texto||'';$('nt-f').setAttribute('aria-pressed',!!n?.fija);$('nt-f').textContent=n?.fija?'Quitar de arriba':'Fijar arriba';$('nt-g').textContent='';$('nt-l').hidden=true;$('nt-e').hidden=false;scrollTo(0,0);oAlto();if(!n)$('nt-x').focus()}
+function oCierra(){if(!oE)return;oGuarda();oE=null;$('nt-e').hidden=true;$('nt-l').hidden=false;if(carg.notas)pintaNot()}
+$('nt-n').onclick=()=>oAbre();$('nt-v').onclick=oCierra;$('nt-b').addEventListener('input',()=>carg.notas&&pintaNot());$('nt-ls').addEventListener('click',e=>{const n=D.notas.find(x=>x.id===e.target.closest('[data-nt]')?.dataset.nt);if(n)oAbre(n)});
+$('nt-t').addEventListener('input',oCambio);$('nt-x').addEventListener('input',oCambio);$('nt-t').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('nt-x').focus()}});
+$('nt-f').onclick=()=>{const p=$('nt-f').getAttribute('aria-pressed')!=='true';$('nt-f').setAttribute('aria-pressed',p);$('nt-f').textContent=p?'Quitar de arriba':'Fijar arriba';oCambio()};
+$('nt-c').onclick=async()=>{const o=oLee();try{await navigator.clipboard.writeText([o.titulo,o.texto].filter(Boolean).join('\n'));toast('Nota copiada.')}catch{toast('No se pudo copiar.')}};
+$('nt-d').onclick=async()=>{const o=oLee(),id=oE.id;await oGuarda();const n=D.notas.find(x=>x.id===id);oSucia=false;oE=null;$('nt-e').hidden=true;$('nt-l').hidden=false;pintaNot();if(n&&(o.titulo||o.texto.trim()))try{await quita('notas',n)}catch{toast('No se pudo borrar.')}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)oGuarda()});addEventListener('pagehide',()=>oGuarda());
+
 // ---- Racha completa: solo se activa si todas las secciones están al día
 const RUB=[['habitos','Hábitos'],['diario','Diario'],['ejercicio','Ejercicio','Descanso'],['comida','Comida'],['dinero','Dinero','Sin gastos']];
 const rDoc=d=>D.racha.find(x=>x.id===d)||{dia:d,no:[],activa:false};
@@ -1122,7 +1173,7 @@ function pintaRacha(){const H=hoy(),ay=add(H,-1),va=rDoc(H).activa,k=RUB.filter(
 function rActiva(d){if(!listo('racha')||!rTodo(d))return;rGuarda(d,o=>o.activa=true).then(()=>{if(!rDoc(d).activa)return;const r=$('rc');r.classList.remove('ya');void r.offsetWidth;r.classList.add('ya');toast(`¡Racha de ${pl(rCuenta(x=>rDoc(x).activa),'día','días')}!`)})}
 $('rc-ok').onclick=()=>rActiva(hoy());$('rc-ay').onclick=()=>rActiva(add(hoy(),-1));
 $('rc-l').addEventListener('click',e=>{const b=e.target.closest('[data-no]');if(b&&listo('racha')){const r=b.dataset.no;rGuarda(hoy(),o=>o.no=o.no.includes(r)?o.no.filter(x=>x!==r):[...o.no,r])}});
-function pintaTodo(){pinta();if(carg.habitos)pintaHab();if(carg.sesiones&&carg.rutinas)pintaEj();if(carg.comidas)pintaCom();if(carg.enfoques)pintaEnf();if(carg.diario)pintaDia();if(carg.eventos)pintaCal();if(carg.cuentas&&carg.movimientos)pintaCta();if(TODO.every(c=>carg[c])){pintaRacha();if(vista==='analisis')pintaAna()}}
+function pintaTodo(){pinta();if(carg.habitos)pintaHab();if(carg.sesiones&&carg.rutinas)pintaEj();if(carg.comidas)pintaCom();if(carg.enfoques)pintaEnf();if(carg.diario)pintaDia();if(carg.eventos)pintaCal();if(carg.notas)pintaNot();if(carg.cuentas&&carg.movimientos)pintaCta();if(TODO.every(c=>carg[c])){pintaRacha();if(vista==='analisis')pintaAna()}}
 
 const IDS=['monto','nota','fecha','semanal','hb-nom','r-nom','c-nom','c-kcal','c-dia','k-nom','k-sal','k-mm'];
 const h=window.claude?.hot;
@@ -1147,6 +1198,7 @@ async function start(d){
  oye('diario',col('diario').orderBy('ts','desc').limit(1000),a=>D.diario=a.filter(x=>x.dia&&x.animo>=1&&x.animo<=5).map(x=>({...x,sent:x.sent||[],ctx:x.ctx||[]})));
  oye('racha',col('racha').orderBy('ts','desc').limit(1000),a=>D.racha=a.map(x=>({...x,no:x.no||[]})));
  oye('cuentas',col('cuentas').orderBy('ts').limit(200),a=>D.cuentas=a.filter(c=>c.nombre&&Number.isFinite(c.saldo)));
+ oye('notas',col('notas').orderBy('mod','desc').limit(1000),a=>D.notas=a.map(n=>({...n,titulo:n.titulo||'',texto:n.texto||'',fija:!!n.fija})));
  oye('eventos',col('eventos').orderBy('ts').limit(1000),a=>D.eventos=a.filter(e=>e.titulo&&e.dia).map(e=>({...e,menos:e.menos||[],dias:e.dias||[]})));
  oye('enfoques',col('enfoques').orderBy('ts','desc').limit(1000),a=>{D.enfoques=a.filter(x=>x.dia&&x.min>0);if(pPend.length)setTimeout(pGuarda)});
  oye('comidas',col('comidas').orderBy('ts','desc').limit(500),a=>D.comidas=a.filter(c=>c.dia&&c.nombre).sort((a,b)=>b.dia.localeCompare(a.dia)||b.ts-a.ts));
