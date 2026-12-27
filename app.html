@@ -200,6 +200,8 @@ main,body{position:relative}#cf-abre{position:absolute;top:max(14px,env(safe-are
 #cf>.row{margin-bottom:10px}#cf h2{margin:0;font-size:24px}#cf-x{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;font-size:18px}#cf button:not(.pri){background:var(--alto)}#cf .tabs button{background:none;padding-inline:8px}#cf .tabs [aria-current]{background:var(--ink)}
 .cfs{border-bottom:1px solid var(--bc)}.cfs>summary{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:60px;font-weight:600;font-size:17px;list-style:none}.cfs>summary::-webkit-details-marker{display:none}.cfs>summary small{margin-left:auto;font-weight:400;font-size:14px;color:var(--mute)}.cfs>summary::after{content:"";width:9px;height:9px;flex:none;border:solid var(--or);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0 2px}.cfs[open]>summary::after{transform:rotate(-135deg);margin-top:4px}.cfb{padding:2px 0 20px}
 .cfs>summary small{white-space:nowrap}.cfs>summary{font-size:16px}.cfs>summary:not(:has(small))::after{margin-left:auto}
+.cfi,#cf .cfi{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:8px 14px;border-radius:14px;background:var(--soft);border:var(--borde);font-size:17px;font-weight:600;text-align:start;margin-bottom:10px;cursor:pointer;list-style:none}.cfi svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--or);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.cfi small{margin-left:auto;font-weight:400;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cfg>summary::-webkit-details-marker{display:none}.cfg>summary::after{content:"";margin-left:auto;width:9px;height:9px;flex:none;border:solid var(--or);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px)}.cfg[open]>summary::after{transform:rotate(-135deg)}.cfn{padding:0 6px}#cf-abre svg{stroke-width:2.2;stroke-linecap:round}#cf-abre.vivo::after{content:"";position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:var(--or);border:2px solid var(--bg)}
 </style>
 </head>
 <body>
@@ -258,7 +260,6 @@ const d=window.claude?.hot?.data;if(!d||!Object.keys(d).length)abre();
   <button type="button" data-ir="diario"><span>Diario de hoy</span><b class="num" id="h-dia">Sin escribir</b></button>
   <button type="button" data-ir="dinero"><span>Te queda esta semana</span><b class="num" id="h-din">$0</b></button>
   <button type="button" data-ir="cuentas"><span>Tengo en total</span><b class="num" id="h-tot">Agregar</b></button>
-  <button type="button" data-ir="enfoque"><span>Enfoque de hoy</span><b class="num" id="h-enf">0 min</b></button>
   <button type="button" data-ir="comida"><span>Calorías de hoy</span><b class="num" id="h-kcal">0</b></button>
   <button type="button" data-ir="ejercicio"><span>Ejercicio de hoy</span><b class="num" id="h-ej">Sin registrar</b></button></div></div></div>
 </section>
@@ -374,9 +375,11 @@ const d=window.claude?.hot?.data;if(!d||!Object.keys(d).length)abre();
   <p class="err" id="ev-err" role="alert" hidden></p>
   <div class="act"><button class="pri" id="ev-ok">Guardar</button><button type="button" id="ev-no">Cancelar</button></div>
   <div class="act" id="ev-mas" hidden><a id="ev-g" target="_blank" rel="noopener">Agregar a Google Calendar</a><button type="button" id="ev-solo">Quitar solo este día</button><button type="button" id="ev-del">Borrar</button></div></form></dialog>
-<button type="button" id="cf-abre" aria-label="Configuración" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.800l1.200 2.700 2 .8 2.700-1.100 1.900 1.900-1.100 2.700.8 2 2.700 1.200v0l-2.700 1.200-.8 2 1.100 2.700-1.900 1.900-2.700-1.100-2 .8L12 21.200l-1.200-2.700-2-.8-2.700 1.100-1.900-1.900 1.100-2.700-.8-2L1.800 12l2.700-1.200.8-2-1.100-2.700 1.900-1.900 2.700 1.100 2-.8z"/><circle cx="12" cy="12" r="3.200"/></svg></button>
-<dialog id="cf" aria-labelledby="cf-t"><div class="row"><h2 id="cf-t">Configuración</h2><button type="button" id="cf-x" aria-label="Cerrar">✕</button></div>
- <details class="cfs" open><summary>Apariencia<small id="cf-m"></small></summary><div class="cfb"><div class="tabs" id="modo"></div></div></details>
+<button type="button" id="cf-abre" aria-label="Ver más" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<dialog id="cf" aria-labelledby="cf-t"><div class="row"><h2 id="cf-t">Ver más</h2><button type="button" id="cf-x" aria-label="Cerrar">✕</button></div>
+ <button type="button" class="cfi" data-ir="enfoque"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>Pomodoro</span><small id="cf-p"></small></button>
+ <details class="cfg" id="cf-conf"><summary class="cfi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>Configuración</span></summary><div class="cfn">
+ <details class="cfs"><summary>Apariencia<small id="cf-m"></small></summary><div class="cfb"><div class="tabs" id="modo"></div></div></details>
  <details class="cfs" id="cf-g"><summary>Google Calendar<small id="cf-gs"></small></summary><div class="cfb">
   <p id="gc-nota" role="status"></p>
   <div id="gc-si" hidden><div id="gc-ctas"></div><div id="gc-pr" hidden><label class="lb" for="gc-prin">Copiar mis eventos de Rumbo a</label><select id="gc-prin"></select></div><p style="color:var(--mute);margin-top:12px">Cada evento se edita donde lo creaste. Los de Google abren en Google.</p></div>
@@ -396,7 +399,7 @@ const d=window.claude?.hot?.data;if(!d||!Object.keys(d).length)abre();
  <details class="cfs" id="cf-c"><summary>Copia en archivo</summary><div class="cfb"><p style="color:var(--mute);margin-bottom:14px">Por si quieres tener una aparte. Incluye tu diario, así que ponla en un lugar privado.</p>
   <div class="act"><button type="button" id="cp-guardar">Guardar copia</button><button type="button" id="cp-abrir">Restaurar copia</button></div><input type="file" id="cp-archivo" accept="application/json,.json" hidden><p id="cp-nota" role="status" style="margin-top:10px"></p></div></details>
 
-</dialog>
+</div></details></dialog>
 <section class="v" id="v-dinero" hidden>
 
 <header class="band top"><svg class="tira" viewBox="0 0 800 240" preserveAspectRatio="none" aria-hidden="true"><use href="#cerros"/></svg><svg class="robi" viewBox="-168 -168 336 336" aria-hidden="true"><use href="#eng"/></svg><svg class="tira" viewBox="0 0 800 240" preserveAspectRatio="none" aria-hidden="true"><use href="#cerrof"/></svg><div class="in">
@@ -449,7 +452,7 @@ const d=window.claude?.hot?.data;if(!d||!Object.keys(d).length)abre();
 </div></section>
 </section>
 </main>
-<nav id="nav" aria-label="Secciones"><button type="button" data-ir="hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>Hoy</button><button type="button" data-ir="calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>Calendario</button><button type="button" data-ir="habitos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 5.500 6 11a6 6 0 0 1-12 0c0-2.500 1.500-4 2.500-5 .3 1.700 1.200 2.500 2 2.500C11 9 10.500 6 12 3z"/></svg>Hábitos</button><button type="button" data-ir="diario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M12 8h4M12 12h4"/></svg>Diario</button><button type="button" data-ir="enfoque"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Enfoque</button><button type="button" data-ir="ejercicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7v10M17 7v10M4 9.500v5M20 9.500v5M7 12h10"/></svg>Ejercicio</button><button type="button" data-ir="comida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7M4 3v4a3 3 0 0 0 6 0V3M7 10v11M17 3c-2 1.500-3 4-3 7v3h3zM17 13v8"/></svg>Comida</button><button type="button" data-ir="dinero"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15 15h3"/></svg>Dinero</button></nav>
+<nav id="nav" aria-label="Secciones"><button type="button" data-ir="hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>Hoy</button><button type="button" data-ir="calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>Calendario</button><button type="button" data-ir="habitos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 5.500 6 11a6 6 0 0 1-12 0c0-2.500 1.500-4 2.500-5 .3 1.700 1.200 2.500 2 2.500C11 9 10.500 6 12 3z"/></svg>Hábitos</button><button type="button" data-ir="diario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M12 8h4M12 12h4"/></svg>Diario</button><button type="button" data-ir="ejercicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7v10M17 7v10M4 9.500v5M20 9.500v5M7 12h10"/></svg>Ejercicio</button><button type="button" data-ir="comida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7M4 3v4a3 3 0 0 0 6 0V3M7 10v11M17 3c-2 1.500-3 4-3 7v3h3zM17 13v8"/></svg>Comida</button><button type="button" data-ir="dinero"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15 15h3"/></svg>Dinero</button></nav>
 <div id="toast" role="status" hidden><span id="tt"></span><button type="button" id="undo">Deshacer</button></div>
 
 <script>
@@ -531,8 +534,8 @@ ponModo(Math.max(0,MODOS.findIndex(m=>m[0]===(document.documentElement.dataset.m
 $('modo').onclick=e=>{const k=e.target.closest('[data-mi]')?.dataset.mi;if(k===undefined)return;ponModo(+k);try{localStorage.setItem('rumbo-modo',MODOS[modo][0])}catch{}};
 // ---- Configuración: panel lateral
 {const c=$('cf'),cierra=()=>{if(!c.open||c.classList.contains('va'))return;c.classList.add('va');setTimeout(()=>{c.classList.remove('va');c.close()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:180)};let x=0,y=0;
- window.abreConf=i=>{if(!c.open)c.showModal();c.scrollTop=0;if(i){const d=$(i);d.open=true;d.scrollIntoView({block:'start'})}};
- $('cf-abre').onclick=()=>abreConf();$('cf-x').onclick=cierra;c.addEventListener('click',e=>{if(e.target===c&&e.clientX<c.getBoundingClientRect().left)cierra()});
+ window.abreConf=i=>{if(!c.open)c.showModal();c.scrollTop=0;$('cf-conf').open=!!i;if(i){const d=$(i);d.open=true;d.scrollIntoView({block:'start'})}};
+ $('cf-abre').onclick=()=>abreConf();$('cf-x').onclick=cierra;c.querySelector('[data-ir]').addEventListener('click',cierra);c.addEventListener('click',e=>{if(e.target===c&&e.clientX<c.getBoundingClientRect().left)cierra()});
  c.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});c.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(t.clientX-x>80&&Math.abs(t.clientY-y)<50)cierra()},{passive:true})}
 // Gráfica de la semana: porcentaje de hábitos cumplidos cada día
 function cumplido(d){let k=0,t=0;D.habitos.forEach(h=>{const o=(h.hechos||[]).includes(d),ini=[iso(new Date(h.ts)),...(h.hechos||[])].sort()[0];if(d<ini||!o&&!toca(h,d))return;t++;if(o)k++});return t?k/t:null}
@@ -710,6 +713,7 @@ const pDur=f=>pT[{foco:0,corto:1,largo:2}[f]]*6e4,pNuevo=(fase,ronda)=>({fase,ro
 if(!P||!P.fin&&P.dia!==hoy())P=pNuevo('foco',0);
 $('p-tarea').value=P.tarea;$('p-son').checked=pSon;
 const pGraba=()=>graba('rumbo-pomo',P),pQueda=()=>P.fin?Math.max(0,P.fin-Date.now()):P.resta;
+let pHoy=0;function pMenu(t){const v=!!P.fin;$('cf-p').textContent=v?(t||$('p-reloj').textContent):pHoy?pHoy+' min hoy':'';$('cf-abre').classList.toggle('vivo',v)}
 async function pLuz(on){try{if(on&&!luz&&!document.hidden){luz=await navigator.wakeLock?.request('screen')??null;luz?.addEventListener('release',()=>luz=null)}else if(!on){const l=luz;luz=null;await l?.release()}}catch{luz=null}}
 function pSuena(){if(!pSon||!actx)return;try{[0,.35,.7].forEach((t,i)=>{const o=actx.createOscillator(),g=actx.createGain(),a=actx.currentTime+t;o.frequency.value=[660,784,988][i];g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.35,a+.03);g.gain.exponentialRampToValueAtTime(.001,a+.6);o.connect(g).connect(actx.destination);o.start(a);o.stop(a+.65)})}catch{}}
 async function pAvisa(t){try{navigator.vibrate?.([200,100,200])}catch{}
@@ -725,7 +729,7 @@ function pintaReloj(){if(P.fin&&P.fin<=Date.now())return pSigue(true);
  $('p-reloj').textContent=t;$('p-fase').textContent=PN[P.fase];$('p-ir').textContent=P.fin?'Pausar':ini?(P.fase==='foco'?'Empezar':'Empezar descanso'):'Continuar';$('p-re').hidden=ini;
  $('p-sub').textContent=P.fase==='foco'?`Pomodoro ${P.ronda%4+1} de 4`:'Levántate, toma agua y descansa la vista.';
  $('p-sol').style.left=`${10+80*p}%`;$('p-sol').style.bottom=`${72+62*Math.sin(Math.PI*p)}px`;
- document.title=P.fin?`${t} ${PN[P.fase]}`:'Rumbo'}
+ document.title=P.fin?`${t} ${PN[P.fase]}`:'Rumbo';pMenu(t)}
 setInterval(()=>{if(P.fin)pintaReloj()},250);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){pintaReloj();if(P.fin)pLuz(true)}});
 $('p-ir').onclick=()=>{try{actx??=new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}
@@ -743,7 +747,7 @@ $('p-avi').onclick=async()=>{const r=await Notification.requestPermission();$('p
 $('p-nota').textContent=window.RUMBO_LOCAL?'Deja Rumbo abierto para que suene a tiempo. Con la pantalla bloqueada, el aviso puede llegar tarde.':'Deja Rumbo abierto para que suene a tiempo. Si lo cierras, el tiempo sigue contando y tu pomodoro se guarda al volver.';
 $('p-lista').addEventListener('click',e=>{const x=D.enfoques.find(o=>o.id===e.target.closest('[data-pb]')?.dataset.pb);if(x)quita('enfoques',x).catch(()=>toast('No se pudo borrar.'))});
 function pintaEnf(){const H=hoy(),su=d=>D.enfoques.filter(x=>x.dia===d).reduce((a,x)=>a+x.min,0),u=[6,5,4,3,2,1,0].map(i=>add(H,-i)),mx=Math.max(1,...u.map(su));
- $('h-enf').textContent=su(H)+' min';
+ pHoy=su(H);pMenu();
  html('p-days',u.map(d=>`<div class="${d===H?'h':''}"><div class="c"><span>${su(d)||''}</span><i style="height:${su(d)/mx*80}px"></i></div><b>${DL[dsem(d)]}</b></div>`).join(''));
  html('p-lista',D.enfoques.slice(0,30).map(x=>`<div class="rt"><div><b>${esc(x.tarea||'Enfoque')}</b><small>${cuando(x.dia)}, ${x.min} min</small></div><button type="button" data-pb="${esc(x.id)}" aria-label="Borrar pomodoro de ${cuando(x.dia)}">Borrar</button></div>`).join('')||'<p class="em">Aquí verás los que completes.</p>')}
 
@@ -873,10 +877,10 @@ $('ev-del').onclick=async()=>{const x=D.eventos.find(o=>o.id===evE);try{if(x){aw
 $('ev-solo').onclick=async()=>{const x=D.eventos.find(o=>o.id===evE),r=evRef;if(!x)return;const{id,...o}=x;try{await col('eventos').doc(id).set({...o,menos:[...o.menos,r]});$('ev').close();toast('Quitado solo ese día.',async()=>{await col('eventos').doc(id).set(o);toast('Recuperado.')})}catch{evErr('No se guardó.')}};
 
 // ---- Racha completa: solo se activa si todas las secciones están al día
-const RUB=[['habitos','Hábitos'],['diario','Diario'],['enfoque','Enfoque','Hoy no'],['ejercicio','Ejercicio','Descanso'],['comida','Comida'],['dinero','Dinero','Sin gastos']];
+const RUB=[['habitos','Hábitos'],['diario','Diario'],['ejercicio','Ejercicio','Descanso'],['comida','Comida'],['dinero','Dinero','Sin gastos']];
 const rDoc=d=>D.racha.find(x=>x.id===d)||{dia:d,no:[],activa:false};
 function rHecho(r,d){if(rDoc(d).no.includes(r))return true;const en=l=>l.some(x=>x.dia===d);
- return r==='habitos'?D.habitos.some(h=>(h.hechos||[]).includes(d))||D.habitos.length>0&&!D.habitos.some(h=>toca(h,d)):r==='diario'?en(D.diario):r==='enfoque'?en(D.enfoques):r==='ejercicio'?en(D.sesiones):r==='comida'?en(D.comidas):en(movs)}
+ return r==='habitos'?D.habitos.some(h=>(h.hechos||[]).includes(d))||D.habitos.length>0&&!D.habitos.some(h=>toca(h,d)):r==='diario'?en(D.diario):r==='ejercicio'?en(D.sesiones):r==='comida'?en(D.comidas):en(movs)}
 const rTodo=d=>RUB.every(([r])=>rHecho(r,d));
 function rCuenta(f){const H=hoy();let d=f(H)?H:add(H,-1),n=0;while(n<3650&&f(d)){n++;d=add(d,-1)}return n}
 function rMejor(){let m=0,n=0,a='';[...D.racha.filter(x=>x.activa).map(x=>x.id)].sort().forEach(d=>{n=a&&add(a,1)===d?n+1:1;m=Math.max(m,n);a=d});return m}
