@@ -146,6 +146,7 @@
     $('gc-hora').textContent = t || aviso || (faltan.length ? 'Toca para traer lo nuevo de Google.' : h ? `Google al día: ${h}` : '');
     $('gc-bs').innerHTML = (faltan.length ? faltan : [null]).map(c => `<button type="button" data-gy="${c ? n.indexOf(c) : ''}"${corre ? ' disabled' : ''}>Actualizar${c && n.length > 1 ? ' ' + esc(corto(c)) : ''}</button>`).join('');
     $('gc-ctas').innerHTML = n.map((c, i) => `<div class="gcc"><span><b>${esc(c.correo || 'Cuenta de Google')}</b><small>${c.hora && c.cals ? `${(evs[c.correo] || []).filter(e => e.dia === H).length} para hoy en ${c.cals === 1 ? '1 calendario' : (c.cals || 0) + ' calendarios'}` : 'Falta actualizar'}</small></span><button type="button" data-go="${i}" aria-label="Desconectar ${esc(c.correo)}">Quitar</button></div>`).join('');
+    $('cf-gs').textContent = !hay ? 'Sin conectar' : n.length === 1 ? '1 cuenta' : n.length + ' cuentas';
     $('gc-pr').hidden = n.length < 2; $('gc-prin').innerHTML = n.map(c => `<option value="${esc(c.correo)}"${c.correo === g.principal ? ' selected' : ''}>${esc(c.correo)}</option>`).join('');
     $('gc-nota').textContent = aviso; $('gc-intro').hidden = hay;
   }

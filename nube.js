@@ -79,7 +79,7 @@
     const on = !!n && !n.mal;
     $('nb-pasos').hidden = on; $('nb-on').hidden = !on;
     $('nb-estado').textContent = t || (!n ? 'Tus cambios se guardan solos en este dispositivo. Conecta la nube para tenerlos también en GitHub, gratis.' : n.mal ? MAL[n.mal] : n.pend ? 'Hay cambios por subir. Se guardarán en cuanto haya internet.' : `Todo guardado en la nube. Última vez: ${new Date(n.hora).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true })}`);
-    $('nb-alerta').hidden = !n?.mal;
+    $('nb-alerta').hidden = !n?.mal; $('cf-ns').textContent = !n ? 'Apagado' : n.mal ? 'Detenido' : n.pend ? 'Por subir' : 'Activo';
   }
   document.addEventListener('DOMContentLoaded', () => {
     pinta();
