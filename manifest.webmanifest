@@ -1,7 +1,7 @@
 {
   "id": "./app.html",
-  "name": "Shortcut",
-  "short_name": "Shortcut",
+  "name": "Compendium",
+  "short_name": "Compendium",
   "description": "Hábitos, diario, enfoque, ejercicio, comida y dinero en una sola app.",
   "lang": "es",
   "start_url": "./app.html",

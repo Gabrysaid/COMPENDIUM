@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shortcut</title>
+<title>Compendium</title>
 <meta name="theme-color" content="#140b22">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="rumbo-192.png"><link rel="apple-touch-icon" href="rumbo-192.png">
 <script src="local.js"></script><script src="nube.js"></script><script src="google.js"></script>
@@ -544,7 +544,7 @@ h2,h3,.top .big,.tool h1,#h-fra{color:var(--tit)}#nav{background:var(--soft)}
   <div class="chips"><label><input type="radio" name="ltm" id="ltm-led" value="led"><span>Puntos LED</span></label><label><input type="radio" name="ltm" id="ltm-liso" value="liso"><span>Letra lisa</span></label></div>
   <fieldset><legend>Color de la letra</legend><div class="ltc" id="lt-cl"></div></fieldset>
   <fieldset><legend>Color de fondo</legend><div class="ltc" id="lt-cf"></div></fieldset></div></details>
- <details class="cfs"><summary>Audio<small id="lt-an">Sin audio</small></summary><div class="cfb"><p style="color:var(--mute);margin-bottom:12px">Se repite mientras se muestra el letrero. No se sube a ningún lado y se elige otra vez al volver a abrir Shortcut.</p><div class="act"><button type="button" id="lt-au">Elegir audio</button><button type="button" id="lt-aq" hidden>Quitar</button></div><input type="file" id="lt-af" accept="audio/*" hidden></div></details></div></section>
+ <details class="cfs"><summary>Audio<small id="lt-an">Sin audio</small></summary><div class="cfb"><p style="color:var(--mute);margin-bottom:12px">Se repite mientras se muestra el letrero. No se sube a ningún lado y se elige otra vez al volver a abrir Compendium.</p><div class="act"><button type="button" id="lt-au">Elegir audio</button><button type="button" id="lt-aq" hidden>Quitar</button></div><input type="file" id="lt-af" accept="audio/*" hidden></div></details></div></section>
 <dialog id="lt-g" aria-label="Letrero en pantalla completa"><canvas id="lt-cv"></canvas><div id="lt-ctl"><button type="button" id="lt-pau">Pausar</button><button type="button" id="lt-x">Salir</button></div></dialog>
 <section class="v tool" id="v-brujula" hidden><div class="in"><h1>Brújula</h1>
  <p id="bj-como">Pon el teléfono acostado y lejos de metales o imanes.</p>
@@ -600,18 +600,18 @@ h2,h3,.top .big,.tool h1,#h-fra{color:var(--tit)}#nav{background:var(--soft)}
   <p class="lb tml">Bioma</p><div class="tme" id="tm-e"></div><button type="button" id="tm-su" hidden></button><p class="lb tml">Colores</p><div class="tmp" id="tm-p"></div><p class="lb tml">Letra</p><div class="tmt" id="tm-l"></div><button type="button" id="tm-az">Sorpréndeme</button><button type="button" id="tm-te">Guardar fondo para mi teclado</button></div></details>
  <details class="cfs" id="cf-g"><summary>Google Calendar<small id="cf-gs"></small></summary><div class="cfb">
   <p id="gc-nota" role="status"></p>
-  <div id="gc-si" hidden><div id="gc-ctas"></div><div id="gc-pr" hidden><label class="lb" for="gc-prin">Copiar mis eventos de Shortcut a</label><select id="gc-prin"></select></div><p style="color:var(--mute);margin-top:12px">Cada evento se edita donde lo creaste. Los de Google abren en Google.</p></div>
-  <div id="gc-pasos"><p id="gc-intro">Mira aquí tus eventos de Google, de una o varias cuentas, y manda a Google los que crees en Shortcut.</p>
+  <div id="gc-si" hidden><div id="gc-ctas"></div><div id="gc-pr" hidden><label class="lb" for="gc-prin">Copiar mis eventos de Compendium a</label><select id="gc-prin"></select></div><p style="color:var(--mute);margin-top:12px">Cada evento se edita donde lo creaste. Los de Google abren en Google.</p></div>
+  <div id="gc-pasos"><p id="gc-intro">Mira aquí tus eventos de Google, de una o varias cuentas, y manda a Google los que crees en Compendium.</p>
    <details id="gc-det" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:44px;line-height:44px" id="gc-tit">Conectar mi Google</summary>
    <p id="gc-otra" style="color:var(--mute)">¿Es tu segunda cuenta? Un permiso en modo personal solo sirve para la cuenta que lo creó: haz los pasos entrando con esa otra cuenta.</p>
-   <ol class="nbp"><li>Entra con la cuenta que quieres conectar y activa el calendario: toca <b>Habilitar</b>. Si te lo pide, crea un proyecto llamado <b>Shortcut</b>.<br><a href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fconsole.cloud.google.com%2Fapis%2Flibrary%2Fcalendar-json.googleapis.com" target="_blank" rel="noopener">Activar calendario</a></li>
+   <ol class="nbp"><li>Entra con la cuenta que quieres conectar y activa el calendario: toca <b>Habilitar</b>. Si te lo pide, crea un proyecto llamado <b>Compendium</b>.<br><a href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fconsole.cloud.google.com%2Fapis%2Flibrary%2Fcalendar-json.googleapis.com" target="_blank" rel="noopener">Activar calendario</a></li>
    <li>En ese mismo proyecto, crea tu permiso en <b>modo personal</b>. Tipo de aplicación: <b>Aplicación web</b>.<br><a href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fconsole.cloud.google.com%2Fauth%2Foverview%2Fpersonal" target="_blank" rel="noopener">Crear permiso</a></li>
    <li>En <b>Orígenes autorizados de JavaScript</b> pega esta dirección:<br><b id="gc-origen" style="overflow-wrap:anywhere"></b><br><button type="button" id="gc-copia" style="margin-top:8px">Copiar dirección</button></li>
    <li>Copia el <b>ID de cliente</b> y pégalo aquí. El <b>secreto</b> no se usa: no lo pegues ni lo mandes.<form id="gc-form" style="display:grid;gap:10px;margin-top:8px"><input id="gc-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ID de cliente de Google" placeholder="...apps.googleusercontent.com"><button class="pri">Conectar con Google</button><small>Elige la misma cuenta con la que creaste el permiso. Si no sale, toca <b>Usar otra cuenta</b>.</small></form></li></ol></details></div></div></details>
  <details class="cfs" id="cf-n"><summary>Guardado automático<small id="cf-ns"></small></summary><div class="cfb"><p id="nb-estado" role="status"></p>
   <div id="nb-pasos"><details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:44px;line-height:44px">Conectar mi nube gratis</summary>
-   <ol class="nbp"><li>Crea tu espacio privado. Ya va casi lleno: solo toca <b>Create repository</b>.<br><a href="https://github.com/new?name=rumbo-datos&amp;visibility=private&amp;description=Datos+privados+de+Shortcut" target="_blank" rel="noopener">Crear espacio</a></li>
-   <li>Crea la llave. En <b>Repository access</b> elige <b>Only select repositories</b> y marca <b>rumbo-datos</b>. Luego toca <b>Generate token</b> y cópiala.<br><a href="https://github.com/settings/personal-access-tokens/new?name=Shortcut&amp;description=Guardado+automatico+de+Shortcut&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">Crear llave</a></li>
+   <ol class="nbp"><li>Crea tu espacio privado. Ya va casi lleno: solo toca <b>Create repository</b>.<br><a href="https://github.com/new?name=rumbo-datos&amp;visibility=private&amp;description=Datos+privados+de+Compendium" target="_blank" rel="noopener">Crear espacio</a></li>
+   <li>Crea la llave. En <b>Repository access</b> elige <b>Only select repositories</b> y marca <b>rumbo-datos</b>. Luego toca <b>Generate token</b> y cópiala.<br><a href="https://github.com/settings/personal-access-tokens/new?name=Compendium&amp;description=Guardado+automatico+de+Compendium&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">Crear llave</a></li>
    <li>Pega la llave aquí. Es como una contraseña: no se la mandes a nadie.<form id="nb-form" style="display:grid;gap:10px;margin-top:8px"><input id="nb-llave" type="password" autocomplete="off" aria-label="Llave de GitHub" placeholder="github_pat_..."><button class="pri" id="nb-ok">Conectar</button></form></li></ol></details></div>
   <div class="act" id="nb-on" style="margin-top:14px" hidden><button type="button" id="nb-ya">Guardar ahora</button><button type="button" id="nb-off">Desconectar</button></div></div></details>
  <details class="cfs" id="cf-c"><summary>Copia en archivo</summary><div class="cfb"><p style="color:var(--mute);margin-bottom:14px">Por si quieres tener una aparte. Incluye tu diario, así que ponla en un lugar privado.</p>
@@ -946,7 +946,7 @@ let pHoy=0;function pMenu(t){const v=!!P.fin;$('cf-p').textContent=v?(t||$('p-re
 async function pLuz(on){try{if(on&&!luz&&!document.hidden){luz=await navigator.wakeLock?.request('screen')??null;luz?.addEventListener('release',()=>luz=null)}else if(!on){const l=luz;luz=null;await l?.release()}}catch{luz=null}}
 function pSuena(){if(!pSon||!actx)return;try{[0,.35,.7].forEach((t,i)=>{const o=actx.createOscillator(),g=actx.createGain(),a=actx.currentTime+t;o.frequency.value=[660,784,988][i];g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.35,a+.03);g.gain.exponentialRampToValueAtTime(.001,a+.6);o.connect(g).connect(actx.destination);o.start(a);o.stop(a+.65)})}catch{}}
 async function pAvisa(t){try{navigator.vibrate?.([200,100,200])}catch{}
- if(window.RUMBO_LOCAL&&document.hidden&&'Notification' in window&&Notification.permission==='granted')try{(await navigator.serviceWorker.ready).showNotification('Shortcut',{body:t,icon:'rumbo-192.png',tag:'pomodoro'})}catch{}}
+ if(window.RUMBO_LOCAL&&document.hidden&&'Notification' in window&&Notification.permission==='granted')try{(await navigator.serviceWorker.ready).showNotification('Compendium',{body:t,icon:'rumbo-192.png',tag:'pomodoro'})}catch{}}
 async function pGuarda(){if(pSube||!db||!carg.enfoques)return;pSube=true;try{while(pPend.length){const{id,...o}=pPend[0];await col('enfoques').doc(id).set(o);pPend.shift();graba('rumbo-pomo-pend',pPend)}}catch{toast('Ese pomodoro se guardará cuando vuelva la conexión.')}pSube=false}
 function pSigue(hecho){const f=P.fase,t=P.fin;let m;
  if(f==='foco'){let r=P.ronda;if(hecho){pPend.push({id:'p'+t,tarea:P.tarea,min:P.min,dia:iso(new Date(t)),ts:t});graba('rumbo-pomo-pend',pPend);r++;pGuarda()}
@@ -957,7 +957,7 @@ function pintaReloj(){if(P.fin&&P.fin<=Date.now())return pSigue(true);
  const q=pQueda(),s=Math.ceil(q/1000),t=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`,p=1-q/(P.min*6e4),ini=!P.fin&&q===P.min*6e4;
  $('p-reloj').textContent=t;$('p-fase').textContent=PN[P.fase];$('p-ir').textContent=P.fin?'Pausar':ini?(P.fase==='foco'?'Empezar':'Empezar descanso'):'Continuar';$('p-re').hidden=ini;
  $('p-sub').textContent=P.fase==='foco'?`Pomodoro ${P.ronda%4+1} de 4`:'Levántate, toma agua y descansa la vista.';
- document.title=P.fin?`${t} ${PN[P.fase]}`:'Shortcut';pMenu(t)}
+ document.title=P.fin?`${t} ${PN[P.fase]}`:'Compendium';pMenu(t)}
 setInterval(()=>{if(P.fin)pintaReloj()},250);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){pintaReloj();if(P.fin)pLuz(true)}});
 $('p-ir').onclick=()=>{try{actx??=new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}
@@ -972,7 +972,7 @@ document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>pTiempos(b.datas
 [0,1,2].forEach(i=>$('p-t'+i).addEventListener('change',e=>{const n=Number(e.target.value);if(!Number.isInteger(n)||n<1||n>180){toast('Usa minutos enteros, de 1 a 180.');return pPon()}const a=[...pT];a[i]=n;pTiempos(a)}));
 if(window.RUMBO_LOCAL&&'Notification' in window&&Notification.permission==='default')$('p-avi').hidden=false;
 $('p-avi').onclick=async()=>{const r=await Notification.requestPermission();$('p-avi').hidden=r!=='default';toast(r==='granted'?'Notificación activada.':'No se activó la notificación.')};
-$('p-nota').textContent=window.RUMBO_LOCAL?'Deja Shortcut abierto para que suene a tiempo. Con la pantalla bloqueada, el aviso puede llegar tarde.':'Deja Shortcut abierto para que suene a tiempo. Si lo cierras, el tiempo sigue contando y tu pomodoro se guarda al volver.';
+$('p-nota').textContent=window.RUMBO_LOCAL?'Deja Compendium abierto para que suene a tiempo. Con la pantalla bloqueada, el aviso puede llegar tarde.':'Deja Compendium abierto para que suene a tiempo. Si lo cierras, el tiempo sigue contando y tu pomodoro se guarda al volver.';
 $('p-lista').addEventListener('click',e=>{const x=D.enfoques.find(o=>o.id===e.target.closest('[data-pb]')?.dataset.pb);if(x)quita('enfoques',x).catch(()=>toast('No se pudo borrar.'))});
 function pintaEnf(){const H=hoy(),su=d=>D.enfoques.filter(x=>x.dia===d).reduce((a,x)=>a+x.min,0),u=[6,5,4,3,2,1,0].map(i=>add(H,-i)),mx=Math.max(1,...u.map(su));
  pHoy=su(H);pMenu();

@@ -1,4 +1,4 @@
-// Guarda los datos de Shortcut en este dispositivo (localStorage).
+// Guarda los datos de Compendium en este dispositivo (localStorage).
 {
   const K = 'rumbo-datos', oyen = new Set();
   const lee = () => { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch { return {}; } };
@@ -74,9 +74,9 @@
       const f = e.target.files[0]; e.target.value = ''; if (!f) return;
       try {
         const N = valida(JSON.parse(await f.text()));
-        if (!confirm('Esto reemplaza todo lo que tienes ahora en Shortcut por lo que hay en la copia. ¿Continuar?')) return;
+        if (!confirm('Esto reemplaza todo lo que tienes ahora en Compendium por lo que hay en la copia. ¿Continuar?')) return;
         guarda(N); alCambiar(); di('Copia restaurada.');
-      } catch { di('Ese archivo no es una copia válida de Shortcut. No se cambió nada.'); }
+      } catch { di('Ese archivo no es una copia válida de Compendium. No se cambió nada.'); }
     };
   });
   navigator.storage?.persist?.().catch(() => {});
