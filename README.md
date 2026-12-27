@@ -7,6 +7,7 @@ App personal en español para llevar hábitos, diario, enfoque, ejercicio, comid
 ## Qué hace
 
 - **Racha completa:** se enciende solo si todas las secciones están al día.
+- **Calendario:** mes, semana y día, con eventos que se repiten.
 - **Hábitos:** rachas con los días que tú elijas.
 - **Diario:** lo que hiciste en el día, con fecha, hora, actividades, ánimo y sentimientos.
 - **Análisis:** compara tu ánimo con tus hábitos, ejercicio y comida, sin IA y dentro del dispositivo.
