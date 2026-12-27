@@ -5,7 +5,8 @@
   let D = lee();
   const avisa = () => oyen.forEach(f => f());
   const guarda = N => { localStorage.setItem(K, JSON.stringify(N)); D = N; avisa(); };
-  const cambia = f => { const N = structuredClone(D); f(N); guarda(N); };
+  let alCambiar = () => {};
+  const cambia = f => { const N = structuredClone(D); f(N); guarda(N); alCambiar(); };
   const META = { fromCache: false, hasPendingWrites: false };
   const foto = (c, i) => { const x = D[c]?.[i]; return { id: i, exists: !!x, data: () => x && structuredClone(x), metadata: META }; };
   const sus = f => { oyen.add(f); queueMicrotask(f); return () => oyen.delete(f); };
@@ -28,7 +29,6 @@
     }),
   });
   const db = { collection: c => coleccion(c), doc: p => doc(...p.split('/')) };
-  window.RUMBO_LOCAL = true;
   window.claude = { use: async n => (n === 'db' ? db : null) };
   addEventListener('storage', e => { if (e.key === K) { D = lee(); avisa(); } });
 
@@ -45,6 +45,16 @@
     enfoques: x => typeof x.tarea === 'string' && n(x.min) && FECHA.test(x.dia),
     comidas: x => typeof x.nombre === 'string' && n(x.kcal) && FECHA.test(x.dia),
   };
+  const valida = j => {
+    const N = {};
+    if (j?.app !== 'rumbo' || !obj(j.datos)) throw 0;
+    for (const t of TABLAS) if (j.datos[t] !== undefined) {
+      if (!obj(j.datos[t]) || !Object.values(j.datos[t]).every(x => obj(x) && OK[t](x))) throw 0;
+      N[t] = j.datos[t];
+    }
+    return N;
+  };
+  window.RUMBO_LOCAL = { TABLAS, valida, datos: () => D, pon: guarda, alCambiar: f => { alCambiar = f; } };
   document.addEventListener('DOMContentLoaded', () => {
     const $ = i => document.getElementById(i), di = t => { $('cp-nota').textContent = t; };
     $('cp-guardar').onclick = () => {
@@ -57,14 +67,9 @@
     $('cp-archivo').onchange = async e => {
       const f = e.target.files[0]; e.target.value = ''; if (!f) return;
       try {
-        const j = JSON.parse(await f.text()), N = {};
-        if (j?.app !== 'rumbo' || !obj(j.datos)) throw 0;
-        for (const t of TABLAS) if (j.datos[t] !== undefined) {
-          if (!obj(j.datos[t]) || !Object.values(j.datos[t]).every(x => obj(x) && OK[t](x))) throw 0;
-          N[t] = j.datos[t];
-        }
+        const N = valida(JSON.parse(await f.text()));
         if (!confirm('Esto reemplaza todo lo que tienes ahora en Rumbo por lo que hay en la copia. ¿Continuar?')) return;
-        guarda(N); di('Copia restaurada.');
+        guarda(N); alCambiar(); di('Copia restaurada.');
       } catch { di('Ese archivo no es una copia válida de Rumbo. No se cambió nada.'); }
     };
   });

@@ -23,6 +23,7 @@ HTML, CSS y JavaScript, sin dependencias ni servidor. Es una app web instalable 
 | `index.html` | Página de descarga |
 | `app.html` | La app |
 | `local.js` | Guardado de datos y copias de seguridad |
+| `nube.js` | Guardado automático en un repositorio privado (opcional) |
 | `sw.js` | Uso sin internet |
 
 Creada por Gabrysaid con ayuda de Claude.

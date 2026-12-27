@@ -6,7 +6,7 @@
 <title>Rumbo</title>
 <meta name="theme-color" content="#0a1d27">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="aura-192.png"><link rel="apple-touch-icon" href="aura-192.png">
-<script src="local.js"></script>
+<script src="local.js"></script><script src="nube.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
 <script>try{const m=localStorage.getItem("rumbo-modo");if(m)document.documentElement.dataset.modo=m}catch{}</script>
 <style>
@@ -145,6 +145,8 @@ textarea{width:100%;font:inherit;font-size:17px;line-height:1.6;color:inherit;ba
 #a-res h2{margin:28px 0 0}#h-ana{background:var(--brasa)}
 #nav{justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:2px;-webkit-tap-highlight-color:transparent}#nav::-webkit-scrollbar{display:none}
 #nav button{flex:1 0 76px;max-width:none;font-size:13px}
+.nbp{padding-left:1.3em;margin:14px 0;display:grid;gap:14px}.nbp li::marker{color:var(--or);font-weight:700}.nbp a{display:inline-block;margin-top:8px;background:var(--ink);color:var(--bg);border-radius:999px;padding:11px 18px;font-weight:600;text-decoration:none}
+#nb-llave{width:100%;min-height:50px;border:1.5px solid var(--cb);border-radius:16px;padding:8px 16px;background:var(--campo)}#nb-alerta{display:block;width:100%;border-radius:0;background:light-dark(#ffe1d0,#4a2417);color:light-dark(#6d2406,#ffd9c4);padding:12px 20px;text-align:start}
 </style>
 </head>
 <body>
@@ -176,6 +178,7 @@ textarea{width:100%;font:inherit;font-size:17px;line-height:1.6;color:inherit;ba
 <path d="M0 218Q200 196 400 218T800 208V241H0Z" fill="var(--bg)"/></symbol></defs></svg>
 <main>
 <p id="estado" role="status">Cargando tus datos…</p>
+<button type="button" id="nb-alerta" hidden onclick="location.hash='hoy';setTimeout(()=>document.getElementById('nb-estado').scrollIntoView({block:'center'}),50)">El guardado en la nube se detuvo. Toca para ver por qué.</button>
 <section class="v" id="v-hoy">
  <header class="band top"><svg class="pai" viewBox="0 0 800 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#paisaje"/><path id="cam" d="M410 606C470 596 560 596 560 566S480 536 520 506 600 470 570 440 515 410 522 378 500 320 490 292" fill="none" stroke="var(--cam)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/><g id="yo"><circle r="17" fill="var(--yo)" opacity=".3"/><circle r="10" fill="var(--yo)"/><circle r="4.500" fill="#e2531c"/></g></svg><div class="in">
   <div class="row"><h1 id="h-fecha">Hoy</h1><button type="button" id="modo"></button></div><p class="big" id="h-num">0 de 0</p><p class="sub" id="h-sub">hábitos hechos hoy</p>
@@ -188,7 +191,13 @@ textarea{width:100%;font:inherit;font-size:17px;line-height:1.6;color:inherit;ba
   <button type="button" data-ir="enfoque"><span>Enfoque de hoy</span><b class="num" id="h-enf">0 min</b></button>
   <button type="button" data-ir="comida"><span>Calorías de hoy</span><b class="num" id="h-kcal">0</b></button>
   <button type="button" data-ir="ejercicio"><span>Ejercicio de hoy</span><b class="num" id="h-ej">Sin registrar</b></button></div></div></div>
- <div class="band"><div class="in"><h2>Copia de seguridad</h2><p style="color:var(--mute);margin-bottom:14px">Tus datos viven solo en este dispositivo. Guarda una copia de vez en cuando. Incluye tu diario, así que ponla en un lugar privado.</p>
+ <div class="band soft"><div class="in"><h2>Guardado automático</h2><p id="nb-estado" role="status"></p>
+  <div id="nb-pasos"><details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:44px;line-height:44px">Conectar mi nube gratis</summary>
+   <ol class="nbp"><li>Crea tu espacio privado. Ya va casi lleno: solo toca <b>Create repository</b>.<br><a href="https://github.com/new?name=rumbo-datos&amp;visibility=private&amp;description=Datos+privados+de+Rumbo" target="_blank" rel="noopener">Crear espacio</a></li>
+   <li>Crea la llave. En <b>Repository access</b> elige <b>Only select repositories</b> y marca <b>rumbo-datos</b>. Luego toca <b>Generate token</b> y cópiala.<br><a href="https://github.com/settings/personal-access-tokens/new?name=Rumbo&amp;description=Guardado+automatico+de+Rumbo&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">Crear llave</a></li>
+   <li>Pega la llave aquí. Es como una contraseña: no se la mandes a nadie.<form id="nb-form" style="display:grid;gap:10px;margin-top:8px"><input id="nb-llave" type="password" autocomplete="off" aria-label="Llave de GitHub" placeholder="github_pat_..."><button class="pri" id="nb-ok">Conectar</button></form></li></ol></details></div>
+  <div class="act" id="nb-on" style="margin-top:14px" hidden><button type="button" id="nb-ya">Guardar ahora</button><button type="button" id="nb-off">Desconectar</button></div></div></div>
+ <div class="band"><div class="in"><h2>Copia en archivo</h2><p style="color:var(--mute);margin-bottom:14px">Por si quieres tener una aparte. Incluye tu diario, así que ponla en un lugar privado.</p>
   <div class="act"><button type="button" id="cp-guardar">Guardar copia</button><button type="button" id="cp-abrir">Restaurar copia</button></div><input type="file" id="cp-archivo" accept="application/json,.json" hidden><p id="cp-nota" role="status" style="margin-top:10px"></p></div></div>
 </section>
 
