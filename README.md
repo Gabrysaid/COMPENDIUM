@@ -15,6 +15,7 @@ App personal en español para llevar hábitos, diario, enfoque, ejercicio, comid
 - **Calculadora:** científica, con historial.
 - **Convertidor:** 29 tipos de medidas.
 - **Nivel:** inclinación, ángulo de un borde y giro con los sensores del teléfono.
+- **Letrero LED:** texto grande que se mueve, para verse desde lejos.
 - **Ejercicio:** rutinas, series, peso y cronómetro de descanso.
 - **Comida:** registro de comidas y calorías.
 - **Dinero:** cuánto te queda en la semana y cuánto puedes gastar por día, y el total por cuentas y deudas.
