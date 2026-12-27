@@ -16,6 +16,8 @@ App personal en español para llevar hábitos, diario, enfoque, ejercicio, comid
 - **Convertidor:** 29 tipos de medidas y cálculos de fechas, edad, descuento, IVA, hora mundial, préstamo e inversión.
 - **Nivel:** inclinación, ángulo de un borde y giro con los sensores del teléfono.
 - **Letrero LED:** texto grande que se mueve, para verse desde lejos.
+- **Juegos:** ajedrez, billar 8, conecta 3, sudoku, buscaminas y bloques, sin internet.
+- **Fotos en el diario; fotos, audios y videos en las notas.**
 - **Brújula:** dirección en grados y rumbo fijo.
 - **Notas:** se guardan solas, con buscador.
 - **Compras:** lista por pasillo, con precios, total, dictado y gasto anotado al terminar.

@@ -35,17 +35,18 @@
   // Copia de seguridad
   const TABLAS = ['movimientos', 'config', 'habitos', 'rutinas', 'sesiones', 'comidas', 'enfoques', 'diario', 'racha', 'cuentas', 'eventos', 'notas', 'compras', 'productos'];
   const FECHA = /^\d{4}-\d\d-\d\d$/, obj = x => x && typeof x === 'object' && !Array.isArray(x), n = x => Number.isFinite(x);
+  const med = l => l === undefined || Array.isArray(l) && l.every(m => obj(m) && /^[a-z0-9]{8,40}$/.test(m.id) && ['foto', 'audio', 'video'].includes(m.t) && /^[\w.+/-]{3,60}$/.test(m.m) && n(m.s) && n(m.d));
   const OK = {
     movimientos: x => ['gasto', 'ingreso'].includes(x.tipo) && n(x.monto) && FECHA.test(x.dia),
     config: x => Array.isArray(x.planes),
     habitos: x => typeof x.nombre === 'string' && Array.isArray(x.dias) && Array.isArray(x.hechos) && x.hechos.every(d => FECHA.test(d)),
     rutinas: x => typeof x.nombre === 'string' && Array.isArray(x.ejercicios),
     sesiones: x => FECHA.test(x.dia) && n(x.min) && Array.isArray(x.ej) && x.ej.every(e => Array.isArray(e.sets)),
-    diario: x => typeof x.texto === 'string' && Number.isInteger(x.animo) && x.animo >= 1 && x.animo <= 5 && n(x.ts) && Array.isArray(x.sent) && Array.isArray(x.ctx) && FECHA.test(x.dia),
+    diario: x => typeof x.texto === 'string' && Number.isInteger(x.animo) && x.animo >= 1 && x.animo <= 5 && n(x.ts) && Array.isArray(x.sent) && Array.isArray(x.ctx) && FECHA.test(x.dia) && med(x.fotos),
     racha: x => FECHA.test(x.dia) && Array.isArray(x.no) && typeof x.activa === 'boolean',
     cuentas: x => typeof x.nombre === 'string' && ['efectivo', 'debito', 'inversion', 'credito'].includes(x.tipo) && n(x.saldo) && n(x.desde),
     eventos: x => typeof x.titulo === 'string' && FECHA.test(x.dia) && /^(\d\d:\d\d)?$/.test(x.ini) && /^(\d\d:\d\d)?$/.test(x.fin) && Array.isArray(x.dias) && Array.isArray(x.menos),
-    notas: x => typeof x.titulo === 'string' && typeof x.texto === 'string' && n(x.ts) && n(x.mod),
+    notas: x => typeof x.titulo === 'string' && typeof x.texto === 'string' && n(x.ts) && n(x.mod) && med(x.med),
     compras: x => typeof x.nombre === 'string' && n(x.cant) && (x.precio == null || n(x.precio)) && typeof x.ok === 'boolean' && n(x.ts),
     productos: x => typeof x.nombre === 'string' && (x.precio == null || n(x.precio)) && n(x.veces) && n(x.ult),
     enfoques: x => typeof x.tarea === 'string' && n(x.min) && FECHA.test(x.dia),
