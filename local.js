@@ -5,7 +5,7 @@
   let D = lee();
   const avisa = () => oyen.forEach(f => f());
   const guarda = N => { localStorage.setItem(K, JSON.stringify(N)); D = N; avisa(); };
-  let alCambiar = () => {};
+  const cambios = new Set(), alCambiar = () => cambios.forEach(f => f());
   const cambia = f => { const N = structuredClone(D); f(N); guarda(N); alCambiar(); };
   const META = { fromCache: false, hasPendingWrites: false };
   const foto = (c, i) => { const x = D[c]?.[i]; return { id: i, exists: !!x, data: () => x && structuredClone(x), metadata: META }; };
@@ -57,7 +57,7 @@
     }
     return N;
   };
-  window.RUMBO_LOCAL = { TABLAS, valida, datos: () => D, pon: guarda, alCambiar: f => { alCambiar = f; } };
+  window.RUMBO_LOCAL = { TABLAS, valida, datos: () => D, pon: guarda, alCambiar: f => cambios.add(f) };
   document.addEventListener('DOMContentLoaded', () => {
     const $ = i => document.getElementById(i), di = t => { $('cp-nota').textContent = t; };
     $('cp-guardar').onclick = () => {

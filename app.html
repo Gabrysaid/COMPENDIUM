@@ -6,7 +6,7 @@
 <title>Rumbo</title>
 <meta name="theme-color" content="#0b0626">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="rueda-192.png"><link rel="apple-touch-icon" href="rueda-192.png">
-<script src="local.js"></script><script src="nube.js"></script>
+<script src="local.js"></script><script src="nube.js"></script><script src="google.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
 <script>try{const m=localStorage.getItem("rumbo-modo");if(m)document.documentElement.dataset.modo=m}catch{}</script>
 <style>
@@ -190,6 +190,8 @@ select{width:100%;min-height:50px;font:inherit;color:inherit;background:var(--ca
 #ev .chips span,#ev button:not(.pri){background:var(--alto)}#ev input:checked+span{background:var(--ink);color:var(--bg)}input[type=time]{width:100%;min-height:48px;border:1.5px solid var(--cb);border-radius:16px;padding:8px 12px;background:var(--campo)}.q2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qc{display:flex;gap:10px;flex-wrap:wrap}.qc label{position:relative;width:44px;height:44px}.qc input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.qc span{display:block;width:100%;height:100%;border-radius:50%;background:var(--k)!important;border:4px solid var(--bg)}.qc input:checked+span{outline:3px solid var(--ink)}
 #ev-g{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--or);font-weight:600;text-decoration:none;color:inherit}
+.ql.ya{opacity:.6}.ql.ya b{text-decoration:line-through}#h-evs .em{margin:0}#h-evn{min-height:44px}
+#gc-fila{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:14px;color:var(--mute)}#gc-fila[hidden],#ev-g[hidden]{display:none}#gc-fila button{min-height:44px;flex:none}#gc-id{width:100%;min-height:50px;border:1.5px solid var(--cb);border-radius:16px;padding:8px 16px;background:var(--campo)}#gc-nota:not(:empty){margin-top:12px;color:var(--or);font-weight:600}
 </style>
 </head>
 <body>
@@ -239,12 +241,12 @@ const d=window.claude?.hot?.data;if(!d||!Object.keys(d).length)abre();
  <header class="band top"><svg class="pai" viewBox="0 0 800 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#paisaje"/><use href="#frente"/></svg><div class="in">
   <div class="row"><h1 id="h-fecha">Hoy</h1><button type="button" id="modo"></button></div><p class="big" id="h-num">0 de 0</p><p class="sub" id="h-sub">hábitos hechos hoy</p>
   <div class="graf"><p id="h-gt">Tus últimos 7 días</p><div class="gb" id="h-graf"></div></div></div></header>
+ <div class="band"><div class="in"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Lo que tienes hoy</h2><button type="button" id="h-evn">Agregar</button></div><div id="h-evs"></div></div></div>
  <div class="band"><div class="in rc" id="rc"><div class="rct"><svg id="rc-f" viewBox="0 0 48 60" aria-hidden="true"><path d="M25 2c3 12 19 18 19 36a20 20 0 0 1-40 0C4 28 10 22 14 17c1 6 4 9 7 10C18 18 20 8 25 2z"/><path class="d" d="M25 28c1 6 8 9 8 17a9 9 0 0 1-18 0c0-5 3-8 5-11 1 3 2 4 4 5-1-4 0-8 1-11z"/></svg><div><h2>Racha completa</h2><p class="num" id="rc-n">0 días</p><p id="rc-s"></p></div></div>
   <div id="rc-l"></div><button type="button" class="pri" id="rc-ok" disabled>Activar racha de hoy</button><button type="button" id="rc-ay" hidden>Ayer completaste todo: activar ayer</button></div></div>
  <div class="band"><div class="in"><h2>Hábitos de hoy</h2><div id="h-lista"></div></div></div>
- <div class="band soft"><div class="in"><h2>Tu día</h2><div class="tiles">
+ <div class="band soft"><div class="in"><h2>Tu resumen</h2><div class="tiles">
   <button type="button" data-ir="analisis" id="h-ana" class="pri" hidden><span>Tu análisis semanal está listo</span><b>Ver</b></button>
-  <button type="button" data-ir="calendario"><span>Sigue en tu calendario</span><b class="num" id="h-cal">Nada hoy</b></button>
   <button type="button" data-ir="diario"><span>Diario de hoy</span><b class="num" id="h-dia">Sin escribir</b></button>
   <button type="button" data-ir="dinero"><span>Te queda esta semana</span><b class="num" id="h-din">$0</b></button>
   <button type="button" data-ir="cuentas"><span>Tengo en total</span><b class="num" id="h-tot">Agregar</b></button>
@@ -355,9 +357,20 @@ const d=window.claude?.hot?.data;if(!d||!Object.keys(d).length)abre();
  <header class="band top"><svg class="tira" viewBox="0 0 800 240" preserveAspectRatio="none" aria-hidden="true"><use href="#cerros"/></svg><svg class="robi" viewBox="-168 -168 336 336" aria-hidden="true"><use href="#eng"/></svg><svg class="tira" viewBox="0 0 800 240" preserveAspectRatio="none" aria-hidden="true"><use href="#cerrof"/></svg><div class="in"><h1 id="q-ano">Calendario</h1><p class="big" id="q-tit"></p><p class="sub" id="q-sub"></p></div></header>
  <div class="band q"><div class="in"><div class="qb"><button type="button" id="q-ant" aria-label="Anterior">‹</button><button type="button" id="q-hoy">Hoy</button><button type="button" id="q-sig" aria-label="Siguiente">›</button><button type="button" class="pri" id="q-nuevo">Crear</button></div>
   <div class="tabs" id="q-tabs"><button type="button" data-qv="mes">Mes</button><button type="button" data-qv="semana">Semana</button><button type="button" data-qv="dia">Día</button></div>
+  <div id="gc-fila" hidden><span id="gc-hora" role="status"></span><button type="button" id="gc-ya">Actualizar</button></div>
   <div id="q-mes"></div>
   <div id="q-hor"><div class="qh" id="q-cab"></div><div class="qs" id="q-scroll"><div class="qg" id="q-cuerpo"></div></div></div>
   <div id="q-lista"></div></div></div>
+ <div class="band soft"><div class="in"><h2>Google Calendar</h2>
+  <div id="gc-pasos"><p>Conéctalo para ver tus eventos de Google aquí y mandar a Google los que crees en Rumbo.</p>
+   <details id="gc-det" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:44px;line-height:44px">Conectar mi Google</summary>
+   <ol class="nbp"><li>Entra con tu Gmail personal y activa el calendario: toca <b>Habilitar</b>. Si te lo pide, crea un proyecto llamado <b>Rumbo</b>.<br><a href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com" target="_blank" rel="noopener">Activar calendario</a></li>
+   <li>En ese mismo proyecto, crea tu permiso en <b>modo personal</b>. Tipo de aplicación: <b>Aplicación web</b>.<br><a href="https://console.cloud.google.com/auth/overview/personal" target="_blank" rel="noopener">Crear permiso</a></li>
+   <li>En <b>Orígenes autorizados de JavaScript</b> pega esta dirección:<br><b id="gc-origen" style="overflow-wrap:anywhere"></b><br><button type="button" id="gc-copia" style="margin-top:8px">Copiar dirección</button></li>
+   <li>Copia el <b>ID de cliente</b> y pégalo aquí. El <b>secreto</b> no se usa: no lo pegues ni lo mandes.<form id="gc-form" style="display:grid;gap:10px;margin-top:8px"><input id="gc-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ID de cliente de Google" placeholder="...apps.googleusercontent.com"><button class="pri">Conectar con Google</button></form></li></ol></details></div>
+  <p id="gc-nota" role="status"></p>
+  <div id="gc-si" hidden><p>Cada evento se edita donde lo creaste. Los de Google abren en Google.</p><div class="act" style="margin-top:14px"><button type="button" id="gc-off">Desconectar Google</button></div></div></div></div>
+</section>
  <dialog id="ev"><form id="ev-form" class="f" novalidate><h2 id="ev-t">Nuevo evento</h2>
   <div><label class="lb" for="ev-tit">Título</label><input id="ev-tit" type="text" maxlength="80" autocomplete="off" placeholder="Ej. Clase de control"></div>
   <div><label class="lb" for="ev-dia">Día</label><input id="ev-dia" type="date"></div>
@@ -370,7 +383,6 @@ const d=window.claude?.hot?.data;if(!d||!Object.keys(d).length)abre();
   <p class="err" id="ev-err" role="alert" hidden></p>
   <div class="act"><button class="pri" id="ev-ok">Guardar</button><button type="button" id="ev-no">Cancelar</button></div>
   <div class="act" id="ev-mas" hidden><a id="ev-g" target="_blank" rel="noopener">Agregar a Google Calendar</a><button type="button" id="ev-solo">Quitar solo este día</button><button type="button" id="ev-del">Borrar</button></div></form></dialog>
-</section>
 <section class="v" id="v-dinero" hidden>
 
 <header class="band top"><svg class="tira" viewBox="0 0 800 240" preserveAspectRatio="none" aria-hidden="true"><use href="#cerros"/></svg><svg class="robi" viewBox="-168 -168 336 336" aria-hidden="true"><use href="#eng"/></svg><svg class="tira" viewBox="0 0 800 240" preserveAspectRatio="none" aria-hidden="true"><use href="#cerrof"/></svg><div class="in">
@@ -793,7 +805,7 @@ $('ev-dias').innerHTML=DL.map((l,i)=>`<label><input type="checkbox" id="evd-${i}
 const mn=h=>{const[a,b]=h.split(':').map(Number);return a*60+b},hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),h12=h=>{const m=mn(h),a=Math.floor(m/60);return`${a%12||12}:${String(m%60).padStart(2,'0')} ${a<12?'a.m.':'p.m.'}`};
 const kEv=e=>`--k:${QC[e.color]||QC[0]}`;
 function cae(e,d){if(d<e.dia||e.hasta&&d>e.hasta||e.menos.includes(d))return false;return!e.rep?d===e.dia:e.rep==='dia'||(e.rep==='semana'?e.dias.includes(dsem(d)):e.rep==='mes'?d.slice(8)===e.dia.slice(8):d.slice(5)===e.dia.slice(5))}
-const evDe=d=>D.eventos.filter(e=>cae(e,d)).sort((a,b)=>(a.ini||'').localeCompare(b.ini||'')||a.ts-b.ts);
+const evDe=d=>[...D.eventos.filter(e=>cae(e,d)),...(window.RUMBO_GOOGLE?.de(d)||[])].sort((a,b)=>(a.ini||'').localeCompare(b.ini||'')||a.ts-b.ts);
 const largo=d=>{const f=dt(d).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});return f[0].toUpperCase()+f.slice(1)};
 const primero=d=>d.slice(0,8)+'01',masMes=(d,n)=>{const x=dt(primero(d));x.setMonth(x.getMonth()+n);return iso(x)};
 // Reparte en columnas los eventos que se enciman
@@ -801,7 +813,7 @@ function acomoda(l){const o=[];let g=[],fin=-1;const cierra=()=>{const c=[];g.fo
  l.forEach(e=>{const a=mn(e.ini),b=Math.max(mn(e.fin),a+30);if(a>=fin&&g.length)cierra();g.push({e,a,b});fin=Math.max(a>=fin?-1:fin,b)});if(g.length)cierra();return o}
 function pintaCal(){const H=hoy(),m=dt(qD),nm=m.toLocaleDateString('es-MX',{month:'long'}),ho=evDe(H),ah=hm(new Date().getHours()*60+new Date().getMinutes()),sig=ho.find(e=>e.ini&&e.fin>ah);
  $('q-ano').textContent=m.getFullYear();$('q-tit').textContent=nm[0].toUpperCase()+nm.slice(1);$('q-sub').textContent=!ho.length?'Hoy no tienes eventos.':sig?`Hoy: ${pl(ho.length,'evento','eventos')}. ${sig.ini<=ah?'Ahora':'Sigue'}: ${sig.titulo}, ${h12(sig.ini)}`:`Hoy: ${pl(ho.length,'evento','eventos')}.`;
- $('h-cal').textContent=sig?`${sig.titulo.length>16?sig.titulo.slice(0,15)+'…':sig.titulo}, ${h12(sig.ini)}`:ho.some(e=>!e.ini)?ho.find(e=>!e.ini).titulo.slice(0,20):ho.length?'Terminaste':'Nada hoy';
+ $('h-evs').innerHTML=ho.map(e=>{const y=e.ini&&e.fin<=ah,a=e.ini&&e.ini<=ah&&!y;return`<button type="button" class="ql${y?' ya':''}" style="${kEv(e)}" data-qe="${esc(e.id)}" data-d="${H}"><i></i><span><b>${esc(e.titulo)}</b>${e.nota||a||y?`<small>${a?'Ahora':y?'Ya pasó':''}${e.nota&&(a||y)?' · ':''}${esc(e.nota)}</small>`:''}</span><span>${e.ini?`${h12(e.ini)}<small>${h12(e.fin)}</small>`:'Todo el día'}</span></button>`}).join('')||'<p class="em">Nada en tu calendario para hoy.</p>';
  document.querySelectorAll('[data-qv]').forEach(b=>b.dataset.qv===qV?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
  $('q-mes').hidden=$('q-lista').hidden=qV!=='mes';$('q-hor').hidden=qV==='mes';if(vista!=='calendario')return;
  if(qV==='mes'){const p=primero(qD),a=lunes(p),n=Math.ceil((dsem(p)+new Date(m.getFullYear(),m.getMonth()+1,0).getDate())/7)*7;let h=DL.map(l=>`<b>${l}</b>`).join('');
@@ -815,24 +827,30 @@ function pintaCal(){const H=hoy(),m=dt(qD),nm=m.toLocaleDateString('es-MX',{mont
 const qVe=(d,v)=>{qD=d;if(v){qV=v;graba('rumbo-cal',v)}qBaja=true;pintaCal()},qMueve=n=>qVe(qV==='mes'?masMes(qD,n):add(qD,qV==='dia'?n:7*n));
 $('q-ant').onclick=()=>qMueve(-1);$('q-sig').onclick=()=>qMueve(1);$('q-hoy').onclick=()=>qVe(hoy());$('q-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-qv]');if(b)qVe(qD,b.dataset.qv)});
 {let x=0,y=0;['q-mes','q-cab'].forEach(i=>{$(i).addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});$(i).addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>60&&Math.abs(dy)<45)qMueve(dx<0?1:-1)},{passive:true})})}
-$('v-calendario').addEventListener('click',e=>{const q=e.target.closest('[data-qe]');if(q){const x=D.eventos.find(o=>o.id===q.dataset.qe);if(x)evAbre(x,q.dataset.d);return}
+const evToca=e=>{const q=e.target.closest('[data-qe]');if(!q)return false;const x=D.eventos.find(o=>o.id===q.dataset.qe),g=window.RUMBO_GOOGLE?.busca(q.dataset.qe);if(x)evAbre(x,q.dataset.d);else if(/^https:\/\/(www|calendar)\.google\.com\//.test(g?.g||''))open(g.g,'_blank','noopener');return true};
+$('h-evs').addEventListener('click',evToca);
+$('v-calendario').addEventListener('click',e=>{if(evToca(e))return;
  const d=e.target.closest('[data-qd]');if(d)return qVe(d.dataset.qd);const c=e.target.closest('[data-qc]');if(c)return qVe(c.dataset.qc,'dia');
  const h=e.target.closest('[data-qh]');if(h){const m=Math.min(1380,Math.floor((e.clientY-h.getBoundingClientRect().top)/PXH*2)*30);evAbre({dia:h.dataset.qh,ini:hm(m),fin:hm(Math.min(1439,m+60))})}});
-$('q-nuevo').onclick=()=>{const m=Math.min(1380,(new Date().getHours()+1)*60);evAbre({dia:qD,ini:hm(m),fin:hm(Math.min(1439,m+60))})};
+const evNuevo=d=>{const m=Math.min(1380,(new Date().getHours()+1)*60);evAbre({dia:d,ini:hm(m),fin:hm(Math.min(1439,m+60))})};
+$('q-nuevo').onclick=()=>evNuevo(qD);$('h-evn').onclick=()=>evNuevo(hoy());
 const evErr=t=>{$('ev-err').textContent=t;$('ev-err').hidden=!t};
 function evVe(){const t=$('ev-todo').checked,r=$('ev-rep').value;$('ev-hs').hidden=t;$('ev-rd').hidden=r!=='semana';$('ev-rh').hidden=!r;if(r==='semana'&&$('ev-dia').value&&!DL.some((_,i)=>$('evd-'+i).checked))$('evd-'+dsem($('ev-dia').value)).checked=true}
 function evLee(){return{titulo:$('ev-tit').value.trim(),dia:$('ev-dia').value,ini:$('ev-todo').checked?'':$('ev-ini').value,fin:$('ev-todo').checked?'':$('ev-fin').value,color:Number(val('evc')),rep:$('ev-rep').value,dias:$('ev-rep').value==='semana'?DL.map((_,i)=>i).filter(i=>$('evd-'+i).checked):[],hasta:$('ev-rep').value?$('ev-has').value:'',nota:$('ev-nota').value.trim()}}
 function evAbre(o,ref){if(!listo('eventos'))return;evE=o.id||null;evRef=ref||null;evErr('');$('ev-t').textContent=evE?'Editar evento':'Nuevo evento';$('ev-tit').value=o.titulo||'';$('ev-dia').value=o.dia||qD;$('ev-todo').checked=o.ini==='';$('ev-ini').value=o.ini||'09:00';$('ev-fin').value=o.fin||'10:00';pon('evc',o.color||0);$('ev-rep').value=o.rep||'';DL.forEach((_,i)=>$('evd-'+i).checked=(o.dias||[]).includes(i));$('ev-has').value=o.hasta||'';$('ev-nota').value=o.nota||'';
  $('ev-mas').hidden=!evE;$('ev-solo').hidden=!(evE&&o.rep&&evRef);$('ev-del').textContent=o.rep?'Borrar todos':'Borrar';if(evE)$('ev-g').href=gLiga(o);evVe();if(!$('ev').open)$('ev').showModal();$('ev').scrollTop=0;if(!evE)$('ev-tit').focus()}
+// Primera fecha real y regla de repetición, en el formato que entiende Google
+function evBase(e){let d=e.dia,i=0;while(i<3000&&!cae(e,d)){d=add(d,1);i++}if(i===3000)return null;const c=x=>x.replace(/-/g,''),fin=e.hasta?';UNTIL='+(e.ini?new Date(e.hasta+'T23:59:59').toISOString().replace(/[-:]|\.\d+/g,''):c(e.hasta)):'';
+ return{dia:d,menos:e.rep?e.menos.filter(x=>x>d).sort():[],regla:e.rep?'RRULE:FREQ='+{dia:'DAILY',semana:'WEEKLY',mes:'MONTHLY',ano:'YEARLY'}[e.rep]+(e.rep==='semana'?';BYDAY='+e.dias.map(k=>['MO','TU','WE','TH','FR','SA','SU'][k]).join(','):'')+fin:''}}
 // Abre Google Calendar con el evento ya lleno
-function gLiga(e){let d=e.dia;for(let i=0;i<400&&!cae(e,d);i++)d=add(d,1);const c=s=>s.replace(/-/g,''),p=new URLSearchParams({action:'TEMPLATE',text:e.titulo,dates:e.ini?`${c(d)}T${e.ini.replace(':','')}00/${c(d)}T${e.fin.replace(':','')}00`:`${c(d)}/${c(add(d,1))}`,ctz:Intl.DateTimeFormat().resolvedOptions().timeZone});if(e.nota)p.set('details',e.nota);
- if(e.rep)p.set('recur','RRULE:FREQ='+{dia:'DAILY',semana:'WEEKLY',mes:'MONTHLY',ano:'YEARLY'}[e.rep]+(e.rep==='semana'?';BYDAY='+e.dias.map(i=>['MO','TU','WE','TH','FR','SA','SU'][i]).join(','):'')+(e.hasta?`;UNTIL=${c(e.hasta)}T235959Z`:''));return'https://calendar.google.com/calendar/render?'+p}
+function gLiga(e){const b=evBase(e)||{dia:e.dia,regla:''},c=b.dia.replace(/-/g,''),p=new URLSearchParams({action:'TEMPLATE',text:e.titulo,dates:e.ini?`${c}T${e.ini.replace(':','')}00/${c}T${e.fin.replace(':','')}00`:`${c}/${add(b.dia,1).replace(/-/g,'')}`,ctz:Intl.DateTimeFormat().resolvedOptions().timeZone});if(e.nota)p.set('location',e.nota);if(b.regla)p.set('recur',b.regla);return'https://calendar.google.com/calendar/render?'+p}
+window.RUMBO_CAL={base:evBase,pinta:()=>{if(carg.eventos)pintaCal()}};
 ['ev-todo','ev-rep','ev-dia'].forEach(i=>$(i).addEventListener('change',evVe));
 {let du=60;$('ev-ini').addEventListener('focus',()=>{const a=$('ev-ini').value,b=$('ev-fin').value;du=a&&b&&b>a?mn(b)-mn(a):60});$('ev-ini').addEventListener('change',()=>{if($('ev-ini').value)$('ev-fin').value=hm(Math.min(1439,mn($('ev-ini').value)+du))})}
 $('ev-no').onclick=()=>$('ev').close();$('ev').addEventListener('click',e=>{if(e.target===$('ev')){const r=$('ev').getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)$('ev').close()}});
 $('ev-form').addEventListener('submit',async e=>{e.preventDefault();const o=evLee(),a=D.eventos.find(x=>x.id===evE);if(!o.titulo)return evErr('Ponle un título.');if(!o.dia)return evErr('Elige el día.');if(!$('ev-todo').checked&&(!o.ini||!o.fin))return evErr('Elige a qué hora empieza y termina.');if(o.ini&&o.fin<=o.ini)return evErr('Debe terminar después de empezar, el mismo día.');if(o.rep==='semana'&&!o.dias.length)return evErr('Elige al menos un día de la semana.');if(o.hasta&&o.hasta<o.dia)return evErr('La fecha final va después del primer día.');
  $('ev-ok').disabled=true;try{await(evE?col('eventos').doc(evE):col('eventos').doc()).set({...o,menos:a?a.menos:[],ts:a?a.ts:Date.now()});$('ev').close();toast('Evento guardado.');if(!a&&!o.rep)qVe(o.dia)}catch{evErr('No se guardó. Intenta otra vez.')}$('ev-ok').disabled=false});
-$('ev-del').onclick=async()=>{const x=D.eventos.find(o=>o.id===evE);try{if(x)await quita('eventos',x);$('ev').close()}catch{evErr('No se pudo borrar.')}};
+$('ev-del').onclick=async()=>{const x=D.eventos.find(o=>o.id===evE);try{if(x){await quita('eventos',x);window.RUMBO_GOOGLE?.borra(x.id)}$('ev').close()}catch{evErr('No se pudo borrar.')}};
 $('ev-solo').onclick=async()=>{const x=D.eventos.find(o=>o.id===evE),r=evRef;if(!x)return;const{id,...o}=x;try{await col('eventos').doc(id).set({...o,menos:[...o.menos,r]});$('ev').close();toast('Quitado solo ese día.',async()=>{await col('eventos').doc(id).set(o);toast('Recuperado.')})}catch{evErr('No se guardó.')}};
 
 // ---- Racha completa: solo se activa si todas las secciones están al día
