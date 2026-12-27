@@ -192,6 +192,7 @@ select{width:100%;min-height:50px;font:inherit;color:inherit;background:var(--ca
 #ev-g{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--or);font-weight:600;text-decoration:none;color:inherit}
 .ql.ya{opacity:.6}.ql.ya b{text-decoration:line-through}#h-evs .em{margin:0}#h-evn{min-height:44px}
 #gc-fila{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:14px;color:var(--mute)}#gc-fila[hidden],#ev-g[hidden]{display:none}#gc-fila button{min-height:44px;flex:none}#gc-id{width:100%;min-height:50px;border:1.5px solid var(--cb);border-radius:16px;padding:8px 16px;background:var(--campo)}#gc-nota:not(:empty){margin-top:12px;color:var(--or);font-weight:600}
+#gc-fila{flex-wrap:wrap}#gc-hora{flex:1 1 130px}#gc-bs{display:flex;gap:8px;flex-wrap:wrap}.gcc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--bc)}.gcc span{min-width:0;overflow-wrap:anywhere}.gcc small{display:block;color:var(--mute);font-size:14px}.gcc button{flex:none;min-height:44px}#gc-pr{margin:14px 0}#gc-pr[hidden]{display:none}#gc-prin{width:100%}
 </style>
 </head>
 <body>
@@ -357,19 +358,20 @@ const d=window.claude?.hot?.data;if(!d||!Object.keys(d).length)abre();
  <header class="band top"><svg class="tira" viewBox="0 0 800 240" preserveAspectRatio="none" aria-hidden="true"><use href="#cerros"/></svg><svg class="robi" viewBox="-168 -168 336 336" aria-hidden="true"><use href="#eng"/></svg><svg class="tira" viewBox="0 0 800 240" preserveAspectRatio="none" aria-hidden="true"><use href="#cerrof"/></svg><div class="in"><h1 id="q-ano">Calendario</h1><p class="big" id="q-tit"></p><p class="sub" id="q-sub"></p></div></header>
  <div class="band q"><div class="in"><div class="qb"><button type="button" id="q-ant" aria-label="Anterior">‹</button><button type="button" id="q-hoy">Hoy</button><button type="button" id="q-sig" aria-label="Siguiente">›</button><button type="button" class="pri" id="q-nuevo">Crear</button></div>
   <div class="tabs" id="q-tabs"><button type="button" data-qv="mes">Mes</button><button type="button" data-qv="semana">Semana</button><button type="button" data-qv="dia">Día</button></div>
-  <div id="gc-fila" hidden><span id="gc-hora" role="status"></span><button type="button" id="gc-ya">Actualizar</button></div>
+  <div id="gc-fila" hidden><span id="gc-hora" role="status"></span><span id="gc-bs"></span></div>
   <div id="q-mes"></div>
   <div id="q-hor"><div class="qh" id="q-cab"></div><div class="qs" id="q-scroll"><div class="qg" id="q-cuerpo"></div></div></div>
   <div id="q-lista"></div></div></div>
  <div class="band soft"><div class="in"><h2>Google Calendar</h2>
-  <div id="gc-pasos"><p>Conéctalo para ver tus eventos de Google aquí y mandar a Google los que crees en Rumbo.</p>
-   <details id="gc-det" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:44px;line-height:44px">Conectar mi Google</summary>
-   <ol class="nbp"><li>Entra con tu Gmail personal y activa el calendario: toca <b>Habilitar</b>. Si te lo pide, crea un proyecto llamado <b>Rumbo</b>.<br><a href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fconsole.cloud.google.com%2Fapis%2Flibrary%2Fcalendar-json.googleapis.com" target="_blank" rel="noopener">Activar calendario</a></li>
+  <p id="gc-nota" role="status"></p>
+  <div id="gc-si" hidden><div id="gc-ctas"></div><div id="gc-pr" hidden><label class="lb" for="gc-prin">Copiar mis eventos de Rumbo a</label><select id="gc-prin"></select></div><p style="color:var(--mute);margin-top:12px">Cada evento se edita donde lo creaste. Los de Google abren en Google.</p></div>
+  <div id="gc-pasos"><p id="gc-intro">Mira aquí tus eventos de Google, de una o varias cuentas, y manda a Google los que crees en Rumbo.</p>
+   <details id="gc-det" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:44px;line-height:44px" id="gc-tit">Conectar mi Google</summary>
+   <p id="gc-otra" style="color:var(--mute)">¿Es tu segunda cuenta? Un permiso en modo personal solo sirve para la cuenta que lo creó: haz los pasos entrando con esa otra cuenta.</p>
+   <ol class="nbp"><li>Entra con la cuenta que quieres conectar y activa el calendario: toca <b>Habilitar</b>. Si te lo pide, crea un proyecto llamado <b>Rumbo</b>.<br><a href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fconsole.cloud.google.com%2Fapis%2Flibrary%2Fcalendar-json.googleapis.com" target="_blank" rel="noopener">Activar calendario</a></li>
    <li>En ese mismo proyecto, crea tu permiso en <b>modo personal</b>. Tipo de aplicación: <b>Aplicación web</b>.<br><a href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fconsole.cloud.google.com%2Fauth%2Foverview%2Fpersonal" target="_blank" rel="noopener">Crear permiso</a></li>
    <li>En <b>Orígenes autorizados de JavaScript</b> pega esta dirección:<br><b id="gc-origen" style="overflow-wrap:anywhere"></b><br><button type="button" id="gc-copia" style="margin-top:8px">Copiar dirección</button></li>
-   <li>Copia el <b>ID de cliente</b> y pégalo aquí. El <b>secreto</b> no se usa: no lo pegues ni lo mandes.<form id="gc-form" style="display:grid;gap:10px;margin-top:8px"><input id="gc-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ID de cliente de Google" placeholder="...apps.googleusercontent.com"><button class="pri">Conectar con Google</button><small>Elige la misma cuenta con la que creaste el permiso. Si no sale, toca <b>Usar otra cuenta</b>.</small></form></li></ol></details></div>
-  <p id="gc-nota" role="status"></p>
-  <div id="gc-si" hidden><p id="gc-cta" style="font-weight:600;overflow-wrap:anywhere;margin-bottom:8px"></p><p>Cada evento se edita donde lo creaste. Los de Google abren en Google.</p><div class="act" style="margin-top:14px"><button type="button" id="gc-off">Desconectar o cambiar de cuenta</button></div></div></div></div>
+   <li>Copia el <b>ID de cliente</b> y pégalo aquí. El <b>secreto</b> no se usa: no lo pegues ni lo mandes.<form id="gc-form" style="display:grid;gap:10px;margin-top:8px"><input id="gc-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ID de cliente de Google" placeholder="...apps.googleusercontent.com"><button class="pri">Conectar con Google</button><small>Elige la misma cuenta con la que creaste el permiso. Si no sale, toca <b>Usar otra cuenta</b>.</small></form></li></ol></details></div></div></div>
 </section>
  <dialog id="ev"><form id="ev-form" class="f" novalidate><h2 id="ev-t">Nuevo evento</h2>
   <div><label class="lb" for="ev-tit">Título</label><input id="ev-tit" type="text" maxlength="80" autocomplete="off" placeholder="Ej. Clase de control"></div>
