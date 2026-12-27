@@ -133,7 +133,7 @@ body{padding-bottom:110px}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #nav{max-width:640px}@media(max-width:400px){#nav button{font-size:12px}#nav{inset-inline:6px;padding:4px}}
 textarea{width:100%;font:inherit;font-size:17px;line-height:1.6;color:inherit;background:var(--campo);border:1.5px solid var(--cb);border-radius:20px;padding:14px 16px;resize:vertical;min-height:160px}
-#d-tit{font-size:clamp(44px,12.5vw,84px)}
+#d-tit{font-size:clamp(42px,12vw,84px)}#d-agr{flex:none}.fd{font-size:17px;margin:22px 0 10px}
 .animo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.animo label{position:relative;cursor:pointer}.animo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .animo span{display:grid;justify-items:center;gap:6px;padding:10px 0;border-radius:20px;font-size:13px;font-weight:600;text-align:center;line-height:1.2}
 .cara{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;flex:none}
@@ -212,17 +212,18 @@ textarea{width:100%;font:inherit;font-size:17px;line-height:1.6;color:inherit;ba
 </section>
 
 <section class="v" id="v-diario" hidden>
- <header class="band top"><svg class="tira" viewBox="0 0 800 240" preserveAspectRatio="none" aria-hidden="true"><use href="#cerros"/></svg><div class="in"><h1>Diario</h1><p class="big" id="d-tit">¿Cómo estás?</p><p class="sub" id="d-reloj"></p></div></header>
+ <header class="band top"><svg class="tira" viewBox="0 0 800 240" preserveAspectRatio="none" aria-hidden="true"><use href="#cerros"/></svg><div class="in"><h1>Diario</h1><p class="big" id="d-tit">¿Cómo te fue?</p><p class="sub" id="d-reloj"></p></div></header>
  <div class="band"><div class="in"><form id="d-form" class="f">
-  <div><label class="lb" for="d-texto" id="d-t">Escribe lo que piensas y sientes</label><textarea id="d-texto" rows="6" maxlength="20000" placeholder="Hoy me pasó que..."></textarea></div>
-  <fieldset><legend>En general, ¿cómo te sientes?</legend><div class="animo" id="d-animo"></div></fieldset>
-  <fieldset><legend>¿Qué sentimientos hay?</legend><div class="chips" id="d-sent"></div></fieldset>
-  <fieldset><legend>¿Con qué tiene que ver? (opcional)</legend><div class="chips" id="d-ctx"></div></fieldset>
+  <div><label class="lb" for="d-texto" id="d-t">¿Qué hiciste hoy?</label><textarea id="d-texto" rows="8" maxlength="20000" placeholder="En la mañana fui a..., luego comí con..., en la tarde..."></textarea></div>
+  <fieldset id="d-cual"><legend>¿De qué día es?</legend><div class="chips"><label><input type="radio" name="ddia" id="dd-0" value="0" checked><span>Hoy</span></label><label><input type="radio" name="ddia" id="dd-1" value="1"><span>Ayer</span></label></div></fieldset>
+  <fieldset><legend>¿Qué hubo en tu día?</legend><div class="chips" id="d-ctx"></div><div class="row" style="margin-top:10px"><input type="text" id="d-otra" maxlength="30" autocomplete="off" aria-label="Otra actividad" placeholder="Otra actividad"><button type="button" id="d-agr">Agregar</button></div></fieldset>
+  <fieldset><legend>En general, ¿cómo te sentiste?</legend><div class="animo" id="d-animo"></div></fieldset>
+  <fieldset><legend>¿Qué sentimientos hubo?</legend><div class="chips" id="d-sent"></div></fieldset>
   <p class="err" id="d-err" role="alert" hidden></p>
   <div class="act"><button class="pri" id="d-ok">Guardar en mi diario</button><button type="button" id="d-no" hidden>Cancelar</button><button type="button" id="d-del" hidden>Borrar</button></div></form>
   <p class="apoyo" id="d-apoyo" hidden></p></div></div>
  <div class="band soft"><div class="in"><h2>Tu ánimo, últimos 7 días</h2><div class="days" id="d-days"></div><button type="button" class="pri" data-ir="analisis" style="margin-top:18px;width:100%">Ver qué te hace sentir mejor</button></div></div>
- <div class="band"><div class="in"><h2>Lo que has escrito</h2><div id="d-lista"></div><button type="button" id="d-mas" hidden style="margin-top:12px">Ver más</button></div></div>
+ <div class="band"><div class="in"><h2>Tus días</h2><div id="d-lista"></div><button type="button" id="d-mas" hidden style="margin-top:12px">Ver más</button></div></div>
 </section>
 
 <section class="v" id="v-analisis" hidden>
@@ -230,7 +231,7 @@ textarea{width:100%;font:inherit;font-size:17px;line-height:1.6;color:inherit;ba
  <div class="band"><div class="in"><div class="chips" role="radiogroup" aria-label="Periodo"><label><input type="radio" name="per" id="a-30" value="30"><span>30 días</span></label><label><input type="radio" name="per" id="a-90" value="90" checked><span>90 días</span></label><label><input type="radio" name="per" id="a-0" value="3650"><span>Todo</span></label></div>
   <p class="apoyo" id="a-apoyo" hidden></p><div id="a-res"></div></div></div>
  <div class="band soft"><div class="in"><h2>Sentimientos más frecuentes</h2><div id="a-sent"></div></div></div>
- <div class="band"><div class="in"><p class="em">El análisis se hace dentro de la app, sin IA. Compara tu ánimo en los días en que algo pasó y en los que no. Que dos cosas coincidan no prueba que una cause la otra. No es un diagnóstico.</p></div></div>
+ <div class="band"><div class="in"><p class="em">El análisis se hace dentro de la app, sin IA. Compara tu ánimo en los días en que algo pasó y en los que no: hábitos, actividades, comida y palabras que repites en tu diario. Que dos cosas coincidan no prueba que una cause la otra. No es un diagnóstico.</p></div></div>
 </section>
 
 <section class="v" id="v-enfoque" hidden>
@@ -501,57 +502,72 @@ function pintaEj(){const w=lunes(hoy()),s=D.sesiones.filter(x=>x.dia>=w),H=D.ses
  html('s-lista',D.sesiones.slice(0,30).map(s=>`<div class="rt"><div><b>${esc(s.nombre)}</b><small>${cuando(s.dia)}, ${s.min} min. ${s.ej.map(x=>{const p=Math.max(...x.sets.map(z=>z.p||0));return esc(x.n)+' '+pl(x.sets.length,'serie','series')+(p?` (${p} lb)`:'')}).join(', ')}</small></div><button type="button" data-s="${esc(s.id)}" aria-label="Borrar ${esc(s.nombre)} de ${cuando(s.dia)}">Borrar</button></div>`).join('')||'<p class="em">Aquí verás tus entrenamientos terminados.</p>')}
 
 // ---- Diario
-const ANIMO=['Muy mal','Mal','Normal','Bien','Muy bien'],SENT=['Alegría','Calma','Motivación','Orgullo','Gratitud','Amor','Energía','Esperanza','Tristeza','Ansiedad','Estrés','Enojo','Frustración','Soledad','Culpa','Cansancio','Aburrimiento','Confusión'],CTX=['Escuela','Trabajo','Familia','Amigos','Pareja','Dinero','Salud','Sueño','Tiempo a solas','Diversión'],TIPOS=['Casera','Antojitos','Comida rápida','Dulce','Frutas y verduras','Café o energizante'];
+const ANIMO=['Muy mal','Mal','Normal','Bien','Muy bien'],SENT=['Alegría','Calma','Motivación','Orgullo','Gratitud','Amor','Energía','Esperanza','Tristeza','Ansiedad','Estrés','Enojo','Frustración','Soledad','Culpa','Cansancio','Aburrimiento','Confusión'],ACT=['Clases','Estudiar','Trabajo','Amigos','Familia','Pareja','Salir','Videojuegos','Series o pelis','Quehaceres','Descansar','Tiempo a solas'],TIPOS=['Casera','Antojitos','Comida rápida','Dulce','Frutas y verduras','Café o energizante'];
 const BOCA=['M8 17q4-4.500 8 0','M8.500 16.300q3.500-2 7 0','M8.500 15.700h7','M8.500 15q3.500 2.600 7 0','M8 14.200q4 5.600 8 0'],cara=n=>`<svg class="cara" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9.500v.6M15 9.500v.6"/><path d="${BOCA[n-1]}"/></svg>`;
-const fichas=(id,pre,l)=>$(id).innerHTML=l.map((x,i)=>`<label><input type="checkbox" id="${pre}${i}" value="${x}"><span>${x}</span></label>`).join(''),elegidas=id=>[...$(id).querySelectorAll(':checked')].map(x=>x.value),marcadas=(id,l)=>$(id).querySelectorAll('input').forEach(x=>x.checked=(l||[]).includes(x.value));
-fichas('d-sent','ds-',SENT);fichas('d-ctx','dx-',CTX);fichas('c-tipos','ct-',TIPOS);
+const fichas=(id,pre,l)=>$(id).innerHTML=l.map((x,i)=>`<label><input type="checkbox" id="${pre}${i}" value="${esc(x)}"><span>${esc(x)}</span></label>`).join(''),elegidas=id=>[...$(id).querySelectorAll(':checked')].map(x=>x.value),marcadas=(id,l)=>$(id).querySelectorAll('input').forEach(x=>x.checked=(l||[]).includes(x.value));
+fichas('d-sent','ds-',SENT);fichas('c-tipos','ct-',TIPOS);
 $('d-animo').innerHTML=ANIMO.map((t,i)=>`<label><input type="radio" name="animo" id="da-${i+1}" value="${i+1}"><span>${cara(i+1)}${t}</span></label>`).join('');
 const hora=t=>new Date(t).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit',hour12:true}),dAni=()=>Number(document.querySelector('[name=animo]:checked')?.value||0);
 const APOYO='Siento que estés pasando por algo difícil. No tienes que cargarlo a solas: háblalo hoy con alguien de confianza. En México también puedes llamar gratis a la Línea de la Vida, 800 911 2000. Si estás en peligro, llama al 911.';
-let dEd=null,dTope=15;
+let dEd=null,dTope=15,dActs='';
+// Actividades: las de siempre y las que tú agregues
+function dAct(extra=[]){const m=elegidas('d-ctx'),l=[],v=new Set;[...ACT,...D.diario.flatMap(x=>x.ctx),...m,...extra].forEach(x=>{const k=x.toLowerCase();if(!v.has(k)){v.add(k);l.push(x)}});const s=JSON.stringify(l);if(s!==dActs){dActs=s;fichas('d-ctx','dx-',l);marcadas('d-ctx',m)}}
+dAct();
+function dOtra(){const t=$('d-otra').value.trim().replace(/\s+/g,' ');if(!t)return;const x=t[0].toUpperCase()+t.slice(1),m=elegidas('d-ctx');dAct([x]);const r=[...$('d-ctx').querySelectorAll('input')].find(i=>i.value.toLowerCase()===x.toLowerCase());marcadas('d-ctx',[...m,r.value]);$('d-otra').value='';dBorr()}
+$('d-agr').onclick=dOtra;$('d-otra').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();dOtra()}});
 const dBorr=()=>graba('rumbo-diario-b',{t:$('d-texto').value,a:dAni(),s:elegidas('d-sent'),x:elegidas('d-ctx'),e:dEd});
-function dPon(o){$('d-texto').value=o.t||'';document.querySelectorAll('[name=animo]').forEach(r=>r.checked=Number(r.value)===o.a);marcadas('d-sent',o.s);marcadas('d-ctx',o.x);dModo(o.e||null)}
-function dModo(id){dEd=id;$('d-t').textContent=id?'Editar lo que escribiste':'Escribe lo que piensas y sientes';$('d-ok').textContent=id?'Guardar cambios':'Guardar en mi diario';$('d-no').hidden=$('d-del').hidden=!id}
-function dLimpia(){dPon({});$('d-err').hidden=true;graba('rumbo-diario-b',null)}
+function dPon(o){$('d-texto').value=o.t||'';document.querySelectorAll('[name=animo]').forEach(r=>r.checked=Number(r.value)===o.a);marcadas('d-sent',o.s);marcadas('d-ctx',[]);dAct(o.x);marcadas('d-ctx',o.x);dModo(o.e||null)}
+function dModo(id){dEd=id;$('d-cual').hidden=!!id;$('dd-0').checked=true;dQue(id);$('d-ok').textContent=id?'Guardar cambios':'Guardar en mi diario';$('d-no').hidden=$('d-del').hidden=!id}
+function dQue(id){$('d-t').textContent=id?'Editar lo que escribiste':$('dd-1').checked?'¿Qué hiciste ayer?':'¿Qué hiciste hoy?'}
+document.querySelectorAll('[name=ddia]').forEach(r=>r.addEventListener('change',()=>dQue(dEd)));
+function dLimpia(){$('d-otra').value='';dPon({});$('d-err').hidden=true;graba('rumbo-diario-b',null)}
 {const b=lee('rumbo-diario-b',null);if(b)dPon(b)}
 $('d-form').addEventListener('input',dBorr);$('d-no').onclick=dLimpia;
 const dReloj=()=>{const n=new Date(),f=n.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});$('d-reloj').textContent=`${f[0].toUpperCase()+f.slice(1)}, ${hora(n)}`};dReloj();setInterval(dReloj,10000);
 $('d-form').addEventListener('submit',async e=>{e.preventDefault();if(!listo('diario'))return;const animo=dAni(),texto=$('d-texto').value.trim(),err=t=>{$('d-err').textContent=t;$('d-err').hidden=!t};
- if(!animo)return err('Elige cómo te sientes en general.');err('');const a=D.diario.find(x=>x.id===dEd),ts=a?a.ts:Date.now();
- $('d-ok').disabled=true;try{await(dEd?col('diario').doc(dEd):col('diario').doc()).set({texto,animo,sent:elegidas('d-sent'),ctx:elegidas('d-ctx'),dia:a?a.dia:iso(new Date(ts)),ts});dLimpia();$('d-apoyo').textContent=APOYO;$('d-apoyo').hidden=animo>1;toast(a?'Cambios guardados.':`Guardado: ${hora(ts)}`)}catch{err('No se guardó. Lo que escribiste sigue aquí; intenta otra vez.')}$('d-ok').disabled=false});
+ if(!animo)return err('Elige cómo te sentiste en general.');err('');dOtra();const a=D.diario.find(x=>x.id===dEd),ts=a?a.ts:Date.now();
+ $('d-ok').disabled=true;try{await(dEd?col('diario').doc(dEd):col('diario').doc()).set({texto,animo,sent:elegidas('d-sent'),ctx:elegidas('d-ctx'),dia:a?a.dia:add(iso(new Date(ts)),$('dd-1').checked?-1:0),ts});dLimpia();$('d-apoyo').textContent=APOYO;$('d-apoyo').hidden=animo>1;toast(a?'Cambios guardados.':`Guardado: ${hora(ts)}`)}catch{err('No se guardó. Lo que escribiste sigue aquí; intenta otra vez.')}$('d-ok').disabled=false});
 $('d-del').onclick=async()=>{const x=D.diario.find(o=>o.id===dEd);if(!x)return dLimpia();try{await quita('diario',x);dLimpia()}catch{toast('No se pudo borrar.')}};
 $('d-mas').onclick=()=>{dTope+=30;pintaDia()};
+dAct();
 $('d-lista').addEventListener('click',e=>{const x=D.diario.find(o=>o.id===e.target.closest('[data-di]')?.dataset.di);if(!x)return;if(!dEd&&$('d-texto').value.trim())return toast('Primero guarda lo que estás escribiendo.');dPon({t:x.texto,a:x.animo,s:x.sent,x:x.ctx,e:x.id});dBorr();$('d-t').scrollIntoView()});
 const prom=l=>l.reduce((a,b)=>a+b,0)/l.length,r1=n=>n.toLocaleString('es-MX',{minimumFractionDigits:1,maximumFractionDigits:1});
-function pintaDia(){const H=hoy(),h=D.diario.filter(x=>x.dia===H);$('h-dia').textContent=h.length?ANIMO[Math.round(prom(h.map(x=>x.animo)))-1]:'Sin escribir';
+function pintaDia(){dAct();const H=hoy(),h=D.diario.filter(x=>x.dia===H);$('h-dia').textContent=h.length?ANIMO[Math.round(prom(h.map(x=>x.animo)))-1]:'Sin escribir';
  html('d-days',[6,5,4,3,2,1,0].map(i=>{const d=add(H,-i),l=D.diario.filter(x=>x.dia===d).map(x=>x.animo),m=l.length?prom(l):0;return`<div class="${d===H?'h':''}"><div class="c"><span>${m?r1(m):''}</span><i style="height:${m/5*80}px"></i></div><b>${DL[dsem(d)]}</b></div>`}).join(''));
- html('d-lista',D.diario.slice(0,dTope).map(x=>`<button type="button" class="en" id="dl-${esc(x.id)}" data-di="${esc(x.id)}">${cara(x.animo)}<span><b>${ANIMO[x.animo-1]}</b>${x.texto?`<p>${esc(x.texto)}</p>`:''}<small>${cuando(x.dia)}, ${hora(x.ts)}${x.sent.length||x.ctx.length?' '+esc([...x.sent,...x.ctx].join(', ')):''}</small></span></button>`).join('')||'<p class="em">Tu primera entrada aparecerá aquí con su fecha y hora.</p>');
+ html('d-lista',D.diario.slice(0,dTope).map((x,i,l)=>`${i&&l[i-1].dia===x.dia?'':`<h3 class="fd">${x.dia===H?'Hoy, ':x.dia===add(H,-1)?'Ayer, ':''}${dt(x.dia).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}</h3>`}<button type="button" class="en" id="dl-${esc(x.id)}" data-di="${esc(x.id)}">${cara(x.animo)}<span><b>${ANIMO[x.animo-1]}</b>${x.texto?`<p>${esc(x.texto)}</p>`:''}<small>${x.dia===iso(new Date(x.ts))?'':'Escrito después, '}${hora(x.ts)}${x.sent.length||x.ctx.length?'<br>'+esc([...x.ctx,...x.sent].join(', ')):''}</small></span></button>`).join('')||'<p class="em">Tu primera entrada aparecerá aquí con su fecha y hora.</p>');
  $('d-mas').hidden=D.diario.length<=dTope;
  const u=lee('rumbo-analisis',0),dd=new Set(D.diario.map(x=>x.dia)).size;$('h-ana').hidden=!(dd>=8&&Date.now()-u>7*864e5)}
 
 // ---- Análisis: compara el ánimo de los días con y sin cada cosa (sin IA)
+const VACIAS=new Set('para pero como cuando donde porque aunque desde hasta entre sobre muy mucho mucha muchos muchas poco poca algo nada todo toda todos todas este esta estos estas esto eso esos esas ellos ellas nosotros tambien luego despues antes ahora hoy ayer dia dias tarde manana noche rato vez veces cosa cosas estuve estuvo estaba estoy estar tenia tuve tengo tiene hice hizo hacer fui fue ser era eran habia hubo haber puede pude poder quiero quise solo casi bien mal mejor peor mas menos otra otro otras otros unos unas cada mismo misma sido siento senti sentir mucho bastante'.split(' '));
+const palabras=t=>[...new Set((t||'').toLowerCase().replace(/[a-zñáéíóúü]+[éíó](?![a-zñáéíóúü])/g,w=>w==='café'?w:' ').replace(/[áéíóúü]/g,c=>'aeiouu'['áéíóúü'.indexOf(c)]).match(/[a-zñ]{4,}/g)||[])].filter(p=>!VACIAS.has(p.replace(/ñ/g,'n')));
 function analiza(X,desde){const dias={};X.diario.forEach(e=>{if(e.dia>=desde)(dias[e.dia]??=[]).push(e)});
  const ds=Object.keys(dias).sort(),m=d=>prom(dias[d].map(e=>e.animo)),fs=[];
- const dia=(tipo,n,si,no,A,B)=>fs.push({tipo,n,si,no,A:A.map(d=>({v:m(d),e:dias[d]})),B:B.map(d=>({v:m(d),e:dias[d]}))});
+ const dia=(tipo,n,si,no,A,B)=>fs.push({tipo,n,si,no,dA:new Set(A),A:A.map(d=>({v:m(d),e:dias[d]})),B:B.map(d=>({v:m(d),e:dias[d]}))});
  const corta=(tipo,n,si,no,f)=>{const g=t=>ds.map(d=>dias[d].filter(e=>f(e)===t)).filter(l=>l.length).map(l=>({v:prom(l.map(e=>e.animo)),e:l}));fs.push({tipo,n,si,no,A:g(true),B:g(false)})};
  X.habitos.forEach(h=>{const s=new Set(h.hechos),ini=[iso(new Date(h.ts)),...s].sort()[0],l=ds.filter(d=>d>=ini&&(s.has(d)||h.dias.includes(dsem(d))));dia('habito',h.nombre,`cumples "${h.nombre}"`,'no lo cumples',l.filter(d=>s.has(d)),l.filter(d=>!s.has(d)))});
  const reg=(l,tipo,n,si,no)=>{if(!l.length)return;const s=new Set(l.map(x=>x.dia)),ini=[...s].sort()[0],u=ds.filter(d=>d>=ini);dia(tipo,n,si,no,u.filter(d=>s.has(d)),u.filter(d=>!s.has(d)))};
  reg(X.sesiones,'habito','Hacer ejercicio','haces ejercicio','no haces');reg(X.enfoques,'habito','Pomodoros','haces pomodoros','no haces');
  const ct={};X.comidas.forEach(c=>(c.tipos||[]).forEach(t=>(ct[c.dia]??=new Set).add(t)));const cd=ds.filter(d=>ct[d]);
  TIPOS.forEach(t=>dia('comida',t,`comes algo de "${t}"`,'no',cd.filter(d=>ct[d].has(t)),cd.filter(d=>!ct[d].has(t))));
- CTX.forEach(c=>corta('ctx',c,`escribes sobre "${c}"`,'escribes de otra cosa',e=>e.ctx.includes(c)));
- [['la mañana',5,12],['la tarde',12,19],['la noche',19,29]].forEach(([n,a,b])=>corta('momento',n,`escribes en ${n}`,'escribes a otra hora',e=>{let h=new Date(e.ts).getHours();if(h<5)h+=24;return h>=a&&h<b}));
+ const con=(tipo,n,si,f)=>dia(tipo,n,si,'no',ds.filter(d=>dias[d].some(f)),ds.filter(d=>!dias[d].some(f)));
+ new Set(ds.flatMap(d=>dias[d].flatMap(e=>e.ctx))).forEach(c=>con('ctx',c,`tu día incluye "${c}"`,e=>e.ctx.includes(c)));
+ const pal={};ds.forEach(d=>dias[d].forEach(e=>palabras(e.texto).forEach(p=>(pal[p]??=new Set).add(d))));const yaEsta=new Set([...ACT,...X.diario.flatMap(e=>e.ctx),...X.habitos.map(h=>h.nombre)].flatMap(palabras));
+ Object.entries(pal).filter(([p,s])=>s.size>=5&&!yaEsta.has(p)).sort((a,b)=>b[1].size-a[1].size).slice(0,40).forEach(([p,s])=>dia('palabra',`"${p}"`,`mencionas "${p}"`,'no',ds.filter(d=>s.has(d)),ds.filter(d=>!s.has(d))));
+ [['la mañana',5,12],['la tarde',12,19],['la noche',19,29]].forEach(([n,a,b])=>corta('momento',n,`escribes en ${n}`,'escribes a otra hora',e=>{if(iso(new Date(e.ts))!==e.dia)return null;let h=new Date(e.ts).getHours();if(h<5)h+=24;return h>=a&&h<b}));
  dia('momento','el fin de semana','es fin de semana','es entre semana',ds.filter(d=>dsem(d)>4),ds.filter(d=>dsem(d)<5));
  const va=(l,p)=>Math.max(.25,l.reduce((a,x)=>a+(x.v-p)**2,0)/(l.length-1)),out=[];
- for(const f of fs){const a=f.A.length,b=f.B.length;if(a<4||b<4)continue;const x=prom(f.A.map(z=>z.v)),y=prom(f.B.map(z=>z.v)),d=x-y,t=d/Math.sqrt(va(f.A,x)/a+va(f.B,y)/b);if(Math.abs(d)<.5||Math.abs(t)<2.7)continue;
+ for(const f of fs){const a=f.A.length,b=f.B.length;if(a<4||b<4)continue;const x=prom(f.A.map(z=>z.v)),y=prom(f.B.map(z=>z.v)),d=x-y,t=d/Math.sqrt(va(f.A,x)/a+va(f.B,y)/b);if(Math.abs(d)<.5||Math.abs(t)<(f.tipo==='palabra'?3.8:2.7))continue;
   const fr=(l,s)=>l.filter(z=>z.e.some(e=>e.sent.includes(s))).length/l.length,s=SENT.filter((_,i)=>i<8===d>0).map(s=>({s,k:fr(f.A,s)-fr(f.B,s)})).sort((p,q)=>q.k-p.k)[0];
-  out.push({tipo:f.tipo,n:f.n,si:f.si,no:f.no,a,b,x,y,d,t,claro:Math.abs(t)>=3.2&&a>=8&&b>=8,s:s.k>=.25?s.s:null})}
+  out.push({dA:f.dA,tipo:f.tipo,n:f.n,si:f.si,no:f.no,a,b,x,y,d,t,claro:Math.abs(t)>=3.2&&a>=8&&b>=8,s:s.k>=.25?s.s:null})}
+ // Si dos palabras (o una palabra y una actividad) señalan los mismos días, basta con una
+ const deja=out.filter(o=>o.tipo!=='palabra');out.filter(o=>o.tipo==='palabra').sort((p,q)=>Math.abs(q.t)-Math.abs(p.t)).forEach(o=>{if(!deja.some(x=>{if(!x.dA)return false;const c=[...o.dA].filter(d=>x.dA.has(d)).length;return c/(o.dA.size+x.dA.size-c)>=.6}))deja.push(o)});
  const todas=ds.flatMap(d=>dias[d]),cu={};todas.forEach(e=>e.sent.forEach(s=>cu[s]=(cu[s]||0)+1));
- return{dias:ds.length,n:todas.length,prom:ds.length?prom(ds.map(m)):0,out:out.sort((p,q)=>Math.abs(q.t)-Math.abs(p.t)),sent:Object.entries(cu).sort((p,q)=>q[1]-p[1]).slice(0,6)}}
+ return{dias:ds.length,n:todas.length,prom:ds.length?prom(ds.map(m)):0,out:deja.sort((p,q)=>Math.abs(q.t)-Math.abs(p.t)),sent:Object.entries(cu).sort((p,q)=>q[1]-p[1]).slice(0,6)}}
 function pintaAna(){const r=analiza(D,add(hoy(),1-Number(val('per')))),sem=analiza(D,add(hoy(),-6)),FALTA=8;
  $('a-num').textContent=r.dias?`${r1(r.prom)} de 5`:'Sin datos';$('a-sub').textContent=r.dias?`${pl(r.n,'entrada','entradas')} en ${pl(r.dias,'día','días')}. Esta semana: ${sem.dias?r1(sem.prom):'sin datos'}.`:'Escribe en tu diario para empezar.';
  const bajos=new Set(D.diario.filter(e=>e.dia>=add(hoy(),-6)&&e.animo<=2).map(e=>e.dia)).size;$('a-apoyo').textContent=APOYO;$('a-apoyo').hidden=bajos<3;
- const tit=o=>!o.claro?(o.d>0?`Puede que te ayude: ${o.n}`:`Fíjate en: ${o.n}`):o.tipo==='momento'?(o.d>0?`Te sientes mejor en ${o.n}`:`Cuidado con ${o.n}`):o.tipo==='comida'?(o.d>0?`Te va bien con: ${o.n}`:`Observa: ${o.n}`):o.d>0?(o.tipo==='habito'?`Haz más: ${o.n}`:`Dale más espacio a: ${o.n}`):`Cuidado: ${o.n}`;
+ const tit=o=>!o.claro?(o.d>0?`Puede que te ayude: ${o.n}`:`Fíjate en: ${o.n}`):o.tipo==='momento'?(o.d>0?`Te sientes mejor en ${o.n}`:`Cuidado con ${o.n}`):o.tipo==='comida'?(o.d>0?`Te va bien con: ${o.n}`:`Observa: ${o.n}`):o.d>0?(o.tipo==='habito'?`Haz más: ${o.n}`:`${o.tipo==='palabra'?'Te hace bien':'Dale más espacio a'}: ${o.n}`):`Cuidado: ${o.n}`;
  const tj=o=>`<div class="ha"><h3>${esc(tit(o))}</h3><p>${o.claro?(o.d>0?'Tu ánimo suele ser mejor':'Te sueles sentir peor'):(o.d>0?'Hasta ahora tu ánimo ha sido mejor':'Hasta ahora te has sentido peor')} cuando ${esc(o.si)}.${o.s?` Aparece más: <b>${esc(o.s)}</b>.`:''}</p><div class="vs"><span>Con esto</span><div><i class="a" style="width:${o.x*20}%"></i></div><b>${r1(o.x)}</b><span>Sin esto</span><div><i style="width:${o.y*20}%"></i></div><b>${r1(o.y)}</b></div><small>${o.claro?'Patrón claro':'Primera pista, puede ser casualidad'}. Comparé ${o.a} días con ${o.b}.</small></div>`;
  const g=(t,l)=>l.length?`<h2>${t}</h2>${l.slice(0,5).map(tj).join('')}`:'';
  html('a-res',r.dias<FALTA?`<div class="ha"><h3>Faltan ${pl(FALTA-r.dias,'día','días')} de diario</h3><p>Con ${FALTA} días empiezo a buscar patrones. Entre 3 y 4 semanas ya son más confiables.</p><div class="meter" style="margin-top:14px"><i style="width:${r.dias/FALTA*100}%"></i></div></div>`:g('Con esto te sientes mejor',r.out.filter(o=>o.d>0))+g('Cuidado con esto',r.out.filter(o=>o.d<0))||'<div class="ha"><h3>Todavía no hay un patrón claro</h3><p>Sigue escribiendo y marcando tus hábitos. Necesito días con y sin cada cosa para comparar.</p></div>');
