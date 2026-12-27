@@ -5,29 +5,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rumbo, tu día en una sola app</title>
 <meta name="description" content="App gratuita en español para llevar hábitos, ejercicio, comida y dinero. Se instala desde el navegador y guarda tus datos en tu celular.">
-<meta name="theme-color" content="#4fb3e8">
+<meta name="theme-color" content="#0b2029">
 <meta property="og:title" content="Rumbo"><meta property="og:description" content="Hábitos, ejercicio, comida y dinero en una sola app."><meta property="og:image" content="https://gabrysaid.github.io/RUMBO/icono-512.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf3fb);--sky:light-dark(#4fb3e8,#16425f);--soft:light-dark(#e8f4fb,#14263a);--or:light-dark(#ff7a1a,#ff8d3a)}
+:root{color-scheme:dark;--bg:#101011;--ink:#f6f2ee;--soft:#1b1b1d;--or:#ff7a3c;--brasa:linear-gradient(95deg,#ff5f33,#ffa238);--borde:1px solid rgba(255,255,255,.08)}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Sans",system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0}
 h1{font-size:clamp(64px,13vw,132px)}h2{font-size:clamp(30px,5vw,46px)}h3{font-size:22px}p{margin:0;max-width:62ch}
 .band{padding:clamp(40px,6vw,80px) max(5vw,20px)}.in{max-width:1100px;margin:auto}
 a{color:inherit}:focus-visible{outline:3px solid var(--or);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border:0;border-radius:12px;font:600 18px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;background:var(--bg);color:var(--ink)}.pri{background:var(--or);color:#10223a}
-.hero{background:var(--sky);padding-bottom:0;overflow:hidden}.hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border:0;border-radius:999px;font:600 18px "DM Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none;background:#f6f2ee;color:#101011}.pri{background:var(--brasa);color:#1d0b02}
+.hero{background:linear-gradient(rgba(9,22,29,.72),rgba(12,18,21,.66) 60%,var(--bg)),url(monte.jpg) 60% 100%/cover;padding-bottom:0;overflow:hidden}.hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero p{font-size:22px;margin:18px 0 28px}.acc{display:flex;flex-wrap:wrap;gap:12px}.hero small{display:block;margin-top:16px;font-size:15px}
-.tel{background:#10223a;border-radius:44px 44px 0 0;padding:14px 14px 0;width:min(100%,340px);justify-self:center;align-self:end}
+.tel{background:#050506;border:1px solid rgba(255,255,255,.18);border-bottom:0;border-radius:44px 44px 0 0;padding:14px 14px 0;width:min(100%,340px);justify-self:center;align-self:end}
 .tel img{display:block;width:100%;height:auto;aspect-ratio:390/620;object-fit:cover;object-position:top;border-radius:32px 32px 0 0}
 .fun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:36px}
-.fun img{width:100%;height:auto;aspect-ratio:390/560;object-fit:cover;object-position:top;border-radius:20px;border:1px solid light-dark(#cfe3ef,#2b4259);display:block;margin-bottom:18px}
+.fun img{width:100%;height:auto;aspect-ratio:390/560;object-fit:cover;object-position:top;border-radius:20px;border:1px solid rgba(255,255,255,.12);display:block;margin-bottom:18px}
 .fun h3{margin-bottom:6px}.nota{font-size:14px;margin-top:20px;opacity:.8}
-.soft{background:var(--soft)}.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:40px;margin-top:30px}ol{padding-left:1.3em;margin:12px 0 0}li{margin-bottom:8px}
+.soft>.in{background:var(--soft);border:var(--borde);border-radius:32px;padding:clamp(28px,4vw,56px) clamp(20px,4vw,56px)}.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:40px;margin-top:30px}ol{padding-left:1.3em;margin:12px 0 0}li{margin-bottom:8px}
 .dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:32px 48px;margin-top:28px}
-footer{background:var(--sky)}
+footer{border-top:var(--borde)}h1,h2{letter-spacing:-.035em}.hero p{text-shadow:0 1px 12px rgba(0,0,0,.6)}li::marker{color:var(--or);font-weight:600}
 @media(max-width:760px){.hero .in{grid-template-columns:1fr}.acc .btn{flex:1 1 200px}.fun{grid-template-columns:1fr}.fun img{aspect-ratio:390/400}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
