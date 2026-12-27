@@ -5,39 +5,66 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rumbo, tu día en una sola app</title>
 <meta name="description" content="App gratuita en español para llevar hábitos, ejercicio, comida y dinero. Se instala desde el navegador y guarda tus datos en tu celular.">
-<meta name="theme-color" content="#0b2029">
+<meta name="theme-color" content="#0a1d27">
 <meta property="og:title" content="Rumbo"><meta property="og:description" content="Hábitos, ejercicio, comida y dinero en una sola app."><meta property="og:image" content="https://gabrysaid.github.io/RUMBO/icono-512.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#101011;--ink:#f6f2ee;--soft:#1b1b1d;--or:#ff7a3c;--brasa:linear-gradient(95deg,#ff5f33,#ffa238);--borde:1px solid rgba(255,255,255,.08)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#101011);--ink:light-dark(#1d1613,#f6f2ee);--soft:light-dark(#fff,#1b1b1d);--alto:light-dark(#f0e8e0,#2a2a2d);--campo:light-dark(#fff,#0b0b0c);--cb:light-dark(#a2968d,#625d59);--line:light-dark(#8f857d,#77726e);--mute:light-dark(#675c55,#b9b2ac);--or:light-dark(#d9480f,#ff7a3c);--brasa:linear-gradient(95deg,#ff6f42,#ffa93f);--bc:light-dark(rgba(60,30,15,.12),rgba(255,255,255,.08));--borde:1px solid var(--bc);
+--c1:light-dark(#9fd6e0,#0a1d27);--c2:light-dark(#d5ecea,#1c3a47);--c3:light-dark(#ffd9b3,#b9552f);--est:light-dark(transparent,#ffe9d6);--sol:light-dark(#ffb03f,#ffbe6b);--nu:light-dark(#fff,#2d4c58);--m1:light-dark(#efb99b,#6d3f3c);--m2:light-dark(#d98f74,#45313a);--p1:light-dark(#ff8a4f,#f2703a);--p2:light-dark(#e56c3c,#b94a2d);--p3:light-dark(#a9462f,#5b2b32);--p4:light-dark(#8b3a2c,#43242d);--n1:light-dark(#fffaf4,#ffe8d2);--n2:light-dark(#f2cdb8,#c98d79);--ce:light-dark(#2f7280,#1b3640);--pi:light-dark(#1d5562,#10262e);--cam:light-dark(#fff3e4,#ffe3c4);--yo:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-modo=claro]{color-scheme:light}:root[data-modo=oscuro]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"DM Sans",system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0}
 h1{font-size:clamp(64px,13vw,132px)}h2{font-size:clamp(30px,5vw,46px)}h3{font-size:22px}p{margin:0;max-width:62ch}
 .band{padding:clamp(40px,6vw,80px) max(5vw,20px)}.in{max-width:1100px;margin:auto}
 a{color:inherit}:focus-visible{outline:3px solid var(--or);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border:0;border-radius:999px;font:600 18px "DM Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none;background:#f6f2ee;color:#101011}.pri{background:var(--brasa);color:#1d0b02}
-.hero{background:linear-gradient(rgba(9,22,29,.72),rgba(12,18,21,.66) 60%,var(--bg)),url(monte.jpg) 60% 100%/cover;padding-bottom:0;overflow:hidden}.hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.hero p{font-size:22px;margin:18px 0 28px}.acc{display:flex;flex-wrap:wrap;gap:12px}.hero small{display:block;margin-top:16px;font-size:15px}
-.tel{background:#050506;border:1px solid rgba(255,255,255,.18);border-bottom:0;border-radius:44px 44px 0 0;padding:14px 14px 0;width:min(100%,340px);justify-self:center;align-self:end}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border:0;border-radius:999px;font:600 18px "DM Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none;background:var(--ink);color:var(--bg)}.pri{background:var(--brasa);color:#1d0b02}
+.hero{position:relative;isolation:isolate;background:var(--c1);padding-bottom:0;overflow:hidden}.pai{position:absolute;z-index:-1;left:0;bottom:-1px;width:100%;height:max(100%,560px)}.hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero p{font-size:22px;margin:18px 0 28px}.acc{display:flex;flex-wrap:wrap;gap:12px}.hero small{display:table;margin-top:18px;font-size:15px;background:var(--soft);border-radius:999px;padding:6px 14px}.hero p{max-width:21ch}
+.tel{background:#050506;border:1px solid #3a3a3d;border-bottom:0;border-radius:44px 44px 0 0;padding:14px 14px 0;width:min(100%,340px);justify-self:center;align-self:end}
 .tel img{display:block;width:100%;height:auto;aspect-ratio:390/620;object-fit:cover;object-position:top;border-radius:32px 32px 0 0}
 .fun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:36px}
-.fun img{width:100%;height:auto;aspect-ratio:390/560;object-fit:cover;object-position:top;border-radius:20px;border:1px solid rgba(255,255,255,.12);display:block;margin-bottom:18px}
+.fun img{width:100%;height:auto;aspect-ratio:390/560;object-fit:cover;object-position:top;border-radius:20px;border:1px solid var(--bc);display:block;margin-bottom:18px}
 .fun h3{margin-bottom:6px}.nota{font-size:14px;margin-top:20px;opacity:.8}
 .soft>.in{background:var(--soft);border:var(--borde);border-radius:32px;padding:clamp(28px,4vw,56px) clamp(20px,4vw,56px)}.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:40px;margin-top:30px}ol{padding-left:1.3em;margin:12px 0 0}li{margin-bottom:8px}
 .dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:32px 48px;margin-top:28px}
-footer{border-top:var(--borde)}h1,h2{letter-spacing:-.035em}.hero p{text-shadow:0 1px 12px rgba(0,0,0,.6)}li::marker{color:var(--or);font-weight:600}
-@media(max-width:760px){.hero .in{grid-template-columns:1fr}.acc .btn{flex:1 1 200px}.fun{grid-template-columns:1fr}.fun img{aspect-ratio:390/400}}
+footer{border-top:var(--borde)}h1,h2{letter-spacing:-.035em}li::marker{color:var(--or);font-weight:600}
+@media(max-width:760px){.pai{height:560px}.hero .in{grid-template-columns:1fr}.acc .btn{flex:1 1 200px}.fun{grid-template-columns:1fr}.fun img{aspect-ratio:390/400}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="band hero"><div class="in">
+<header class="band hero"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="cielo" x2="0" y2="1"><stop style="stop-color:var(--c1)"/><stop offset=".5" style="stop-color:var(--c2)"/><stop offset=".85" style="stop-color:var(--c3)"/></linearGradient>
+<path id="pino" d="M0-46 13-24H7L18-5H10L23 14H4V24H-4V14H-23L-10-5H-18L-7-24H-13Z" fill="var(--pi)"/>
+<symbol id="paisaje" viewBox="0 0 800 640"><rect width="800" height="640" fill="url(#cielo)"/>
+<g fill="var(--est)"><circle cx="190" cy="60" r="2"/><circle cx="262" cy="232" r="1.800"/><circle cx="340" cy="38" r="2.400"/><circle cx="418" cy="118" r="1.800"/><circle cx="505" cy="62" r="2.200"/><circle cx="600" cy="120" r="2"/><circle cx="640" cy="42" r="1.800"/><circle cx="80" cy="140" r="2"/><circle cx="720" cy="170" r="2.200"/><circle cx="395" cy="245" r="2"/></g>
+<circle cx="592" cy="338" r="104" fill="var(--sol)" opacity=".16"/><circle cx="592" cy="338" r="66" fill="var(--sol)"/>
+<g fill="var(--nu)"><path d="M560 232h92a13 13 0 0 0 0-26h-10a24 24 0 0 0-46-6 18 18 0 0 0-26 8h-10a12 12 0 0 0 0 24z"/><path d="M190 372h104a12 12 0 0 0 0-24h-16a22 22 0 0 0-42-4 16 16 0 0 0-24 6h-22a11 11 0 0 0 0 22z"/></g>
+<path d="M0 480 70 432l58 26 84-62 66 48 74-42 90 60h170l74-78 62 46 52-28v240H0z" fill="var(--m1)"/>
+<path d="M0 530 86 474l62 30 92-58 80 56h320l84-68 76 50v156H0z" fill="var(--m2)"/>
+<path d="M490 290 455 335 440 330 395 400 375 395 320 480 270 560 230 640H770L704 540 668 500 640 478 600 420 580 412 545 350 530 345Z" fill="var(--p1)"/>
+<path d="M600 420 640 478 668 500 704 540 770 640H648L620 548 636 494Z" fill="var(--p2)"/>
+<path d="M490 290 455 335 440 330 395 400 375 395 320 480 270 560 230 640H530L500 560 525 500 488 450 510 400 482 350Z" fill="var(--p3)"/>
+<path d="M395 400 375 395 320 480 270 560 230 640H350L372 540 356 490Z" fill="var(--p4)"/>
+<path d="M490 290 530 345 545 350 566 385 544 377 529 405 511 378 499 394 482 350Z" fill="var(--n1)"/><path d="M490 290 455 335 440 330 416 367 440 359 452 388 470 362 488 384 482 350Z" fill="var(--n2)"/>
+<path d="M255 445 285 487 300 490 330 535 360 560 420 640H90L140 560 200 480 225 485Z" fill="var(--p2)"/><path d="M255 445 225 485 200 480 140 560 90 640H285L262 560 275 520 250 490Z" fill="var(--p4)"/>
+<path d="M0 566Q120 512 260 562T520 578Q660 540 800 580V640H0Z" fill="var(--ce)"/>
+<use href="#pino" transform="translate(30 556) scale(1)"/><use href="#pino" transform="translate(62 548) scale(1.3)"/><use href="#pino" transform="translate(100 546) scale(0.9)"/><use href="#pino" transform="translate(176 552) scale(1.2)"/><use href="#pino" transform="translate(208 556) scale(1.6)"/><use href="#pino" transform="translate(243 566) scale(1.1)"/><use href="#pino" transform="translate(608 566) scale(1.3)"/><use href="#pino" transform="translate(640 560) scale(1)"/><use href="#pino" transform="translate(690 560) scale(1.5)"/><use href="#pino" transform="translate(728 566) scale(1.1)"/><use href="#pino" transform="translate(770 574) scale(1.4)"/>
+<path d="M0 604Q200 578 400 606T800 596V641H0Z" fill="var(--bg)"/></symbol>
+<symbol id="cerros" viewBox="0 0 800 240" preserveAspectRatio="none">
+<path d="M0 130 60 92l54 26 90-64 74 52 70-34 86 58h120l110-84 90 62 46-26v158H0z" fill="var(--m1)"/>
+<path d="M0 176 96 118l66 34 92-62 88 66h200l118-70 140 78v76H0z" fill="var(--m2)"/>
+<path d="M610 22 590 52 578 48 540 100 526 97 480 160 420 240H790L742 176 716 150 690 112 676 106 646 58 634 55Z" fill="var(--p1)"/><path d="M610 22 590 52 578 48 540 100 526 97 480 160 420 240H630L612 190 628 150 604 112 618 82 604 60Z" fill="var(--p3)"/>
+<path d="M610 22 634 55 646 58 660 82 644 77 634 96 620 78 612 90 604 60Z" fill="var(--n1)"/><path d="M610 22 590 52 578 48 562 70 578 65 586 84 598 68 607 80 604 60Z" fill="var(--n2)"/>
+<path d="M0 186Q130 140 290 182T560 194Q690 162 800 190V240H0Z" fill="var(--ce)"/>
+<use href="#pino" transform="translate(50 172) scale(0.9)"/><use href="#pino" transform="translate(82 166) scale(1.2)"/><use href="#pino" transform="translate(120 164) scale(0.8)"/><use href="#pino" transform="translate(330 186) scale(1)"/><use href="#pino" transform="translate(360 190) scale(0.7)"/><use href="#pino" transform="translate(700 180) scale(1)"/><use href="#pino" transform="translate(735 182) scale(1.3)"/>
+<path d="M0 218Q200 196 400 218T800 208V241H0Z" fill="var(--bg)"/></symbol></defs></svg><svg class="pai" viewBox="0 0 800 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#paisaje"/></svg><div class="in">
  <div><h1>Rumbo</h1><p>Tus hábitos, tu ejercicio, tu comida y tu dinero en una sola app.</p>
   <div class="acc"><button class="btn pri" id="instalar" type="button">Instalar gratis</button><a class="btn" href="app.html">Probar sin instalar</a></div>
   <small id="aviso" role="status">Sin cuenta y sin anuncios. Funciona sin internet.</small></div>
- <div class="tel"><img src="capturas/hoy.png" width="780" height="1688" alt="Pantalla Hoy de Rumbo, con hábitos marcados y resumen del día"></div>
+ <div class="tel"><picture><source media="(prefers-color-scheme:dark)" srcset="capturas/hoy-oscuro.png"><img src="capturas/hoy.png" width="780" height="1688" alt="Pantalla Hoy de Rumbo, con hábitos marcados y resumen del día"></picture></div>
 </div></header>
 <main>
 <section class="band"><div class="in"><h2>Lo que haces cada día, a la vista</h2>
@@ -45,7 +72,7 @@ footer{border-top:var(--borde)}h1,h2{letter-spacing:-.035em}.hero p{text-shadow:
   <div><img loading="lazy" src="capturas/habitos.png" width="780" height="1688" alt="Lista de hábitos con sus rachas"><h3>Rachas de hábitos</h3><p>Crea los tuyos y elige qué días tocan. Los días libres no rompen la racha.</p></div>
   <div><img loading="lazy" src="capturas/ejercicio.png" width="780" height="1688" alt="Entrenamiento en curso con series y descanso"><h3>Rutinas de ejercicio</h3><p>Anota repeticiones y peso, con cronómetro de descanso entre series.</p></div>
   <div><img loading="lazy" src="capturas/dinero.png" width="780" height="1688" alt="Dinero que queda en la semana"><h3>Dinero de la semana</h3><p>Mira cuánto te queda y cuánto puedes gastar por día.</p></div>
- </div><p class="nota">También lleva un registro de comidas y calorías que anotas tú. Las capturas usan datos de ejemplo.</p></div></section>
+ </div><p class="nota">También lleva un registro de comidas y calorías que anotas tú, y puedes elegir modo claro u oscuro. Las capturas usan datos de ejemplo.</p></div></section>
 <section class="band soft" id="pasos"><div class="in"><h2>Cómo instalarla</h2><div class="pasos">
  <div><h3>Android</h3><ol><li>Abre esta página en Chrome.</li><li>Toca Instalar gratis. Si no aparece nada, abre el menú de tres puntos y elige Agregar a la pantalla principal.</li><li>Confirma. El icono queda junto a tus demás apps.</li></ol></div>
  <div><h3>iPhone</h3><ol><li>Abre esta página en Safari.</li><li>Toca Compartir.</li><li>Elige Agregar a inicio y confirma.</li></ol></div>
