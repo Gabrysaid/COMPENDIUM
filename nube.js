@@ -1,9 +1,10 @@
 // Guardado automático en un repositorio PRIVADO de GitHub. La llave se queda en este dispositivo.
 {
-  const L = window.RUMBO_LOCAL, K = 'rumbo-nube', KB = 'rumbo-nube-base', ARCH = 'rumbo.json', REPO = 'rumbo-datos';
+  const L = window.RUMBO_LOCAL, K = 'rumbo-nube', KB = 'rumbo-nube-base', ARCH = 'compendium.json', REPO = 'compendium-datos', VIEJO = { arch: 'rumbo.json', repo: 'rumbo-datos' }; // nombres de cuando la app se llamaba Rumbo
   const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const $ = i => document.getElementById(i);
   let n = lee(K, null), corre = false, otra = false, reloj = 0, espera = 0, revisado = false;
+  if (n?.mal === 404) delete n.mal; // pudo ser solo un cambio de nombre
   const graba = () => localStorage.setItem(K, JSON.stringify(n));
   const a64 = t => { const b = new TextEncoder().encode(t); let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(s); };
   const de64 = t => new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g, '')), c => c.charCodeAt(0)));
@@ -16,12 +17,22 @@
     if (!r.ok) throw { st: r.status };
     return r.json();
   }
+  // Encuentra el espacio con su nombre nuevo o con el viejo. GitHub dice cómo se llama hoy
+  async function busca(d, llave) {
+    let r;
+    for (const x of [REPO, VIEJO.repo]) try { r = await api(`/repos/${d}/${x}`, {}, llave); break; } catch (e) { if (e.st !== 404 || x === VIEJO.repo) throw e; }
+    if (!r.private) throw { st: 'publico' };
+    return r.full_name;
+  }
   async function baja() {
-    let f;
-    try { f = await api(`/repos/${n.repo}/contents/${ARCH}`); } catch (e) { if (e.st === 404) return null; throw e; }
+    let f, v = false;
+    try { f = await api(`/repos/${n.repo}/contents/${ARCH}`); } catch (e) {
+      if (e.st !== 404) throw e;
+      try { f = await api(`/repos/${n.repo}/contents/${VIEJO.arch}`); v = true; } catch (e) { if (e.st === 404) return null; throw e; }
+    }
     const t = f.content || (await api(`/repos/${n.repo}/git/blobs/${f.sha}`)).content;
     let datos; try { datos = L.valida(JSON.parse(de64(t))); } catch { throw { st: 'archivo' }; }
-    return { sha: f.sha, datos };
+    return { sha: v ? undefined : f.sha, datos };
   }
   // Compara contra la última versión sincronizada para saber qué cambió cada lado
   function fusiona(B, A, R) {
@@ -49,14 +60,14 @@
     if (corre) { otra = true; return; }
     corre = true; clearTimeout(reloj); pinta('Guardando en la nube…');
     try {
-      if (!revisado) { if (!(await api('/repos/' + n.repo)).private) throw { st: 'publico' }; revisado = true; }
+      if (!revisado) { n.repo = await busca(n.repo.split('/')[0]); graba(); revisado = true; }
       for (let i = 0; i < 6; i++) {
         otra = false;
         const r = await baja();
         if (r && r.sha !== n.sha) { const m = fusiona(lee(KB, {}), L.datos(), r.datos); if (!igual(m, L.datos())) L.pon(m); }
         const S = L.datos(); let sha = r?.sha;
-        if (!r || !igual(S, r.datos)) {
-          try { sha = (await api(`/repos/${n.repo}/contents/${ARCH}`, { method: 'PUT', body: j({ message: 'Guardado automático', content: a64(j({ app: 'rumbo', version: 1, datos: S })), ...(sha ? { sha } : {}) }) })).content.sha; }
+        if (!r?.sha || !igual(S, r.datos)) {
+          try { sha = (await api(`/repos/${n.repo}/contents/${ARCH}`, { method: 'PUT', body: j({ message: 'Guardado automático', content: a64(j({ app: 'compendium', version: 1, datos: S })), ...(sha ? { sha } : {}) }) })).content.sha; }
           catch (e) { if (e.st === 409 || e.st === 422) continue; throw e; }
         }
         if (!n) return;
@@ -73,7 +84,7 @@
   }
   function programa() { if (!n) return; n.pend = true; graba(); pinta(); clearTimeout(reloj); reloj = setTimeout(sincroniza, 3000); }
 
-  const MAL = { 401: 'La llave venció o no es válida. Crea otra y conéctala de nuevo.', 403: 'GitHub no dejó guardar. Revisa que la llave tenga permiso de escritura en Contents.', 404: 'No encuentro tu espacio privado. Revisa que la llave tenga acceso a rumbo-datos.', publico: 'Tu espacio rumbo-datos es público. Ponlo en privado para no exponer tu diario y conéctalo de nuevo.', archivo: 'El archivo de la nube está dañado. No lo toqué. Tus datos siguen en este dispositivo.' };
+  const MAL = { 401: 'La llave venció o no es válida. Crea otra y conéctala de nuevo.', 403: 'GitHub no dejó guardar. Revisa que la llave tenga permiso de escritura en Contents.', 404: 'No encuentro tu espacio privado. Revisa que la llave tenga acceso a compendium-datos.', publico: 'Tu espacio privado es público. Ponlo en privado para no exponer tu diario y conéctalo de nuevo.', archivo: 'El archivo de la nube está dañado. No lo toqué. Tus datos siguen en este dispositivo.' };
   function pinta(t) {
     if (!$('nb-estado')) return;
     const on = !!n && !n.mal;
@@ -88,9 +99,8 @@
       const t = $('nb-llave').value.trim(); if (!t) return pinta('Pega tu llave para conectar.');
       const b = $('nb-ok'); b.disabled = true; pinta('Conectando…');
       try {
-        const u = await api('/user', {}, t), r = await api(`/repos/${u.login}/${REPO}`, {}, t);
-        if (!r.private) throw { st: 'publico' };
-        n = { t, repo: r.full_name, sha: null, hora: 0, pend: true }; localStorage.removeItem(KB); graba(); revisado = true; $('nb-llave').value = '';
+        const repo = await busca((await api('/user', {}, t)).login, t);
+        n = { t, repo, sha: null, hora: 0, pend: true }; localStorage.removeItem(KB); graba(); revisado = true; $('nb-llave').value = '';
         await sincroniza();
       } catch (x) { pinta(x.st === 0 ? 'Sin internet. Intenta otra vez.' : MAL[x.st] || 'No se pudo conectar. Intenta otra vez.'); }
       b.disabled = false;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compendium</title>
 <meta name="theme-color" content="#140b22">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="rumbo-192.png"><link rel="apple-touch-icon" href="rumbo-192.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="compendium-192.png"><link rel="apple-touch-icon" href="compendium-192.png">
 <script src="local.js"></script><script src="nube.js"></script><script src="google.js"></script>
 <script>try{const m=localStorage.getItem("rumbo-modo");if(m)document.documentElement.dataset.modo=m}catch{}
 // ---- Escenas minimalistas en pixel art: siluetas lisas, dibujadas por la app. Colores: [oscuro … claro], más cielo, sol y luz propios
@@ -610,8 +610,8 @@ h2,h3,.top .big,.tool h1,#h-fra{color:var(--tit)}#nav{background:var(--soft)}
    <li>Copia el <b>ID de cliente</b> y pégalo aquí. El <b>secreto</b> no se usa: no lo pegues ni lo mandes.<form id="gc-form" style="display:grid;gap:10px;margin-top:8px"><input id="gc-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ID de cliente de Google" placeholder="...apps.googleusercontent.com"><button class="pri">Conectar con Google</button><small>Elige la misma cuenta con la que creaste el permiso. Si no sale, toca <b>Usar otra cuenta</b>.</small></form></li></ol></details></div></div></details>
  <details class="cfs" id="cf-n"><summary>Guardado automático<small id="cf-ns"></small></summary><div class="cfb"><p id="nb-estado" role="status"></p>
   <div id="nb-pasos"><details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:44px;line-height:44px">Conectar mi nube gratis</summary>
-   <ol class="nbp"><li>Crea tu espacio privado. Ya va casi lleno: solo toca <b>Create repository</b>.<br><a href="https://github.com/new?name=rumbo-datos&amp;visibility=private&amp;description=Datos+privados+de+Compendium" target="_blank" rel="noopener">Crear espacio</a></li>
-   <li>Crea la llave. En <b>Repository access</b> elige <b>Only select repositories</b> y marca <b>rumbo-datos</b>. Luego toca <b>Generate token</b> y cópiala.<br><a href="https://github.com/settings/personal-access-tokens/new?name=Compendium&amp;description=Guardado+automatico+de+Compendium&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">Crear llave</a></li>
+   <ol class="nbp"><li>Crea tu espacio privado. Ya va casi lleno: solo toca <b>Create repository</b>.<br><a href="https://github.com/new?name=compendium-datos&amp;visibility=private&amp;description=Datos+privados+de+Compendium" target="_blank" rel="noopener">Crear espacio</a></li>
+   <li>Crea la llave. En <b>Repository access</b> elige <b>Only select repositories</b> y marca <b>compendium-datos</b>. Luego toca <b>Generate token</b> y cópiala.<br><a href="https://github.com/settings/personal-access-tokens/new?name=Compendium&amp;description=Guardado+automatico+de+Compendium&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">Crear llave</a></li>
    <li>Pega la llave aquí. Es como una contraseña: no se la mandes a nadie.<form id="nb-form" style="display:grid;gap:10px;margin-top:8px"><input id="nb-llave" type="password" autocomplete="off" aria-label="Llave de GitHub" placeholder="github_pat_..."><button class="pri" id="nb-ok">Conectar</button></form></li></ol></details></div>
   <div class="act" id="nb-on" style="margin-top:14px" hidden><button type="button" id="nb-ya">Guardar ahora</button><button type="button" id="nb-off">Desconectar</button></div></div></details>
  <details class="cfs" id="cf-c"><summary>Copia en archivo</summary><div class="cfb"><p style="color:var(--mute);margin-bottom:14px">Por si quieres tener una aparte. Incluye tu diario, así que ponla en un lugar privado.</p>
@@ -946,7 +946,7 @@ let pHoy=0;function pMenu(t){const v=!!P.fin;$('cf-p').textContent=v?(t||$('p-re
 async function pLuz(on){try{if(on&&!luz&&!document.hidden){luz=await navigator.wakeLock?.request('screen')??null;luz?.addEventListener('release',()=>luz=null)}else if(!on){const l=luz;luz=null;await l?.release()}}catch{luz=null}}
 function pSuena(){if(!pSon||!actx)return;try{[0,.35,.7].forEach((t,i)=>{const o=actx.createOscillator(),g=actx.createGain(),a=actx.currentTime+t;o.frequency.value=[660,784,988][i];g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.35,a+.03);g.gain.exponentialRampToValueAtTime(.001,a+.6);o.connect(g).connect(actx.destination);o.start(a);o.stop(a+.65)})}catch{}}
 async function pAvisa(t){try{navigator.vibrate?.([200,100,200])}catch{}
- if(window.RUMBO_LOCAL&&document.hidden&&'Notification' in window&&Notification.permission==='granted')try{(await navigator.serviceWorker.ready).showNotification('Compendium',{body:t,icon:'rumbo-192.png',tag:'pomodoro'})}catch{}}
+ if(window.RUMBO_LOCAL&&document.hidden&&'Notification' in window&&Notification.permission==='granted')try{(await navigator.serviceWorker.ready).showNotification('Compendium',{body:t,icon:'compendium-192.png',tag:'pomodoro'})}catch{}}
 async function pGuarda(){if(pSube||!db||!carg.enfoques)return;pSube=true;try{while(pPend.length){const{id,...o}=pPend[0];await col('enfoques').doc(id).set(o);pPend.shift();graba('rumbo-pomo-pend',pPend)}}catch{toast('Ese pomodoro se guardará cuando vuelva la conexión.')}pSube=false}
 function pSigue(hecho){const f=P.fase,t=P.fin;let m;
  if(f==='foco'){let r=P.ronda;if(hecho){pPend.push({id:'p'+t,tarea:P.tarea,min:P.min,dia:iso(new Date(t)),ts:t});graba('rumbo-pomo-pend',pPend);r++;pGuarda()}

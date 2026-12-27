@@ -53,7 +53,7 @@
   };
   const valida = j => {
     const N = {};
-    if (j?.app !== 'rumbo' || !obj(j.datos)) throw 0;
+    if (!['compendium', 'rumbo'].includes(j?.app) || !obj(j.datos)) throw 0;
     for (const t of TABLAS) if (j.datos[t] !== undefined) {
       if (!obj(j.datos[t]) || !Object.values(j.datos[t]).every(x => obj(x) && OK[t](x))) throw 0;
       N[t] = j.datos[t];
@@ -65,8 +65,8 @@
     const $ = i => document.getElementById(i), di = t => { $('cp-nota').textContent = t; };
     $('cp-guardar').onclick = () => {
       const d = new Date(), a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'rumbo', version: 1, datos: D })], { type: 'application/json' }));
-      a.download = `rumbo-copia-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'compendium', version: 1, datos: D })], { type: 'application/json' }));
+      a.download = `compendium-copia-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
       a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); di('Copia guardada en tus descargas.');
     };
     $('cp-abrir').onclick = () => $('cp-archivo').click();

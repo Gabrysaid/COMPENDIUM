@@ -2,7 +2,7 @@
 
 App personal en español para llevar hábitos, diario, enfoque, ejercicio, comida y dinero.
 
-**Instalar:** https://gabrysaid.github.io/RUMBO/
+**Instalar:** https://gabrysaid.github.io/COMPENDIUM/
 
 ## Qué hace
 
