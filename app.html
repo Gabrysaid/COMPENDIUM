@@ -291,10 +291,10 @@ body{font-variant-numeric:lining-nums}.tmt [data-tl=pixel]{font-weight:400;font-
 input[type=text],input[type=date],input[type=time],textarea,select,#lt-txt,#un-bus,#nt-b,#nt-x,#gc-id,#nb-llave{background:var(--alto);border-color:transparent}.unc select{background:var(--alto)}
 #cf-abre{background:none}#nav{left:0;right:0;bottom:0;max-width:none;border-radius:0;box-shadow:none;border-top:1px solid var(--bc);background:var(--bg);padding:2px max(6px,calc(50vw - 330px)) env(safe-area-inset-bottom,2px)}#nav button{min-height:54px;font-weight:500;font-size:11px;border-radius:0;color:var(--mute)}#nav [aria-current]{background:none;color:var(--ink)}#nav button:not([aria-current]) svg{opacity:.8}
 body{padding-bottom:84px}#toast{bottom:76px;border-radius:14px}
-.tiles{gap:0}.tiles button{background:none;border-radius:0;border-bottom:1px solid var(--bc);padding:12px 0;min-height:54px}.tiles button:last-child{border:0}.tiles .num{font-size:17px}#h-ana{width:100%;margin-top:16px;display:flex;justify-content:space-between}
+.tiles{gap:0}.tiles button{background:none;border-radius:0;border-bottom:1px solid var(--bc);padding:12px 0;min-height:54px}.tiles button:last-child{border:0}.tiles .num{font-size:17px}#h-ana{width:100%;margin-bottom:12px;display:flex;justify-content:space-between}
 #cf .cft .cfi,#cf button.cfi:not(.pri),.cfi,#cf .cfi{background:none}#cf .cft{gap:0;grid-template-columns:repeat(3,1fr)}#cf .cft .cfi{min-height:92px;font-weight:500;font-size:14px;padding:6px 2px}#cf .cfg>summary{padding-inline:4px;border-top:1px solid var(--bc);border-radius:0}.ut{background:none;min-height:76px}.ut b{font-size:18px}
 #cf{border-left:0}.qs,.qm{border-radius:0}.qm{background:none;gap:0}.qm>b{background:none}.qm button{background:none;border-top:1px solid var(--bc)}.qs{background:none}
-#rc-f{width:22px;height:26px}#rc-s{color:var(--mute);margin-bottom:6px}.rf:last-child{border-bottom:0}#rc{border-top:1px solid var(--bc)}.dib{height:8px}
+.rf:last-child{border-bottom:0}.dib{height:8px}
 .nvd .a{fill:none;stroke-width:1.2}.tabs{border-radius:14px;background:var(--alto)}.tabs button{border-radius:11px}
 .v:not(#v-hoy,#v-enfoque) .top{--esa:none;background:none;padding-bottom:12px;text-shadow:none}#v-calendario .top,#v-diario .top{padding-bottom:4px}.v:not(#v-hoy,#v-enfoque) .top button,#v-dinero #plan{background:var(--alto)}#plan input{background:var(--campo)}.v .top .big{font-size:clamp(40px,12vw,72px)}#v-enfoque .top .big{font-size:clamp(76px,23vw,130px)}.top .tabs button{background:none!important}.top .tabs [aria-current]{background:var(--tit)!important}.top .pri{background:var(--brasa)!important}
 #v-hoy .top,#v-enfoque .top{text-shadow:0 0 10px var(--bg)}
@@ -306,6 +306,8 @@ body{padding-bottom:84px}#toast{bottom:76px;border-radius:14px}
 .hoja{width:min(520px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow-y:auto;background:var(--bg);color:var(--ink);border:0;border-radius:20px;padding:20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.hoja::backdrop{background:rgba(0,0,0,.6)}.hoja h2{margin:0}
 h2,h3,.top .big,.tool h1,#h-fra{color:var(--tit)}#nav{background:var(--soft)}
 ::placeholder{color:var(--mute);opacity:.85}
+.rct .num{color:var(--tit)}
+.rc{box-shadow:none}
 </style>
 </head>
 <body>
@@ -318,16 +320,15 @@ h2,h3,.top .big,.tool h1,#h-fra{color:var(--tit)}#nav{background:var(--soft)}
   <h1 id="h-fecha">Hoy</h1><p id="h-fra"></p>
   <div class="dia"><p><span>Tu día</span><b class="num" id="h-bn">0%</b></p><div class="dib" id="h-bat" role="img" aria-label="Avance del día"><i id="h-bf"></i></div><p id="h-bt"></p></div></div></header>
  <div class="band"><div class="in"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Lo que tienes hoy</h2><button type="button" id="h-evn">Agregar</button></div><div id="h-evs"></div></div></div>
+ <div class="band"><div class="in rc" id="rc"><div class="rct"><svg id="rc-f" viewBox="0 0 48 60" aria-hidden="true"><path d="M25 2c3 12 19 18 19 36a20 20 0 0 1-40 0C4 28 10 22 14 17c1 6 4 9 7 10C18 18 20 8 25 2z"/><path class="d" d="M25 28c1 6 8 9 8 17a9 9 0 0 1-18 0c0-5 3-8 5-11 1 3 2 4 4 5-1-4 0-8 1-11z"/></svg><div><h2>Racha completa</h2><p class="num" id="rc-n">0 días</p><p id="rc-s"></p></div></div>
+  <div id="rc-l"></div><button type="button" class="pri" id="rc-ok" disabled>Activar racha de hoy</button><button type="button" id="rc-ay" hidden>Ayer completaste todo: activar ayer</button></div></div>
  <div class="band"><div class="in"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Hábitos de hoy</h2><b class="num" id="h-num">0 de 0</b></div><div id="h-lista"></div></div></div>
- <div class="band"><div class="in"><details class="cfs" id="rc"><summary><svg id="rc-f" viewBox="0 0 48 60" aria-hidden="true"><path d="M25 2c3 12 19 18 19 36a20 20 0 0 1-40 0C4 28 10 22 14 17c1 6 4 9 7 10C18 18 20 8 25 2z"/><path class="d" d="M25 28c1 6 8 9 8 17a9 9 0 0 1-18 0c0-5 3-8 5-11 1 3 2 4 4 5-1-4 0-8 1-11z"/></svg><span>Racha completa</span><small id="rc-n">0 días</small></summary><div class="cfb"><p id="rc-s"></p>
-  <div id="rc-l"></div><button type="button" class="pri" id="rc-ok" disabled>Activar racha de hoy</button><button type="button" id="rc-ay" hidden>Ayer completaste todo: activar ayer</button></div></details>
- <details class="cfs"><summary>Resumen</summary><div class="cfb"><div class="tiles">
+ <div class="band"><div class="in"><h2>Tu resumen</h2><button type="button" data-ir="analisis" id="h-ana" class="pri" hidden><span>Tu análisis semanal está listo</span><b>Ver</b></button><div class="tiles">
   <button type="button" data-ir="diario"><span>Diario de hoy</span><b class="num" id="h-dia">Sin escribir</b></button>
   <button type="button" data-ir="dinero"><span>Te queda esta semana</span><b class="num" id="h-din">$0</b></button>
   <button type="button" data-ir="cuentas"><span>Tengo en total</span><b class="num" id="h-tot">Agregar</b></button>
   <button type="button" data-ir="comida"><span>Calorías de hoy</span><b class="num" id="h-kcal">0</b></button>
-  <button type="button" data-ir="ejercicio"><span>Ejercicio de hoy</span><b class="num" id="h-ej">Sin registrar</b></button></div></div></details>
-  <button type="button" data-ir="analisis" id="h-ana" class="pri" hidden><span>Tu análisis semanal está listo</span><b>Ver</b></button></div></div>
+  <button type="button" data-ir="ejercicio"><span>Ejercicio de hoy</span><b class="num" id="h-ej">Sin registrar</b></button></div></div></div>
 </section>
 
 <section class="v" id="v-habitos" hidden>
@@ -1343,7 +1344,7 @@ function rMejor(){let m=0,n=0,a='';[...D.racha.filter(x=>x.activa).map(x=>x.id)]
 let rCola=Promise.resolve();
 const rGuarda=(d,f)=>rCola=rCola.then(async()=>{const{id,...x}=rDoc(d);const o={dia:d,no:[...x.no],activa:x.activa,ts:Date.now()};f(o);await col('racha').doc(d).set(o)}).catch(()=>toast('No se guardó. Intenta otra vez.'));
 function pintaRacha(){const H=hoy(),ay=add(H,-1),va=rDoc(H).activa,k=RUB.filter(([r])=>rHecho(r,H)).length,n=rCuenta(d=>rDoc(d).activa);
- $('rc').classList.toggle('va',va);if(k===RUB.length&&!va&&!$('rc').dataset.y){$('rc').dataset.y=1;$('rc').open=true}else if(k<RUB.length)delete $('rc').dataset.y;$('rc-n').textContent=pl(n,'día','días');
+ $('rc').classList.toggle('va',va);$('rc-n').textContent=pl(n,'día','días');
  $('rc-s').textContent=va?`Encendida por hoy. Tu mejor racha: ${rMejor()}.`:k===RUB.length?'Todo al día. Ya puedes encenderla.':`${k} de ${RUB.length} secciones al día.`;
  html('rc-l',RUB.map(([r,t,no])=>{const o=rHecho(r,H),s=rDoc(H).no.includes(r),c=rCuenta(d=>rHecho(r,d)&&(r!=='habitos'||!!D.habitos.length));return`<div class="rf"><button type="button" class="ir ${o?'on':''}" id="ri-${r}" data-ir="${r}" aria-label="${t}, ${o?'al día':'pendiente'}, racha de ${pl(c,'día','días')}"><i>✓</i><span>${t}</span><small>${pl(c,'día','días')}</small></button>${no&&!va&&(s||!o)?`<button type="button" class="no" id="rx-${r}" data-no="${r}" aria-pressed="${s}">${no}</button>`:''}</div>`}).join(''));
  $('rc-ok').hidden=va;$('rc-ok').disabled=k<RUB.length;$('rc-ok').textContent=k<RUB.length?`Te ${RUB.length-k===1?'falta 1 sección':`faltan ${RUB.length-k} secciones`}`:'Activar racha de hoy';
