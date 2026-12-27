@@ -13,7 +13,7 @@ App personal en español para llevar hábitos, diario, enfoque, ejercicio, comid
 - **Análisis:** compara tu ánimo con tus hábitos, ejercicio y comida, sin IA y dentro del dispositivo.
 - **Enfoque:** temporizador pomodoro con descansos e historial.
 - **Calculadora:** científica, con historial.
-- **Convertidor:** 29 tipos de medidas.
+- **Convertidor:** 29 tipos de medidas y cálculos de fechas, edad, descuento, IVA, hora mundial, préstamo e inversión.
 - **Nivel:** inclinación, ángulo de un borde y giro con los sensores del teléfono.
 - **Letrero LED:** texto grande que se mueve, para verse desde lejos.
 - **Brújula:** dirección en grados y rumbo fijo.
