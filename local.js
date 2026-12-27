@@ -33,7 +33,7 @@
   addEventListener('storage', e => { if (e.key === K) { D = lee(); avisa(); } });
 
   // Copia de seguridad
-  const TABLAS = ['movimientos', 'config', 'habitos', 'rutinas', 'sesiones', 'comidas', 'enfoques', 'diario'];
+  const TABLAS = ['movimientos', 'config', 'habitos', 'rutinas', 'sesiones', 'comidas', 'enfoques', 'diario', 'racha'];
   const FECHA = /^\d{4}-\d\d-\d\d$/, obj = x => x && typeof x === 'object' && !Array.isArray(x), n = x => Number.isFinite(x);
   const OK = {
     movimientos: x => ['gasto', 'ingreso'].includes(x.tipo) && n(x.monto) && FECHA.test(x.dia),
@@ -42,6 +42,7 @@
     rutinas: x => typeof x.nombre === 'string' && Array.isArray(x.ejercicios),
     sesiones: x => FECHA.test(x.dia) && n(x.min) && Array.isArray(x.ej) && x.ej.every(e => Array.isArray(e.sets)),
     diario: x => typeof x.texto === 'string' && Number.isInteger(x.animo) && x.animo >= 1 && x.animo <= 5 && n(x.ts) && Array.isArray(x.sent) && Array.isArray(x.ctx) && FECHA.test(x.dia),
+    racha: x => FECHA.test(x.dia) && Array.isArray(x.no) && typeof x.activa === 'boolean',
     enfoques: x => typeof x.tarea === 'string' && n(x.min) && FECHA.test(x.dia),
     comidas: x => typeof x.nombre === 'string' && n(x.kcal) && FECHA.test(x.dia),
   };

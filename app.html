@@ -147,6 +147,11 @@ textarea{width:100%;font:inherit;font-size:17px;line-height:1.6;color:inherit;ba
 #nav button{flex:1 0 76px;max-width:none;font-size:13px}
 .nbp{padding-left:1.3em;margin:14px 0;display:grid;gap:14px}.nbp li::marker{color:var(--or);font-weight:700}.nbp a{display:inline-block;margin-top:8px;background:var(--ink);color:var(--bg);border-radius:999px;padding:11px 18px;font-weight:600;text-decoration:none}
 #nb-llave{width:100%;min-height:50px;border:1.5px solid var(--cb);border-radius:16px;padding:8px 16px;background:var(--campo)}#nb-alerta{display:block;width:100%;border-radius:0;background:light-dark(#ffe1d0,#4a2417);color:light-dark(#6d2406,#ffd9c4);padding:12px 20px;text-align:start}
+.rc{background:var(--soft);border:var(--borde);border-radius:26px;padding:20px 18px}.rct{display:flex;gap:18px;align-items:center;margin-bottom:10px}.rct h2{font-size:17px;margin:0}.rct .num{font-size:42px;font-weight:500;letter-spacing:-.04em;line-height:1.1}.rct p:last-child{color:var(--mute);font-size:14px}
+#rc-f{width:58px;flex:none;fill:light-dark(#d8ccc2,#45413f)}#rc-f .d{fill:light-dark(#efe7e0,#5d5855)}
+.rc.va #rc-f{fill:#ff6a35;filter:drop-shadow(0 0 12px rgba(255,112,48,.75))}.rc.va #rc-f .d{fill:#ffd071}.rc.ya #rc-f{animation:prende .7s}@keyframes prende{0%{transform:scale(.7)}55%{transform:scale(1.2) rotate(-5deg)}100%{transform:none}}
+.rf{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--bc)}.rf .ir{flex:1;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;background:none;padding:6px 0;min-height:50px;border-radius:0}.rf .ir i{display:grid;place-items:center;width:26px;height:26px;border:2px solid var(--line);border-radius:50%;font-style:normal;font-size:13px;color:transparent}.rf small{color:var(--mute);font-size:14px;font-weight:400}.rf .no{flex:none;font-size:14px;padding:6px 12px}.rf .no[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#rc-ok,#rc-ay{width:100%;margin-top:16px;min-height:52px}#rc-ay{margin-top:10px}#rc-ok:disabled{background:var(--alto);color:var(--mute);cursor:default}
 </style>
 </head>
 <body>
@@ -183,6 +188,8 @@ textarea{width:100%;font:inherit;font-size:17px;line-height:1.6;color:inherit;ba
  <header class="band top"><svg class="pai" viewBox="0 0 800 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#paisaje"/><path id="cam" d="M410 606C470 596 560 596 560 566S480 536 520 506 600 470 570 440 515 410 522 378 500 320 490 292" fill="none" stroke="var(--cam)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/><g id="yo"><circle r="17" fill="var(--yo)" opacity=".3"/><circle r="10" fill="var(--yo)"/><circle r="4.500" fill="#e2531c"/></g></svg><div class="in">
   <div class="row"><h1 id="h-fecha">Hoy</h1><button type="button" id="modo"></button></div><p class="big" id="h-num">0 de 0</p><p class="sub" id="h-sub">hábitos hechos hoy</p>
   <div class="meter" aria-hidden="true"><i id="h-bar"></i></div></div></header>
+ <div class="band"><div class="in rc" id="rc"><div class="rct"><svg id="rc-f" viewBox="0 0 48 60" aria-hidden="true"><path d="M25 2c3 12 19 18 19 36a20 20 0 0 1-40 0C4 28 10 22 14 17c1 6 4 9 7 10C18 18 20 8 25 2z"/><path class="d" d="M25 28c1 6 8 9 8 17a9 9 0 0 1-18 0c0-5 3-8 5-11 1 3 2 4 4 5-1-4 0-8 1-11z"/></svg><div><h2>Racha completa</h2><p class="num" id="rc-n">0 días</p><p id="rc-s"></p></div></div>
+  <div id="rc-l"></div><button type="button" class="pri" id="rc-ok" disabled>Activar racha de hoy</button><button type="button" id="rc-ay" hidden>Ayer completaste todo: activar ayer</button></div></div>
  <div class="band"><div class="in"><h2>Hábitos de hoy</h2><div id="h-lista"></div></div></div>
  <div class="band soft"><div class="in"><h2>Tu día</h2><div class="tiles">
   <button type="button" data-ir="analisis" id="h-ana" class="pri" hidden><span>Tu análisis semanal está listo</span><b>Ver</b></button>
@@ -417,8 +424,8 @@ const V=['hoy','habitos','diario','analisis','enfoque','ejercicio','comida','din
 const dsem=s=>(dt(s).getDay()+6)%7,col=c=>db.collection(c),pl=(n,a,b)=>`${n.toLocaleString('es-MX')} ${n===1?a:b}`;
 const cuando=d=>d===hoy()?'Hoy':d===add(hoy(),-1)?'Ayer':corto(d);
 const lee=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},graba=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const D={habitos:[],rutinas:[],sesiones:[],comidas:[],enfoques:[],diario:[]},carg={};
-const TODO=['movimientos','config','habitos','rutinas','sesiones','comidas','enfoques','diario'];
+const D={habitos:[],rutinas:[],sesiones:[],comidas:[],enfoques:[],diario:[],racha:[]},carg={};
+const TODO=['movimientos','config','habitos','rutinas','sesiones','comidas','enfoques','diario','racha'];
 let vista='hoy';
 // Cambia el HTML solo si es distinto y devuelve el foco
 function html(id,s){const e=$(id);if(e._s===s)return;const f=e.contains(document.activeElement)&&document.activeElement.id;e.innerHTML=e._s=s;if(f)$(f)?.focus()}
@@ -652,7 +659,26 @@ $('c-lista').addEventListener('click',e=>{const c=D.comidas.find(x=>x.id===e.tar
 $('c-del').onclick=async()=>{const c=D.comidas.find(x=>x.id===cEd);if(!c)return cLimpia();try{await quita('comidas',c);cLimpia()}catch{cErr('No se pudo borrar.')}};
 $('c-chips').addEventListener('click',async e=>{const c=D.comidas.find(x=>x.id===e.target.closest('[data-cr]')?.dataset.cr);if(!c||!listo('comidas'))return;
  const r=col('comidas').doc();try{await r.set({nombre:c.nombre,kcal:c.kcal,origen:c.origen||'manual',tipos:c.tipos||[],dia:hoy(),ts:Date.now()});toast('Agregada a hoy.',async()=>{await r.delete();toast('Quitada.')})}catch{toast('No se guardó.')}});
-function pintaTodo(){pinta();if(carg.habitos)pintaHab();if(carg.sesiones&&carg.rutinas)pintaEj();if(carg.comidas)pintaCom();if(carg.enfoques)pintaEnf();if(carg.diario)pintaDia();if(vista==='analisis'&&TODO.every(c=>carg[c]))pintaAna()}
+// ---- Racha completa: solo se activa si todas las secciones están al día
+const RUB=[['habitos','Hábitos'],['diario','Diario'],['enfoque','Enfoque','Hoy no'],['ejercicio','Ejercicio','Descanso'],['comida','Comida'],['dinero','Dinero','Sin gastos']];
+const rDoc=d=>D.racha.find(x=>x.id===d)||{dia:d,no:[],activa:false};
+function rHecho(r,d){if(rDoc(d).no.includes(r))return true;const en=l=>l.some(x=>x.dia===d);
+ return r==='habitos'?D.habitos.some(h=>(h.hechos||[]).includes(d))||D.habitos.length>0&&!D.habitos.some(h=>toca(h,d)):r==='diario'?en(D.diario):r==='enfoque'?en(D.enfoques):r==='ejercicio'?en(D.sesiones):r==='comida'?en(D.comidas):en(movs)}
+const rTodo=d=>RUB.every(([r])=>rHecho(r,d));
+function rCuenta(f){const H=hoy();let d=f(H)?H:add(H,-1),n=0;while(n<3650&&f(d)){n++;d=add(d,-1)}return n}
+function rMejor(){let m=0,n=0,a='';[...D.racha.filter(x=>x.activa).map(x=>x.id)].sort().forEach(d=>{n=a&&add(a,1)===d?n+1:1;m=Math.max(m,n);a=d});return m}
+let rCola=Promise.resolve();
+const rGuarda=(d,f)=>rCola=rCola.then(async()=>{const{id,...x}=rDoc(d);const o={dia:d,no:[...x.no],activa:x.activa,ts:Date.now()};f(o);await col('racha').doc(d).set(o)}).catch(()=>toast('No se guardó. Intenta otra vez.'));
+function pintaRacha(){const H=hoy(),ay=add(H,-1),va=rDoc(H).activa,k=RUB.filter(([r])=>rHecho(r,H)).length,n=rCuenta(d=>rDoc(d).activa);
+ $('rc').classList.toggle('va',va);$('rc-n').textContent=pl(n,'día','días');
+ $('rc-s').textContent=va?`Encendida por hoy. Tu mejor racha: ${rMejor()}.`:k===RUB.length?'Todo al día. Ya puedes encenderla.':`${k} de ${RUB.length} secciones al día.`;
+ html('rc-l',RUB.map(([r,t,no])=>{const o=rHecho(r,H),s=rDoc(H).no.includes(r),c=rCuenta(d=>rHecho(r,d)&&(r!=='habitos'||!!D.habitos.length));return`<div class="rf"><button type="button" class="ir ${o?'on':''}" id="ri-${r}" data-ir="${r}" aria-label="${t}, ${o?'al día':'pendiente'}, racha de ${pl(c,'día','días')}"><i>✓</i><span>${t}</span><small>${pl(c,'día','días')}</small></button>${no&&!va&&(s||!o)?`<button type="button" class="no" id="rx-${r}" data-no="${r}" aria-pressed="${s}">${no}</button>`:''}</div>`}).join(''));
+ $('rc-ok').hidden=va;$('rc-ok').disabled=k<RUB.length;$('rc-ok').textContent=k<RUB.length?`Te ${RUB.length-k===1?'falta 1 sección':`faltan ${RUB.length-k} secciones`}`:'Activar racha de hoy';
+ $('rc-ay').hidden=rDoc(ay).activa||!rTodo(ay)}
+function rActiva(d){if(!listo('racha')||!rTodo(d))return;rGuarda(d,o=>o.activa=true).then(()=>{if(!rDoc(d).activa)return;const r=$('rc');r.classList.remove('ya');void r.offsetWidth;r.classList.add('ya');toast(`¡Racha de ${pl(rCuenta(x=>rDoc(x).activa),'día','días')}!`)})}
+$('rc-ok').onclick=()=>rActiva(hoy());$('rc-ay').onclick=()=>rActiva(add(hoy(),-1));
+$('rc-l').addEventListener('click',e=>{const b=e.target.closest('[data-no]');if(b&&listo('racha')){const r=b.dataset.no;rGuarda(hoy(),o=>o.no=o.no.includes(r)?o.no.filter(x=>x!==r):[...o.no,r])}});
+function pintaTodo(){pinta();if(carg.habitos)pintaHab();if(carg.sesiones&&carg.rutinas)pintaEj();if(carg.comidas)pintaCom();if(carg.enfoques)pintaEnf();if(carg.diario)pintaDia();if(TODO.every(c=>carg[c])){pintaRacha();if(vista==='analisis')pintaAna()}}
 
 const IDS=['monto','nota','fecha','semanal','hb-nom','r-nom','c-nom','c-kcal','c-dia'];
 const h=window.claude?.hot;
@@ -675,6 +701,7 @@ async function start(d){
  oye('rutinas',col('rutinas').orderBy('ts').limit(200),a=>D.rutinas=a.filter(r=>r.ejercicios));
  oye('sesiones',col('sesiones').orderBy('ts','desc').limit(300),a=>D.sesiones=a.filter(s=>s.ej));
  oye('diario',col('diario').orderBy('ts','desc').limit(1000),a=>D.diario=a.filter(x=>x.dia&&x.animo>=1&&x.animo<=5).map(x=>({...x,sent:x.sent||[],ctx:x.ctx||[]})));
+ oye('racha',col('racha').orderBy('ts','desc').limit(1000),a=>D.racha=a.map(x=>({...x,no:x.no||[]})));
  oye('enfoques',col('enfoques').orderBy('ts','desc').limit(1000),a=>{D.enfoques=a.filter(x=>x.dia&&x.min>0);if(pPend.length)setTimeout(pGuarda)});
  oye('comidas',col('comidas').orderBy('ts','desc').limit(500),a=>D.comidas=a.filter(c=>c.dia&&c.nombre).sort((a,b)=>b.dia.localeCompare(a.dia)||b.ts-a.ts));
 }
