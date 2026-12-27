@@ -1,7 +1,8 @@
 // Rumbo sin internet: primero la red, y si falla, la copia guardada.
-const C = 'rumbo-v3', BASE = ['./', 'index.html', 'app.html', 'local.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
+const C = 'rumbo-v4', BASE = ['./', 'index.html', 'app.html', 'local.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(BASE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('rumbo-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: 'window' }).then(l => l.length ? l[0].focus() : self.clients.openWindow('app.html#enfoque'))); });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith('http')) return;
   e.respondWith(fetch(e.request).then(r => {

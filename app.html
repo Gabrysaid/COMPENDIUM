@@ -127,6 +127,11 @@ body{padding-bottom:110px}
 .err,#err{color:light-dark(#b3261e,#ffb4a9)}#c-prev{border-radius:22px}
 @media(max-width:380px){.top .big{font-size:56px}}
 #modo{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;font-size:14px}#modo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.top .pri{background:var(--brasa);color:#1d0b02;border:0}#p-bot{margin-top:18px}#p-bot button{min-height:52px}#p-bot .pri{flex:1 1 110px}#p-bot button{padding-inline:14px}
+#p-reloj{font-variant-numeric:tabular-nums;font-size:clamp(84px,25vw,140px);line-height:1}#v-enfoque .top{padding-bottom:clamp(190px,24vw,270px)}
+#p-sol{position:absolute;z-index:-1;width:76px;height:76px;margin-left:-38px;border-radius:50%;background:var(--sol);box-shadow:0 0 0 20px color-mix(in srgb,var(--sol) 20%,transparent)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#nav{max-width:640px}@media(max-width:400px){#nav button{font-size:12px}#nav{inset-inline:6px;padding:4px}}
 </style>
 </head>
 <body>
@@ -165,6 +170,7 @@ body{padding-bottom:110px}
  <div class="band"><div class="in"><h2>Hábitos de hoy</h2><div id="h-lista"></div></div></div>
  <div class="band soft"><div class="in"><h2>Tu día</h2><div class="tiles">
   <button type="button" data-ir="dinero"><span>Te queda esta semana</span><b class="num" id="h-din">$0</b></button>
+  <button type="button" data-ir="enfoque"><span>Enfoque de hoy</span><b class="num" id="h-enf">0 min</b></button>
   <button type="button" data-ir="comida"><span>Calorías de hoy</span><b class="num" id="h-kcal">0</b></button>
   <button type="button" data-ir="ejercicio"><span>Ejercicio de hoy</span><b class="num" id="h-ej">Sin registrar</b></button></div></div></div>
  <div class="band"><div class="in"><h2>Copia de seguridad</h2><p style="color:var(--mute);margin-bottom:14px">Tus datos viven solo en este dispositivo. Guarda una copia de vez en cuando.</p>
@@ -179,6 +185,20 @@ body{padding-bottom:110px}
   <fieldset><legend>¿Qué días toca?</legend><div class="chips d7" id="hb-dias"></div></fieldset>
   <p style="color:var(--mute)">Los días que no tocan no rompen tu racha.</p>
   <div class="act"><button class="pri" id="hb-ok">Agregar hábito</button><button type="button" id="hb-no" hidden>Cancelar</button><button type="button" id="hb-del" hidden>Borrar</button></div></form></div></div>
+</section>
+
+<section class="v" id="v-enfoque" hidden>
+ <header class="band top"><svg class="tira" viewBox="0 0 800 240" preserveAspectRatio="none" aria-hidden="true"><use href="#cerros"/></svg><span id="p-sol" aria-hidden="true"></span><div class="in"><h1 id="p-fase">Enfoque</h1><p class="big" id="p-reloj" role="timer">25:00</p><p class="sub" id="p-sub"></p>
+  <div class="act" id="p-bot"><button type="button" class="pri" id="p-ir">Empezar</button><button type="button" id="p-re">Reiniciar</button><button type="button" id="p-salta">Saltar</button></div></div></header>
+ <div class="band"><div class="in f"><div><label class="lb" for="p-tarea">¿En qué te vas a enfocar? (opcional)</label><input id="p-tarea" type="text" maxlength="80" autocomplete="off" placeholder="Ej. Tarea de cálculo"></div>
+  <p class="em" id="p-nota" role="status"></p></div></div>
+ <div class="band soft"><div class="in f"><h2 style="margin:0">Tiempos</h2>
+  <div class="chips"><button type="button" data-pt="25,5,15">25 y 5 min</button><button type="button" data-pt="50,10,20">50 y 10 min</button><button type="button" data-pt="15,3,10">15 y 3 min</button></div>
+  <div class="tres"><div><label class="lb" for="p-t0">Enfoque</label><input id="p-t0" type="text" inputmode="numeric" maxlength="3"></div><div><label class="lb" for="p-t1">Descanso</label><input id="p-t1" type="text" inputmode="numeric" maxlength="3"></div><div><label class="lb" for="p-t2">Largo</label><input id="p-t2" type="text" inputmode="numeric" maxlength="3"></div></div>
+  <p style="color:var(--mute)">En minutos. El descanso largo llega después de 4 pomodoros.</p>
+  <div class="chips"><label><input type="checkbox" id="p-son"><span>Sonido al terminar</span></label><button type="button" id="p-avi" hidden>Activar notificación</button></div></div></div>
+ <div class="band"><div class="in"><h2>Minutos de enfoque, últimos 7 días</h2><div class="days" id="p-days"></div></div></div>
+ <div class="band"><div class="in"><h2>Pomodoros hechos</h2><div id="p-lista"></div></div></div>
 </section>
 
 <section class="v" id="v-ejercicio" hidden>
@@ -260,7 +280,7 @@ body{padding-bottom:110px}
 </div></section>
 </section>
 </main>
-<nav id="nav" aria-label="Secciones"><button type="button" data-ir="hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>Hoy</button><button type="button" data-ir="habitos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 5.500 6 11a6 6 0 0 1-12 0c0-2.500 1.500-4 2.500-5 .3 1.700 1.200 2.500 2 2.500C11 9 10.500 6 12 3z"/></svg>Hábitos</button><button type="button" data-ir="ejercicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7v10M17 7v10M4 9.500v5M20 9.500v5M7 12h10"/></svg>Ejercicio</button><button type="button" data-ir="comida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7M4 3v4a3 3 0 0 0 6 0V3M7 10v11M17 3c-2 1.500-3 4-3 7v3h3zM17 13v8"/></svg>Comida</button><button type="button" data-ir="dinero"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15 15h3"/></svg>Dinero</button></nav>
+<nav id="nav" aria-label="Secciones"><button type="button" data-ir="hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>Hoy</button><button type="button" data-ir="habitos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 5.500 6 11a6 6 0 0 1-12 0c0-2.500 1.500-4 2.500-5 .3 1.700 1.200 2.500 2 2.500C11 9 10.500 6 12 3z"/></svg>Hábitos</button><button type="button" data-ir="enfoque"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Enfoque</button><button type="button" data-ir="ejercicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7v10M17 7v10M4 9.500v5M20 9.500v5M7 12h10"/></svg>Ejercicio</button><button type="button" data-ir="comida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7M4 3v4a3 3 0 0 0 6 0V3M7 10v11M17 3c-2 1.500-3 4-3 7v3h3zM17 13v8"/></svg>Comida</button><button type="button" data-ir="dinero"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15 15h3"/></svg>Dinero</button></nav>
 <div id="toast" role="status" hidden><span id="tt"></span><button type="button" id="undo">Deshacer</button></div>
 
 <script>
@@ -345,11 +365,11 @@ function avance(p){const c=$('cam'),q=c.getPointAtLength(c.getTotalLength()*(.04
 avance(0);
 
 // ---- Compartido
-const V=['hoy','habitos','ejercicio','comida','dinero'],DL=[...'LMMJVSD'],DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const V=['hoy','habitos','enfoque','ejercicio','comida','dinero'],DL=[...'LMMJVSD'],DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const dsem=s=>(dt(s).getDay()+6)%7,col=c=>db.collection(c),pl=(n,a,b)=>`${n.toLocaleString('es-MX')} ${n===1?a:b}`;
 const cuando=d=>d===hoy()?'Hoy':d===add(hoy(),-1)?'Ayer':corto(d);
 const lee=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},graba=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const D={habitos:[],rutinas:[],sesiones:[],comidas:[]},carg={};
+const D={habitos:[],rutinas:[],sesiones:[],comidas:[],enfoques:[]},carg={};
 let vista='hoy';
 // Cambia el HTML solo si es distinto y devuelve el foco
 function html(id,s){const e=$(id);if(e._s===s)return;const f=e.contains(document.activeElement)&&document.activeElement.id;e.innerHTML=e._s=s;if(f)$(f)?.focus()}
@@ -427,6 +447,50 @@ function pintaEj(){const w=lunes(hoy()),s=D.sesiones.filter(x=>x.dia>=w),H=D.ses
  html('r-lista',D.rutinas.map(r=>`<div class="rt"><div><b>${esc(r.nombre)}</b><small>${r.ejercicios.map(x=>`${esc(x.n)} ${x.s}×${esc(x.r)}`).join(', ')}</small></div><button type="button" id="ra-${esc(r.id)}" data-r="${esc(r.id)}" data-a="e" aria-label="Editar ${esc(r.nombre)}">Editar</button><button type="button" id="rb-${esc(r.id)}" class="pri" data-r="${esc(r.id)}" data-a="i" aria-label="Empezar ${esc(r.nombre)}">Empezar</button></div>`).join('')||'<p class="em">Crea tu primera rutina aquí abajo.</p>');
  html('s-lista',D.sesiones.slice(0,30).map(s=>`<div class="rt"><div><b>${esc(s.nombre)}</b><small>${cuando(s.dia)}, ${s.min} min. ${s.ej.map(x=>{const p=Math.max(...x.sets.map(z=>z.p||0));return esc(x.n)+' '+pl(x.sets.length,'serie','series')+(p?` (${p} lb)`:'')}).join(', ')}</small></div><button type="button" data-s="${esc(s.id)}" aria-label="Borrar ${esc(s.nombre)} de ${cuando(s.dia)}">Borrar</button></div>`).join('')||'<p class="em">Aquí verás tus entrenamientos terminados.</p>')}
 
+// ---- Enfoque (pomodoro). La hora de fin se guarda, así sigue bien aunque cierres la app
+const PN={foco:'Enfoque',corto:'Descanso',largo:'Descanso largo'};
+let pT=lee('rumbo-pomo-t',[25,5,15]),P=lee('rumbo-pomo',null),pPend=lee('rumbo-pomo-pend',[]),pSon=lee('rumbo-pomo-son',true),actx=null,luz=null,pSube=false;
+const pDur=f=>pT[{foco:0,corto:1,largo:2}[f]]*6e4,pNuevo=(fase,ronda)=>({fase,ronda,min:pDur(fase)/6e4,resta:pDur(fase),fin:0,tarea:P?.tarea||'',dia:hoy()});
+if(!P||!P.fin&&P.dia!==hoy())P=pNuevo('foco',0);
+$('p-tarea').value=P.tarea;$('p-son').checked=pSon;
+const pGraba=()=>graba('rumbo-pomo',P),pQueda=()=>P.fin?Math.max(0,P.fin-Date.now()):P.resta;
+async function pLuz(on){try{if(on&&!luz&&!document.hidden){luz=await navigator.wakeLock?.request('screen')??null;luz?.addEventListener('release',()=>luz=null)}else if(!on){const l=luz;luz=null;await l?.release()}}catch{luz=null}}
+function pSuena(){if(!pSon||!actx)return;try{[0,.35,.7].forEach((t,i)=>{const o=actx.createOscillator(),g=actx.createGain(),a=actx.currentTime+t;o.frequency.value=[660,784,988][i];g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.35,a+.03);g.gain.exponentialRampToValueAtTime(.001,a+.6);o.connect(g).connect(actx.destination);o.start(a);o.stop(a+.65)})}catch{}}
+async function pAvisa(t){try{navigator.vibrate?.([200,100,200])}catch{}
+ if(window.RUMBO_LOCAL&&document.hidden&&'Notification' in window&&Notification.permission==='granted')try{(await navigator.serviceWorker.ready).showNotification('Rumbo',{body:t,icon:'icono-192.png',tag:'pomodoro'})}catch{}}
+async function pGuarda(){if(pSube||!db||!carg.enfoques)return;pSube=true;try{while(pPend.length){const{id,...o}=pPend[0];await col('enfoques').doc(id).set(o);pPend.shift();graba('rumbo-pomo-pend',pPend)}}catch{toast('Ese pomodoro se guardará cuando vuelva la conexión.')}pSube=false}
+function pSigue(hecho){const f=P.fase,t=P.fin;let m;
+ if(f==='foco'){let r=P.ronda;if(hecho){pPend.push({id:'p'+t,tarea:P.tarea,min:P.min,dia:iso(new Date(t)),ts:t});graba('rumbo-pomo-pend',pPend);r++;pGuarda()}
+  P=pNuevo(hecho&&r%4===0?'largo':'corto',r);m='¡Pomodoro terminado! Te toca un descanso.'}
+ else{P=pNuevo('foco',f==='largo'?0:P.ronda);m='Terminó el descanso. Cuando quieras, empieza otro pomodoro.'}
+ pGraba();pLuz(false);if(hecho){pSuena();pAvisa(m);toast(m)}pintaReloj()}
+function pintaReloj(){if(P.fin&&P.fin<=Date.now())return pSigue(true);
+ const q=pQueda(),s=Math.ceil(q/1000),t=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`,p=1-q/(P.min*6e4),ini=!P.fin&&q===P.min*6e4;
+ $('p-reloj').textContent=t;$('p-fase').textContent=PN[P.fase];$('p-ir').textContent=P.fin?'Pausar':ini?(P.fase==='foco'?'Empezar':'Empezar descanso'):'Continuar';$('p-re').hidden=ini;
+ $('p-sub').textContent=P.fase==='foco'?`Pomodoro ${P.ronda%4+1} de 4`:'Levántate, toma agua y descansa la vista.';
+ $('p-sol').style.left=`${10+80*p}%`;$('p-sol').style.bottom=`${72+62*Math.sin(Math.PI*p)}px`;
+ document.title=P.fin?`${t} ${PN[P.fase]}`:'Rumbo'}
+setInterval(()=>{if(P.fin)pintaReloj()},250);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pintaReloj();if(P.fin)pLuz(true)}});
+$('p-ir').onclick=()=>{try{actx??=new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}
+ if(P.fin){P.resta=pQueda();P.fin=0;pLuz(false)}else{P.fin=Date.now()+P.resta;P.dia=hoy();pLuz(true)}pGraba();pintaReloj()};
+$('p-re').onclick=()=>{P=pNuevo(P.fase,P.ronda);pGraba();pLuz(false);pintaReloj()};
+$('p-salta').onclick=()=>{const a={...P,resta:pQueda(),fin:0};pSigue(false);if(a.resta<a.min*6e4)toast('Saltado. No se contó.',()=>{P=a;pGraba();pintaReloj()})};
+$('p-tarea').addEventListener('input',e=>{P.tarea=e.target.value.trim();pGraba()});
+$('p-son').onchange=e=>{pSon=e.target.checked;graba('rumbo-pomo-son',pSon)};
+const pPon=()=>pT.forEach((n,i)=>$('p-t'+i).value=n);pPon();
+function pTiempos(a){pT=a;graba('rumbo-pomo-t',a);pPon();if(!P.fin&&P.resta===P.min*6e4){P=pNuevo(P.fase,P.ronda);pGraba();pintaReloj()}else toast('Se aplicará en el siguiente.')}
+document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>pTiempos(b.dataset.pt.split(',').map(Number)));
+[0,1,2].forEach(i=>$('p-t'+i).addEventListener('change',e=>{const n=Number(e.target.value);if(!Number.isInteger(n)||n<1||n>180){toast('Usa minutos enteros, de 1 a 180.');return pPon()}const a=[...pT];a[i]=n;pTiempos(a)}));
+if(window.RUMBO_LOCAL&&'Notification' in window&&Notification.permission==='default')$('p-avi').hidden=false;
+$('p-avi').onclick=async()=>{const r=await Notification.requestPermission();$('p-avi').hidden=r!=='default';toast(r==='granted'?'Notificación activada.':'No se activó la notificación.')};
+$('p-nota').textContent=window.RUMBO_LOCAL?'Deja Rumbo abierto para que suene a tiempo. Con la pantalla bloqueada, el aviso puede llegar tarde.':'Deja Rumbo abierto para que suene a tiempo. Si lo cierras, el tiempo sigue contando y tu pomodoro se guarda al volver.';
+$('p-lista').addEventListener('click',e=>{const x=D.enfoques.find(o=>o.id===e.target.closest('[data-pb]')?.dataset.pb);if(x)quita('enfoques',x).catch(()=>toast('No se pudo borrar.'))});
+function pintaEnf(){const H=hoy(),su=d=>D.enfoques.filter(x=>x.dia===d).reduce((a,x)=>a+x.min,0),u=[6,5,4,3,2,1,0].map(i=>add(H,-i)),mx=Math.max(1,...u.map(su));
+ $('h-enf').textContent=su(H)+' min';
+ html('p-days',u.map(d=>`<div class="${d===H?'h':''}"><div class="c"><span>${su(d)||''}</span><i style="height:${su(d)/mx*80}px"></i></div><b>${DL[dsem(d)]}</b></div>`).join(''));
+ html('p-lista',D.enfoques.slice(0,30).map(x=>`<div class="rt"><div><b>${esc(x.tarea||'Enfoque')}</b><small>${cuando(x.dia)}, ${x.min} min</small></div><button type="button" data-pb="${esc(x.id)}" aria-label="Borrar pomodoro de ${cuando(x.dia)}">Borrar</button></div>`).join('')||'<p class="em">Aquí verás los que completes.</p>')}
+
 // ---- Comida
 let cEd=null,foto=null,ia=null,cOri='manual',ctl=null,conFoto=false;
 function pintaCom(){const H=hoy(),de=d=>D.comidas.filter(c=>c.dia===d),su=d=>de(d).reduce((a,c)=>a+c.kcal,0),k=su(H);
@@ -461,7 +525,7 @@ $('c-lista').addEventListener('click',e=>{const c=D.comidas.find(x=>x.id===e.tar
 $('c-del').onclick=async()=>{const c=D.comidas.find(x=>x.id===cEd);if(!c)return cLimpia();try{await quita('comidas',c);cLimpia()}catch{cErr('No se pudo borrar.')}};
 $('c-chips').addEventListener('click',async e=>{const c=D.comidas.find(x=>x.id===e.target.closest('[data-cr]')?.dataset.cr);if(!c||!listo('comidas'))return;
  const r=col('comidas').doc();try{await r.set({nombre:c.nombre,kcal:c.kcal,origen:c.origen||'manual',dia:hoy(),ts:Date.now()});toast('Agregada a hoy.',async()=>{await r.delete();toast('Quitada.')})}catch{toast('No se guardó.')}});
-function pintaTodo(){pinta();if(carg.habitos)pintaHab();if(carg.sesiones&&carg.rutinas)pintaEj();if(carg.comidas)pintaCom()}
+function pintaTodo(){pinta();if(carg.habitos)pintaHab();if(carg.sesiones&&carg.rutinas)pintaEj();if(carg.comidas)pintaCom();if(carg.enfoques)pintaEnf()}
 
 const IDS=['monto','nota','fecha','semanal','hb-nom','r-nom','c-nom','c-kcal','c-dia'];
 const h=window.claude?.hot;
@@ -470,8 +534,8 @@ async function start(d){
  pintaREj();
  if(d?.v){IDS.forEach((i,k)=>$(i).value=d.v[k]||'');['tipo','cat','sem','desc'].forEach((n,k)=>pon(n,d.r?.[k]));planAbierto=!!d.planAbierto;tipo();if(d.edit)modoEdit(d.edit);
   if(d.vista){d.hd.forEach((c,i)=>$('hd-'+i).checked=c);if(d.hEd)hModo(d.hEd);if(d.rEd)rModo(d.rEd);if(d.cEd)cModo(d.cEd);cOri=d.cOri;rEj=d.rEj;fin=d.fin;pintaREj()}}
- pintaEnt();ver(location.hash.slice(1)||d?.vista||'hoy');
- const est=t=>{$('estado').textContent=t;$('estado').hidden=!t},todo=['movimientos','config','habitos','rutinas','sesiones','comidas'];
+ pintaEnt();pintaReloj();if(P.fin)pLuz(true);ver(location.hash.slice(1)||d?.vista||'hoy');
+ const est=t=>{$('estado').textContent=t;$('estado').hidden=!t},todo=['movimientos','config','habitos','rutinas','sesiones','comidas','enfoques'];
  const lento=setTimeout(()=>est('No se han podido cargar tus datos. Cierra la app y vuelve a abrirla.'),10000);
  const falla=()=>{clearTimeout(lento);est('No se pueden abrir tus datos. Cierra la app y vuelve a abrirla.');$('dia').textContent='';$('guardar').disabled=true};
  window.claude?.use?.('sample').then(async s=>{if(!s)return;ia=s;$('c-ia').hidden=false;conFoto=!!(await s.limits().catch(()=>null))?.images;$('c-cam').hidden=!conFoto}).catch(()=>{});
@@ -483,6 +547,7 @@ async function start(d){
  oye('habitos',col('habitos').orderBy('ts').limit(200),a=>D.habitos=a);
  oye('rutinas',col('rutinas').orderBy('ts').limit(200),a=>D.rutinas=a.filter(r=>r.ejercicios));
  oye('sesiones',col('sesiones').orderBy('ts','desc').limit(300),a=>D.sesiones=a.filter(s=>s.ej));
+ oye('enfoques',col('enfoques').orderBy('ts','desc').limit(1000),a=>{D.enfoques=a.filter(x=>x.dia&&x.min>0);if(pPend.length)setTimeout(pGuarda)});
  oye('comidas',col('comidas').orderBy('ts','desc').limit(500),a=>D.comidas=a.filter(c=>c.dia&&c.nombre).sort((a,b)=>b.dia.localeCompare(a.dia)||b.ts-a.ts));
 }
 let diaV=hoy();const nuevoDia=()=>{if(hoy()!==diaV){diaV=hoy();pintaTodo()}};
