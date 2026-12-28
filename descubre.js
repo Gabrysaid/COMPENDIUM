@@ -135,7 +135,7 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
           const mios = elegidos(); if (!mios.length) return; const cuantas = k => reserva.filter(c => c.k === k).length;
           const conV = mios.filter(k => tema(k).v), pideV = hayVideo() && conV.length && (v => v < 12 && (n === 1 && !v && !vacias || Math.random() < .45))(reserva.filter(c => c.v).length);
           const ot = otros(), k = pideV ? sortea(conV) : G.nuevo && ot.length && Math.random() < .15 ? sortea(ot) : mios.slice().sort((a, b) => cuantas(a) / peso(a) - cuantas(b) / peso(b) || Math.random() - .5)[n % mios.length];
-          try { if (await pide(k, pideV)) { bien++; if (abierta) llena(); } else vacias++; } catch (e) { falla = e; vacias += 2; await espera(300); }
+          try { if (await pide(k, pideV)) { bien++; if (abierta) llena(); } else vacias++; } catch (e) { falla = e; vacias += 3; await espera(300); }
         }
       };
       await Promise.all([0, 1, 2].map(obrero)); if (bien) falla = null; luego = bien ? 0 : Date.now() + 20000; graba(); guardaR();
@@ -150,6 +150,8 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
       const nuevo = G.nuevo && Math.random() < .2, a = l.filter(c => mios.has(c.k) !== nuevo); if (a.length) l = a;
       const b = l.filter(c => c.k !== ultimo); if (b.length) l = b;
       const k = sortea([...new Set(l.map(c => c.k))]), c = l.filter(c => c.k === k).sort((a, b) => b.p + Math.random() * 2 - a.p - Math.random() * 2)[0];
+      // Si apenas llegó un solo tema y vienen más en camino, espera para no repetirlo
+      if (k === ultimo && reponiendo && elegidos().length > 1 && (cola.length || feed.querySelector('article'))) break;
       reserva.splice(reserva.indexOf(c), 1); c.otro = !mios.has(k); delete c.q;
       if (vid) sigV = paso + 3 + alea(2);
       else if (paso >= sigQ && !c.dib && !c.en && (nombres[k]?.size || 0) > 6) { const l = revuelve([...nombres[k]].filter(n => n !== c.t && n.length < 42)).slice(0, 2); if (l.length === 2 && c.t.length < 42) { c.q = revuelve([c.t, ...l]); sigQ = paso + 6 + alea(3); } }
