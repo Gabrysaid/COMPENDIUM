@@ -4,15 +4,15 @@
 'use strict';
 window.crearDescubre = ({ raiz, guardar, salir }) => {
   const K = 'compendium-descubre', TANDA = 20, SIN = ' -articletopic:biography -articletopic:medicine-and-health';
-  // q: búsqueda en Wikipedia. tope: hasta qué lugar de los artículos más enlazados se busca. azar: orden al azar
+  // q: búsqueda en Wikipedia (rel: las más parecidas primero). tope: hasta qué lugar de los artículos más enlazados se busca. azar: orden al azar
   const TEMAS = {
     curiosidades: { n: 'Curiosidades', c: '#ffc857', q: 'hastemplate:"Artículo bueno" articletopic:stem', azar: true },
     espacio: { n: 'Espacio', c: '#9db4ff', q: 'articletopic:space', tope: 900 },
     nasa: { n: 'NASA (en inglés)', c: '#ff9a8b', nasa: ['nebula', 'galaxy', 'mars rover', 'jupiter', 'saturn', 'earth from space', 'moon surface', 'supernova', 'space station', 'hubble', 'webb telescope', 'rocket launch', 'aurora', 'sun flare'] },
     ingenieria: { n: 'Ingeniería', c: '#ffb27a', q: 'articletopic:engineering -intitle:aeropuerto -aerolínea', tope: 1200 },
-    robots: { n: 'Robots y automatización', c: '#7fe3d4', q: 'robótica articletopic:stem', tope: 250 },
+    robots: { n: 'Robots y automatización', c: '#7fe3d4', q: 'morelikethis:"Robot industrial|Automatización industrial|Robótica"', tope: 260, rel: true },
     autos: { n: 'Autos', c: '#ff8fa3', q: 'automóvil motor articletopic:transportation -intitle:aeropuerto -aerolínea', tope: 900 },
-    energia: { n: 'Energía', c: '#ffe27a', q: 'energía eléctrica articletopic:engineering|physics -intitle:aeropuerto', tope: 600 },
+    energia: { n: 'Energía', c: '#ffe27a', q: 'morelikethis:"Central eléctrica|Energía renovable|Red eléctrica"', tope: 260, rel: true },
     fisica: { n: 'Física y química', c: '#c7a6ff', q: 'articletopic:physics|chemistry', tope: 1200 },
     computacion: { n: 'Computación', c: '#8fd0ff', q: 'articletopic:computing -articletopic:video-games', tope: 1000 },
     animales: { n: 'Animales y plantas', c: '#a8e08a', q: 'especie hábitat articletopic:biology', tope: 1500 },
@@ -38,7 +38,7 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
   const topes = {}, listas = {}, enCola = new Set();
   async function deWiki(k) {
     const t = tema(k), tope = topes[k] ?? t.tope ?? 0, des = t.azar ? 0 : alea(tope);
-    const p = new URLSearchParams({ action: 'query', format: 'json', formatversion: 2, origin: '*', generator: 'search', gsrsearch: t.q + SIN, gsrsort: t.azar ? 'random' : t.propio ? 'relevance' : 'incoming_links_desc', gsrnamespace: 0, gsrlimit: 20, gsroffset: des, prop: 'extracts|pageimages|info|description', exintro: 1, explaintext: 1, exlimit: 20, piprop: 'thumbnail', pithumbsize: 960, pilimit: 20, inprop: 'url' });
+    const p = new URLSearchParams({ action: 'query', format: 'json', formatversion: 2, origin: '*', generator: 'search', gsrsearch: t.q + SIN, gsrsort: t.azar ? 'random' : t.propio || t.rel ? 'relevance' : 'incoming_links_desc', gsrnamespace: 0, gsrlimit: 20, gsroffset: des, prop: 'extracts|pageimages|info|description', exintro: 1, explaintext: 1, exlimit: 20, piprop: 'thumbnail', pithumbsize: 960, pilimit: 20, inprop: 'url' });
     const j = await baja('https://es.wikipedia.org/w/api.php?' + p);
     if (j.error) throw Error(j.error.code);
     const l = j.query?.pages || [];
