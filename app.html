@@ -6,7 +6,7 @@
 <title>Compendium</title>
 <meta name="theme-color" content="#140b22">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="compendium-192.png"><link rel="apple-touch-icon" href="compendium-192.png">
-<script src="local.js"></script><script src="nube.js"></script><script src="ia.js"></script><script src="google.js"></script>
+<script src="local.js"></script><script src="nube.js"></script><script src="ia.js"></script><script src="google.js"></script><script src="descubre.js"></script>
 <script>try{const m=localStorage.getItem("rumbo-modo");if(m)document.documentElement.dataset.modo=m}catch{}
 // ---- Escenas minimalistas en pixel art: siluetas lisas, dibujadas por la app. Colores: [oscuro … claro], más cielo, sol y luz propios
 const PAL={
@@ -485,6 +485,23 @@ h2,h3,.top .big,.tool h1,#h-fra{color:var(--tit)}#nav{background:var(--soft)}
 & .rc.va #rc-f path{transform-box:fill-box;transform-origin:50% 100%;animation:llama 1.9s ease-in-out infinite alternate}& .rc.va #rc-f .d{animation-duration:1.3s}}
 @supports(animation-timeline:view()){[data-anim] #v-hoy:not(.entra)>.band:not(.top)>.in{animation:asoma linear both;animation-timeline:view();animation-range:entry 0px entry 110px}}
 @keyframes sube{from{opacity:0;transform:translateY(12px)}}@keyframes asoma{from{opacity:.25;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes brinca{0%{scale:.8}60%{scale:1.14}}@keyframes late{50%{scale:1.015}}@keyframes cambia{from{opacity:.3;transform:translateY(5px)}}@keyframes llama{from{transform:scale(1,.96) skewX(-1.5deg)}to{transform:scale(.97,1.04) skewX(2deg)}}
+/* Descubre */
+.ds-on{overflow:hidden}#v-descubre{position:fixed;inset:0;z-index:40;padding:0;background:#0c0d11;color:#fff;color-scheme:dark}#v-descubre button,#v-descubre a{color:#fff;-webkit-tap-highlight-color:transparent}
+.ds-top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) 12px 0;pointer-events:none}.ds-top h1{margin:0;font-size:17px;font-weight:600;color:#fff;text-shadow:0 1px 6px #000c}
+#v-descubre .ds-b{pointer-events:auto;width:46px;height:46px;min-height:46px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#0c0d11a8}.ds-b svg,.ds-a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ds-sw b{font-weight:400}.ds-feed{overflow-anchor:none;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:0}.ds-feed::-webkit-scrollbar{display:none}
+.ds-c{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;overflow:hidden;max-width:620px;margin:auto}
+.ds-im{flex:1 1 0;min-height:0;position:relative;background:#1a1c23}.ds-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ds-ent img{object-fit:contain;padding:76px 14px 14px;box-sizing:border-box}.ds-dib{background:#f4f2ec}.ds-sin{background:color-mix(in srgb,var(--dc) 45%,#0c0d11)}
+.ds-tx{flex:none;max-height:62%;display:flex;flex-direction:column;padding:18px 20px max(14px,env(safe-area-inset-bottom));background:#0c0d11}.ds-ab .ds-tx{max-height:78%}
+.ds-k{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--dc);display:flex;gap:10px;align-items:center}.ds-k i{font-style:normal;font-weight:500;color:#c9ccd6}.ds-tx h2{margin:0 0 8px;font-size:26px;line-height:1.15;color:#fff;text-wrap:balance;overflow-wrap:anywhere}
+.ds-x{margin:0;font-size:17px;line-height:1.5;color:#e4e6ec;overflow-y:auto;overscroll-behavior:auto;white-space:pre-line;min-height:0}.ds-l{display:flex;flex-wrap:wrap;gap:0 20px;margin:4px 0 6px}#v-descubre .ds-l button,.ds-l a{background:none;border:0;padding:0;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ds-as{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#v-descubre .ds-a{min-height:52px;padding:4px;border:0;border-radius:14px;background:#1d2029;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500}.ds-a svg{width:20px;height:20px;flex:none}#v-descubre .ds-a[aria-pressed=true]{color:var(--dc)}.ds-a[aria-pressed=true] svg{fill:currentColor}
+.ds-in{width:min(520px,100%);box-sizing:border-box;margin:auto;padding:76px 20px 28px;display:grid;gap:14px}.ds-in h2{margin:0;font-size:26px;color:#fff}.ds-in p{margin:0;font-size:16px;line-height:1.45;color:#c9ccd6}.ds-es .ds-in{justify-items:center;text-align:center}
+.ds-pa{overflow-y:auto}.ds-pa img{width:100%;height:min(30dvh,240px);object-fit:cover;border-radius:16px}.ds-op,.ds-fi{display:grid;gap:8px}.ds-fi{margin-top:6px}#v-descubre .ds-in button{min-height:50px;border:0;border-radius:14px;background:#1d2029;font-size:16px;font-weight:500;padding:8px 16px}#v-descubre .ds-in .ds-pri{background:#fff;color:#0c0d11;font-weight:600}#v-descubre .ds-in .ds-ok{background:#1f7a4d;opacity:1}#v-descubre .ds-in .ds-no{background:#8c2f39;opacity:1}
+.ds-tem{position:absolute;inset:0;z-index:2;background:#0c0d11;overflow-y:auto;display:flex}.ds-tem[hidden],.ds-av[hidden]{display:none}.ds-ch{display:flex;flex-wrap:wrap;gap:8px}#v-descubre .ds-ch button{min-height:46px;border:1.5px solid #4a4f5e;background:none;border-radius:999px;font-size:15px}#v-descubre .ds-ch button[aria-pressed=true]{background:var(--dc,#fff);border-color:var(--dc,#fff);color:#0c0d11;font-weight:600}
+.ds-pf{display:flex;gap:8px}.ds-pf input{flex:1;min-width:0;min-height:50px;box-sizing:border-box;border:1.5px solid #4a4f5e;border-radius:14px;background:#14161c;color:#fff;font:inherit;font-size:16px;padding:0 14px}.ds-pf input::placeholder{color:#a5a9b6}#v-descubre .ds-pf button{width:54px;padding:0;font-size:24px}.ds-sw{display:flex;gap:12px;align-items:center;min-height:48px;font-size:16px;color:#e4e6ec}.ds-sw input{width:22px;height:22px;min-height:0;flex:none;accent-color:#fff}
+.ds-av{position:absolute;z-index:4;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 56px);translate:-50% 0;margin:0;background:#fff;color:#0c0d11;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;width:max-content;max-width:calc(100vw - 40px);text-align:center}
+#v-descubre :focus-visible{outline:3px solid #fff;outline-offset:2px}@media(max-width:380px){#v-descubre .ds-a{font-size:13px;gap:5px}}@media(max-height:640px){.ds-tx h2{font-size:21px}.ds-x{font-size:15.500px}.ds-tx{max-height:70%;padding-top:12px}}
 </style>
 </head>
 <body>
@@ -670,6 +687,7 @@ h2,h3,.top .big,.tool h1,#h-fra{color:var(--tit)}#nav{background:var(--soft)}
 <section class="v tool" id="v-notas" hidden><div class="in"><h1>Notas</h1>
  <div id="nt-l"><div class="ntb"><input id="nt-b" type="search" autocomplete="off" placeholder="Buscar" aria-label="Buscar en tus notas"><button type="button" class="pri" id="nt-n">Nueva</button></div><div id="nt-ls"></div></div>
  <div id="nt-e" hidden><div class="ntb"><button type="button" id="nt-v">‹ Notas</button><span id="nt-g" role="status"></span></div><input id="nt-t" type="text" maxlength="120" autocomplete="off" placeholder="Título" aria-label="Título"><textarea id="nt-x" rows="6" maxlength="20000" placeholder="Escribe aquí" aria-label="Nota"></textarea><div id="nt-md" class="mdc"></div><div class="act"><button type="button" id="nt-f" aria-pressed="false">Fijar arriba</button><button type="button" id="nt-c">Copiar</button><button type="button" id="nt-d">Borrar</button></div></div></div></section>
+<section class="v" id="v-descubre" aria-label="Descubre" hidden></section>
 <section class="v tool" id="v-biblioteca" hidden><div class="in"><h1>Biblioteca</h1>
  <button type="button" class="pri" id="lb-a">Agregar PDF</button><input type="file" id="lb-f" accept="application/pdf,.pdf" multiple hidden><p id="lb-n" role="status"></p>
  <div id="lb-h" hidden><div class="tabs"><button type="button" data-lv="todos">Todos</button><button type="button" data-lv="fav">Favoritos</button></div><div class="lbo"><select id="lb-o" aria-label="Ordenar por"></select><button type="button" id="lb-al" aria-label="Invertir el orden"></button><button type="button" id="lb-mu" hidden>Mover libros</button></div><p class="em" id="lb-mt" hidden>Arrastra las portadas para acomodarlas. Al terminar, toca Listo.</p></div>
@@ -715,6 +733,7 @@ h2,h3,.top .big,.tool h1,#h-fra{color:var(--tit)}#nav{background:var(--soft)}
 <button type="button" id="cf-abre" aria-label="Ver más" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <dialog id="cf" aria-labelledby="cf-t"><div class="row"><h2 id="cf-t">Ver más</h2><button type="button" id="cf-x" aria-label="Cerrar">✕</button></div>
  <div class="cft">
+  <button type="button" class="cfi" data-ir="descubre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg><span>Descubre</span></button>
   <button type="button" class="cfi" data-ir="notas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM9 9h6M9 13h6M9 17h3"/></svg><span>Notas</span></button>
   <button type="button" class="cfi" data-ir="compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg><span>Compras</span></button>
   <button type="button" class="cfi" data-ir="enfoque"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>Pomodoro</span><small id="cf-p"></small></button>
@@ -917,7 +936,7 @@ function pintaBat(){const H=hoy(),hs=D.habitos.map(h=>[(h.hechos||[]).includes(H
  const l=fal.length>1?fal.slice(0,-1).join(', ')+' y '+fal.at(-1):fal[0];$('h-bt').textContent=p===100?'Día completo. Hoy cumpliste contigo.':v?`Te falta: ${l}.`:'Lo primero que hagas hoy la hace avanzar.'}
 
 // ---- Compartido
-const V=['hoy','habitos','diario','analisis','enfoque','ejercicio','comida','dinero','cuentas','calendario','calculadora','unidades','nivel','letrero','brujula','notas','compras','juegos','juego','biblioteca','leer'],DL=[...'LMMJVSD'],DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const V=['hoy','habitos','diario','analisis','enfoque','ejercicio','comida','dinero','cuentas','calendario','calculadora','unidades','nivel','letrero','brujula','notas','compras','juegos','juego','biblioteca','leer','descubre'],DL=[...'LMMJVSD'],DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const dsem=s=>(dt(s).getDay()+6)%7,col=c=>db.collection(c),pl=(n,a,b)=>`${n.toLocaleString('es-MX')} ${n===1?a:b}`;
 const cuando=d=>d===hoy()?'Hoy':d===add(hoy(),-1)?'Ayer':corto(d);
 const lee=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},graba=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -929,13 +948,15 @@ function html(id,s){const e=$(id);if(e._s===s)return;const f=e.contains(document
 function ver(v){if(!V.includes(v))v='hoy';if(v==='juego'&&!jQ){v='juegos';history.replaceState(null,'','#juegos')}if(v==='leer'&&!lbQ){v='biblioteca';history.replaceState(null,'','#biblioteca')}const an=vista;if(v!==vista)scrollTo(0,0);vista=v;V.forEach(x=>$('v-'+x).hidden=x!==v);
  if(v==='analisis'&&TODO.every(c=>carg[c])){if(new Set(D.diario.map(x=>x.dia)).size>=8){graba('rumbo-analisis',Date.now());$('h-ana').hidden=true}pintaAna()}
  if(v==='calendario'&&carg.eventos){qBaja=true;pintaCal()}
- nivelVe(v==='nivel');letreroVe(v==='letrero');brujulaVe(v==='brujula');if(v!=='notas')oCierra();if(v!==an&&(v==='juego'||an==='juego'))juegoVe(v==='juego');if(v==='juegos')setTimeout(pintaJue,an==='juego'?120:0);if(v!==an)mdAu.pause();if(v!==an&&(v==='leer'||an==='leer'))leerVe(v==='leer');if(an==='biblioteca')lbMu=false;if(v==='biblioteca')setTimeout(lbVe,an==='leer'?150:0);if(v!==an){dCierra();if(v==='diario')lvPinta()}if(v!==an)animVe(v)
+ nivelVe(v==='nivel');letreroVe(v==='letrero');brujulaVe(v==='brujula');if(v!=='notas')oCierra();if(v!==an&&(v==='juego'||an==='juego'))juegoVe(v==='juego');if(v==='juegos')setTimeout(pintaJue,an==='juego'?120:0);if(v!==an)mdAu.pause();if(v!==an&&(v==='leer'||an==='leer'))leerVe(v==='leer');if(an==='biblioteca')lbMu=false;if(v==='biblioteca')setTimeout(lbVe,an==='leer'?150:0);if(v!==an){dCierra();if(v==='diario')lvPinta()}if(v!==an)animVe(v);descubreVe(v==='descubre')
  const na=v==='analisis'?'diario':v==='cuentas'?'dinero':v;
  document.querySelectorAll('#nav button').forEach(b=>b.dataset.ir===na?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));centra(true)}
 // La barra se desliza con el dedo; la sección activa queda a la vista
 function centra(suave){const n=$('nav'),b=n.querySelector('[aria-current]');if(b)n.scrollTo({left:b.offsetLeft-(n.clientWidth-b.offsetWidth)/2,behavior:suave&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})}
 let anchoV=innerWidth;addEventListener('resize',()=>{if(innerWidth!==anchoV){anchoV=innerWidth;centra(false)}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){ver(b.dataset.ir);location.hash=b.dataset.ir}});
+// Descubre vive en descubre.js; aquí solo se conecta con Notas y con la navegación
+let dsQ=null;function descubreVe(si){if(!si&&!dsQ||!window.crearDescubre)return;document.documentElement.classList.toggle('ds-on',si);dsQ??=crearDescubre({raiz:$('v-descubre'),salir:()=>{history.back();setTimeout(()=>{if(vista==='descubre')location.hash='hoy'},250)},guardar:async n=>{if(!listo('notas'))throw 0;const h=Date.now();await col('notas').doc().set({...n,fija:false,med:[],ts:h,mod:h})}});dsQ.ver(si)}
 addEventListener('hashchange',()=>{if(location.hash)ver(location.hash.slice(1))});
 const listo=c=>{if(db&&carg[c])return true;toast('Tus datos todavía están cargando.');return false};
 async function quita(c,o){const{id,...r}=o;await col(c).doc(id).delete();toast('Borrado.',async()=>{await col(c).doc(id).set(r);toast('Recuperado.')})}
