@@ -22,7 +22,7 @@ App personal en español para llevar hábitos, diario, enfoque, ejercicio, comid
 - **Brújula:** dirección en grados y rumbo fijo.
 - **Notas:** se guardan solas, con buscador.
 - **Compras:** lista por pasillo, con precios, total, dictado y gasto anotado al terminar.
-- **Ejercicio:** rutinas, series, peso y cronómetro de descanso.
+- **Ejercicio:** rutinas, series, peso y cronómetro de descanso, y otras actividades como correr o calistenia.
 - **Comida:** registro de comidas y calorías.
 - **Dinero:** cuánto te queda en la semana y cuánto puedes gastar por día, y el total por cuentas y deudas.
 
