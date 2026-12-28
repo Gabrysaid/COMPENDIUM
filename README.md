@@ -36,6 +36,7 @@ HTML, CSS y JavaScript, sin dependencias ni servidor. Es una app web instalable 
 | `app.html` | La app |
 | `local.js` | Guardado de datos y copias de seguridad |
 | `nube.js` | Guardado automático en un repositorio privado (opcional) |
+| `ia.js` | Calorías por foto con tu propia llave de Gemini (opcional) |
 | `google.js` | Conexión con Google Calendar (opcional) |
 | `sw.js` | Uso sin internet |
 
