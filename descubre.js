@@ -99,9 +99,9 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
       let p = 0;
       if (/\b(más|menos|mayor|menor|mejor|peor)\b(?! (de|o menos|que)\b)/i.test(f)) p += 1.5;
       if (/(del mundo|de la historia|del planeta|del universo|del sistema solar|de todos los tiempos)/i.test(f)) p += 2;
-      if (/(únic[oa]s?\b|\bprimer[oa]?s?\b|récord|jamás|\bnunca\b|misteri|extrañ|curios|sorprend|a pesar de|sin embargo|capa[cz]|extint|venen|gigant|imposible|secret|por error|accidentalmente|leyenda|paradoj)/i.test(f)) p += 1.5;
+      if (/(únic[oa]s?\b|\bprimer[oa]?s?\b|récord|jamás|\bnunca\b|misteri|extrañ|curios|sorprend|a pesar de|capa[cz]|extint|venen|gigant|imposible|secret|por error|accidentalmente|leyenda|paradoj)/i.test(f)) p += 1.5;
       if (/\d[\d .,]*\s*(%|millones|mil\b|veces|km|°|grados|toneladas|kg|metros|años|kW|MW|GW|voltios)/i.test(f)) p += 1.5;
-      if (/^(Este|Esta|Estos|Estas|Dich|Además|También|Así|Por ello|Por esto|Asimismo|Aunque|Entre ellos|Otro|Otra|Ambos)/.test(f)) p -= 1.5;
+      if (/^(Este|Esta|Estos|Estas|Dich|Además|También|Así|Por |Asimismo|Aunque|Entre ellos|Otro|Otra|Ambos|Sin embargo|Pero|No obstante|En cambio|Al igual)/.test(f)) p -= 3;
       if (/[(;:]/.test(f)) p -= .7; if (i === 0) p -= .4; if (f.length < 140) p += .3;
       if (p > m.p) m = { s: f, p };
     });
@@ -154,7 +154,7 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
       if (k === ultimo && reponiendo && elegidos().length > 1 && (cola.length || feed.querySelector('article'))) break;
       reserva.splice(reserva.indexOf(c), 1); c.otro = !mios.has(k); delete c.q;
       if (vid) sigV = paso + 3 + alea(2);
-      else if (paso >= sigQ && !c.dib && !c.en && (nombres[k]?.size || 0) > 6) { const l = revuelve([...nombres[k]].filter(n => n !== c.t && n.length < 42)).slice(0, 2); if (l.length === 2 && c.t.length < 42) { c.q = revuelve([c.t, ...l]); sigQ = paso + 6 + alea(3); } }
+      else if (paso >= sigQ && !c.dib && !c.en && k !== 'animales' && (nombres[k]?.size || 0) > 6) { const l = revuelve([...nombres[k]].filter(n => n !== c.t && n.length < 42)).slice(0, 2); if (l.length === 2 && c.t.length < 42) { c.q = revuelve([c.t, ...l]); sigQ = paso + 6 + alea(3); } }
       ultimo = k; paso++; cola.push(c);
     }
     cola.slice(0, 4).forEach(calienta);
