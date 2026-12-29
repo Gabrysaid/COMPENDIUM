@@ -45,7 +45,7 @@ window.CompendiumPerfil = (() => {
       if (pr < r.reposo * .85) l.push(['Estás comiendo muy poco', `Tu promedio es de ${f(pr)} kcal, menos de lo que tu cuerpo usa en reposo. Sube poco a poco hasta ${f(r.meta)}. Si no te faltó anotar nada y te cuesta comer, háblalo con un médico.`]);
       else if (x > 100) {
         l.push([`Baja unas ${f(m5(Math.min(300, x)))} kcal al día`, `Esta semana comiste ${f(pr)} en promedio y tu meta es ${f(r.meta)}.${x > 350 ? ' No lo hagas de golpe: empieza con eso y la otra semana ajustas más.' : ''}`]);
-        const g = {}; sem.forEach(c => { const k = c.nombre.trim().toLowerCase(); (g[k] ??= { n: c.nombre, k: 0, v: 0 }); g[k].k += c.kcal; g[k].v++; }); const t = Object.values(g).sort((a, b) => b.k - a.k)[0];
+        const g = {}; sem.flatMap(c => c.items?.length ? c.items.map(i => ({ nombre: i.n, kcal: i.kc || 0 })) : [c]).forEach(c => { const k = c.nombre.trim().toLowerCase(); (g[k] ??= { n: c.nombre, k: 0, v: 0 }); g[k].k += c.kcal; g[k].v++; }); const t = Object.values(g).sort((a, b) => b.k - a.k)[0];
         if (t && t.k > 600) l.push([`Lo que más sumó: ${t.n.slice(0, 40)}`, `${f(t.k)} kcal en ${t.v === 1 ? 'una vez' : `${t.v} veces`}. Una porción más chica ahí pesa más que quitar varias cosas.`]);
       }
       else if (x < -150) l.push([`Puedes comer unas ${f(m5(-x))} kcal más`, `Tu promedio es de ${f(pr)} y tu meta es ${f(r.meta)}. Quedarte muy abajo cansa y te quita músculo.`]);

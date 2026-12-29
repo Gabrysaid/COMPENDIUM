@@ -33,7 +33,7 @@
   addEventListener('storage', e => { if (e.key === K) { D = lee(); avisa(); } });
 
   // Copia de seguridad
-  const TABLAS = ['movimientos', 'config', 'habitos', 'rutinas', 'sesiones', 'comidas', 'enfoques', 'diario', 'racha', 'cuentas', 'eventos', 'notas', 'compras', 'productos'];
+  const TABLAS = ['movimientos', 'config', 'habitos', 'rutinas', 'sesiones', 'comidas', 'enfoques', 'diario', 'racha', 'cuentas', 'eventos', 'notas', 'compras', 'productos', 'alimentos'];
   const FECHA = /^\d{4}-\d\d-\d\d$/, obj = x => x && typeof x === 'object' && !Array.isArray(x), n = x => Number.isFinite(x);
   const med = l => l === undefined || Array.isArray(l) && l.every(m => obj(m) && /^[a-z0-9]{8,40}$/.test(m.id) && ['foto', 'audio', 'video'].includes(m.t) && /^[\w.+/-]{3,60}$/.test(m.m) && n(m.s) && n(m.d));
   const OK = {
@@ -50,6 +50,7 @@
     compras: x => typeof x.nombre === 'string' && n(x.cant) && (x.precio == null || n(x.precio)) && typeof x.ok === 'boolean' && n(x.ts),
     productos: x => typeof x.nombre === 'string' && (x.precio == null || n(x.precio)) && n(x.veces) && n(x.ult),
     enfoques: x => typeof x.tarea === 'string' && n(x.min) && FECHA.test(x.dia),
+    alimentos: x => typeof x.nombre === 'string' && typeof x.u === 'string' && n(x.k),
     comidas: x => typeof x.nombre === 'string' && n(x.kcal) && FECHA.test(x.dia),
   };
   const valida = j => {
