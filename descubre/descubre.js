@@ -133,7 +133,7 @@ window.crearDescubre = ({ raiz }) => {
     [new RegExp(SER + '(más|mayor|menor)\\b[^.]{0,70}(del mundo|de la historia|del planeta|del universo|del sistema solar|de la Tierra|de todos los tiempos)', 'i'), 3.8, '¿Qué récord tiene?'],
     [new RegExp(SER + '(el|la|los|las) únic[oa]s?', 'i'), 3.6, '¿Qué lo hace único?'],
     [/(venenos|tóxic|letal|mortal(es)?\b|peligros)/i, 3.2, '¿Qué tan peligroso es?'],
-    [/\b(se extingui|extint[oa]s?\b)/i, 3, '¿Todavía existe?'],
+    [/\b(se extingui|extint[oa]s?\b)/i, 3, '¿Todavía existe?', [undefined]],
     [/(inventad[oa]s?|inventó|patentad[oa]|diseñad[oa]s? por|cread[oa]s? por|desarrollad[oa]s? por)/i, 3, '¿De quién fue la idea?'],
     [/(descubiert[oa]s?|descubrió)[^.]*\bpor\b/i, 2.8, '¿Quién lo descubrió?'],
     [/(ocurre cuando|se produce cuando|se debe a|debido a|porque|a causa de|gracias a)/i, 2.6, '¿Por qué es así?'],
@@ -163,7 +163,7 @@ window.crearDescubre = ({ raiz }) => {
   let reserva = lee(KR); reserva = Array.isArray(reserva) ? reserva : []; let reponiendo = null, falla = null, luego = 0;
   const tengo = new Set(reserva.map(c => c.id)), calientes = new Map();
   const vivas = () => [...raiz.querySelectorAll('.ds-po,.ds-v')].filter(e => e._c && !e._vista && !e._fija).map(e => e._c);
-  const guardaR = () => { const m = new Map(); [...vivas(), ...rejilla, ...reserva].forEach(c => m.set(c.id, c)); const v = new Set(G.vistos); try { localStorage.setItem(KR, JSON.stringify([...m.values()].filter(c => !v.has(c.id)).slice(0, 110))); } catch {} };
+  const guardaR = () => { const m = new Map(); [...vivas(), ...rejilla, ...reserva].forEach(c => m.set(c.id, c)); const v = new Set(G.vistos); try { localStorage.setItem(KR, JSON.stringify([...m.values()].filter(c => !v.has(c.id)).slice(0, 170))); } catch {} };
   const otros = () => { const m = elegidos(); return Object.keys(TEMAS).filter(k => !m.includes(k) && !TEMAS[k].nasa); };
   const hayVideo = () => G.videos && puedeVideo && !lenta();
   const calienta = c => { if (calientes.has(c.id)) return; calientes.set(c.id, [c.m, c.i].map(u => { const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = u; return i; })); if (calientes.size > 30) calientes.delete(calientes.keys().next().value); };
@@ -176,7 +176,8 @@ window.crearDescubre = ({ raiz }) => {
   }
   const pide = async (k, v) => { const n = await trae(k, v); reserva.push(...n); return n.length; };
   function repon(ya) {
-    const nv = () => reserva.filter(c => c.v).length, falta = () => reserva.length < RESERVA || hayVideo() && nv() < 8 && reserva.length < RESERVA + 30;
+    const nada = {}, vacio1 = () => reserva.length < RESERVA + 70 && elegidos().some(k => (nada[k] || 0) < 2 && !reserva.some(c => c.k === k)); // cada tema tiene al menos una tarjeta
+    const nv = () => reserva.filter(c => c.v).length, falta = () => reserva.length < RESERVA || vacio1() || hayVideo() && nv() < 8 && reserva.length < RESERVA + 30;
     if (reponiendo || !elegidos().length || !falta() || !ya && Date.now() < luego) return reponiendo;
     return reponiendo = (async () => {
       falla = null; let vacias = 0, bien = 0;
@@ -185,8 +186,8 @@ window.crearDescubre = ({ raiz }) => {
         while (falta() && vacias < 9) {
           const mios = elegidos(); if (!mios.length) return; const cuantas = k => reserva.filter(c => c.k === k).length;
           const conV = mios.filter(k => tema(k).v), v = nv(), pideV = hayVideo() && conV.length && v < VIDEOS && (n === 1 && v < 8 || Math.random() < .4);
-          const ot = otros(), k = pideV ? sortea(conV) : G.nuevo && ot.length && Math.random() < .15 ? sortea(ot) : mios.slice().sort((a, b) => cuantas(a) / peso(a) - cuantas(b) / peso(b) || Math.random() - .5)[n % mios.length];
-          try { if (await pide(k, pideV)) { bien++; if (abierta) llena(); } else vacias++; } catch (e) { falla = e; vacias += 3; await espera(300); }
+          const ot = otros(), k = pideV ? sortea(conV) : G.nuevo && ot.length && Math.random() < .15 ? sortea(ot) : mios.slice().sort((a, b) => (nada[a] || 0) - (nada[b] || 0) || cuantas(a) / peso(a) - cuantas(b) / peso(b) || Math.random() - .5)[n % mios.length];
+          try { if (await pide(k, pideV)) { bien++; if (abierta) llena(); } else { vacias++; nada[k] = (nada[k] || 0) + 1; } } catch (e) { falla = e; vacias += 3; nada[k] = (nada[k] || 0) + 1; await espera(300); }
         }
       };
       await Promise.all([0, 1, 2].map(obrero)); if (bien) falla = null; luego = bien ? 0 : Date.now() + 20000; graba(); guardaR();
