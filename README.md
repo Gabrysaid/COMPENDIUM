@@ -17,7 +17,7 @@ App personal en español para llevar hábitos, diario, enfoque, ejercicio, comid
 - **Nivel:** inclinación, ángulo de un borde y giro con los sensores del teléfono.
 - **Letrero LED:** texto grande que se mueve, para verse desde lejos.
 - **Biblioteca:** los PDF que elijas, con animación de hoja, sin internet y solo en tu teléfono. El lector usa [PDF.js](https://mozilla.github.io/pdf.js/) de Mozilla (licencia Apache 2.0, en `pdf/`).
-- **Descubre:** un feed para deslizar con ciencia, tecnología y curiosidades de los temas que elijas, con fotos, videos cortos y retos, sin IA. Usa Wikipedia en español (textos CC BY-SA) y el archivo de imágenes de la NASA. Necesita internet.
+- **Descubre:** un feed para deslizar con ciencia, tecnología y curiosidades de los temas que elijas, con fotos, videos cortos y retos, sin IA. Usa Wikipedia en español (textos CC BY-SA) y el archivo de imágenes de la NASA. Los comentarios son publicaciones públicas de Bluesky. Necesita internet.
 - **Juegos:** ajedrez, billar 8, engranes (junta 3 en línea o 4 en cuadro), sudoku, buscaminas y bloques, sin internet.
 - **Fotos en el diario; fotos, audios y videos en las notas.**
 - **Brújula:** dirección en grados y rumbo fijo.
