@@ -62,6 +62,28 @@ window.CompendiumPerfil = (() => {
     return o;
   }
 
+  // Proteína del día. Entre 1.3 y 1.6 g por kilo: arriba de eso ya no suma más músculo (Morton y otros, 2018)
+  // g: gramos de hoy. faltan: alimentos de hoy sin dato. prom: promedio de la semana. al: tus alimentos, del más usado al menos
+  function proteina(r, g, faltan, prom, al) {
+    const o = { titulo: 'Proteína de hoy', valor: `${f(g)} g`, texto: '', semana: '', parte: 0 };
+    if (!r) o.texto = 'Completa tu perfil para saber cuánta necesitas.';
+    else {
+      const [lo, hi] = r.prote; o.valor = `${f(g)} de ${lo} g`; o.parte = Math.min(1, g / lo);
+      if (g >= hi) o.texto = 'Ya tienes de sobra. Comer más ya no da más músculo.';
+      else if (g >= lo - 3) o.texto = 'Ya llegaste a lo que necesitas hoy.';
+      else if (!g && !faltan) o.texto = `Reparte unos ${f(lo / 4 / 5) * 5} g en cada comida.`;
+      else if (!g) o.texto = `Necesitas entre ${lo} y ${hi} g al día.`;
+      else {
+        // Ideas de lo que ya comes: con buena proteína para sus calorías
+        const id = al.filter(a => a.pr >= 5 && a.pr * 4 / Math.max(1, a.k) >= .25 && a.u !== '100 g').slice(0, 2).map(a => `${a.nombre.slice(0, 30)} (${f(a.pr)} g por ${a.u})`);
+        o.texto = `Te faltan unos ${f(lo - g)} g. ${id.length ? `De lo que ya comes: ${id.join(' o ')}.` : 'Ideas: huevo, pollo, atún, yogur griego o frijoles.'}`;
+      }
+      if (prom !== null) o.semana = `Últimos 7 días: ${f(prom)} g al día.${prom < lo * .85 ? ' Súbela poco a poco.' : ''}`;
+    }
+    if (faltan) o.texto += ` Sin contar ${faltan === 1 ? '1 alimento' : `${faltan} alimentos`} sin ese dato.`;
+    return o;
+  }
+
   // Lo que conviene cambiar, del más importante al menos
   function consejos(p, r, comidas, sesiones, hoy) {
     const l = [], d7 = [1, 2, 3, 4, 5, 6, 7].map(i => mas(hoy, -i)), con = d7.filter(d => r.porDia[d] >= 500), sem = comidas.filter(c => !c.pend && c.dia >= d7[6] && c.dia < hoy);
@@ -83,5 +105,5 @@ window.CompendiumPerfil = (() => {
     if (r.obj === 'bajar' && fz < 2) l.push(['Haz fuerza al menos 2 días', 'Ayuda a que lo que bajes sea grasa y no músculo.']);
     return l.slice(0, 4);
   }
-  return { quema, calcula, balance, consejos, pesos, completo, edad };
+  return { quema, calcula, balance, proteina, consejos, pesos, completo, edad };
 })();
