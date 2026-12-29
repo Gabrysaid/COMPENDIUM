@@ -25,6 +25,7 @@ App personal en español para llevar hábitos, diario, enfoque, ejercicio, comid
 - **Compras:** lista por pasillo, con precios, total, dictado y gasto anotado al terminar.
 - **Ejercicio:** rutinas, series, peso y cronómetro de descanso, y otras actividades como correr o calistenia.
 - **Comida:** registro de comidas y calorías.
+- **Mi perfil:** meta diaria de calorías según tu cuerpo, tu ejercicio y tu objetivo, sin IA.
 - **Dinero:** cuánto te queda en la semana y cuánto puedes gastar por día, y el total por cuentas y deudas.
 
 ## Cómo está hecha
