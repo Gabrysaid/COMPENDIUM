@@ -31,7 +31,6 @@ ${[['rep', 'Puede salir el mismo dos veces seguidas'], ['son', 'Sonido'], ['vib'
   function pinta() {
     const l = dentro(), T = cv.clientWidth || 320, s = Math.min(3, devicePixelRatio || 1), r = T / 2, c = cv.getContext('2d'), P = PALS[R().pal]?.[1] || PALS.vivos[1]; cv.width = cv.height = Math.round(T * s); c.scale(s, s); c.translate(r, r);
     vuelta = partes(l); const est = getComputedStyle(raiz);
-    if (!l.length) { c.beginPath(); c.arc(0, 0, r - 3, 0, TAU); c.fillStyle = est.getPropertyValue('--alto') || '#8883'; c.fill(); }
     vuelta.forEach((p, i) => {
       let k = i % P.length; if (i === l.length - 1 && i && k === 0) k = P.length >> 1; const col = P[k], d = p.b - p.a;
       c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r - 3, p.a - TAU / 4, p.b - TAU / 4); c.closePath(); c.fillStyle = col; c.fill(); if (l.length > 1) { c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); }
