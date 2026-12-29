@@ -1,5 +1,5 @@
 // Descubre sin internet: primero la red y, si falla, la copia guardada. El contenido de fuera no pasa por aquí.
-const C = 'descubre-v4', BASE = ['./', 'descubre.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
+const C = 'descubre-v5', BASE = ['./', 'descubre.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(BASE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('descubre-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

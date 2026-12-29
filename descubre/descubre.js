@@ -3,8 +3,8 @@
 // Los comentarios son publicaciones reales y públicas de Bluesky sobre el mismo tema; los tuyos solo se guardan aquí
 'use strict';
 window.crearDescubre = ({ raiz }) => {
-  const K = 'descubre', KR = K + '-reserva1', RESERVA = 90, VIDEOS = 24, AVISO = 30;
-  const SIN = ' -articletopic:biography -articletopic:medicine-and-health', SINV = SIN + ' -articletopic:military-and-warfare';
+  const K = 'descubre', KR = K + '-reserva2', RESERVA = 90, VIDEOS = 24, AVISO = 30;
+  const SIN = ' -articletopic:biography -articletopic:medicine-and-health', SINV = SIN + ' -articletopic:military-and-warfare -articletopic:politics-and-government';
   // q: búsqueda en Wikipedia (rel: las más parecidas primero; azar: revueltas). v: búsqueda de artículos con video.
   // g: grupo en la pantalla de temas
   // tope: hasta qué lugar de los resultados se busca; crece solo cuando el tema se va acabando
@@ -18,7 +18,7 @@ window.crearDescubre = ({ raiz }) => {
     foto: { g: 'arte', n: 'Fotografía y cine', c: '#a9c9ff', q: 'morelikethis:"Fotografía|Cinematografía|Daguerrotipo"', tope: 160, rel: true },
     musica: { g: 'arte', n: 'Música', c: '#c3b1ff', q: 'morelikethis:"Violín|Piano|Ópera|Orquesta"', tope: 260, rel: true, v: 'instrumento articletopic:music' },
     escena: { g: 'arte', n: 'Danza y teatro', c: '#ff9ed1', q: 'morelikethis:"Danza|Teatro|Ballet"', tope: 220, rel: true, v: 'articletopic:performing-arts' },
-    economia: { g: 'economia', n: 'Economía', c: '#8fe3a8', q: 'articletopic:business-and-economics economía teoría', tope: 500, v: 'articletopic:business-and-economics' },
+    economia: { g: 'economia', n: 'Economía', c: '#8fe3a8', q: 'articletopic:business-and-economics economía teoría -articletopic:politics-and-government -articletopic:military-and-warfare', tope: 400 },
     dinero: { g: 'economia', n: 'Historia del dinero', c: '#ffdf8a', q: 'morelikethis:"Moneda|Billete de banco|Historia del dinero"', tope: 200, rel: true },
     artedinero: { g: 'economia', n: 'Arte y dinero', c: '#ffb3c7', q: 'morelikethis:"Mercado del arte|Christie\'s|Falsificación de arte|Marchante de arte"', tope: 120, rel: true },
     crisis: { g: 'economia', n: 'Crisis y burbujas', c: '#ffa38f', q: 'morelikethis:"Tulipomanía|Gran Depresión|Burbuja económica" -intitle:presidencia', tope: 140, rel: true },
