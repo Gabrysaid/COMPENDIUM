@@ -21,7 +21,7 @@ App personal en español para llevar hábitos, diario, enfoque, ejercicio, comid
 - **Juegos:** ajedrez, billar 8, engranes (junta 3 en línea o 4 en cuadro), sudoku, buscaminas, bloques y una ruleta personalizable, sin internet.
 - **Fotos en el diario; dibujos, fotos, audios y videos en las notas.**
 - **Brújula:** dirección en grados y rumbo fijo.
-- **Notas:** se guardan solas, con buscador.
+- **Notas:** en recuadros que puedes mover, con color o foto de fondo. Se guardan solas, con buscador.
 - **Compras:** lista por pasillo, con precios, total, dictado y gasto anotado al terminar.
 - **Ejercicio:** rutinas, series, peso y cronómetro de descanso, y otras actividades como correr o calistenia.
 - **Comida:** registro de comidas y calorías.
