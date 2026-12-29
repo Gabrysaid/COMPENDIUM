@@ -152,7 +152,12 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
     if (!video && !t.nasa) { if (!hubo && G.topes[k]) G.topes[k] = Math.max(40, Math.floor(G.topes[k] / 2)); else if (!hubo) G.topes[k] = Math.max(20, Math.floor((t.tope || 400) / 2)); else if (n.length < 3) G.topes[k] = Math.min(9500, Math.round((G.topes[k] || t.tope || 600) * 1.6)); }
     return n;
   }
-  const pide = async (k, v) => { const n = await trae(k, v); reserva.push(...n); return n.length; };
+  const pide = async (k, v) => {
+    const n = await trae(k, v);
+    // Con muchos temas, cada uno guarda menos: así caben todos. Se quedan las de mejor gancho
+    if (!v) { const cabe = Math.max(4, Math.ceil(110 / Math.max(1, elegidos().length))) - reserva.filter(c => c.k === k && !c.v).length; n.sort((a, b) => b.p - a.p).splice(Math.max(3, cabe)).forEach(c => tengo.delete(c.id)); }
+    reserva.push(...n); return n.length;
+  };
   function repon(ya) {
     const nada = {}, vacio1 = () => reserva.length < RESERVA + 70 && elegidos().some(k => (nada[k] || 0) < 2 && !reserva.some(c => c.k === k)); // cada tema tiene al menos una tarjeta
     const nv = () => reserva.filter(c => c.v).length, falta = () => reserva.length < RESERVA || vacio1() || hayVideo() && nv() < 8 && reserva.length < RESERVA + 30;
