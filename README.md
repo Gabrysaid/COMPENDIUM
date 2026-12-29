@@ -24,7 +24,7 @@ App personal en español para llevar hábitos, diario, enfoque, ejercicio, comid
 - **Notas:** en recuadros que puedes mover, con color o foto de fondo. Se guardan solas, con buscador.
 - **Compras:** lista por pasillo, con precios, total, dictado y gasto anotado al terminar.
 - **Ejercicio:** rutinas, series, peso y cronómetro de descanso, y otras actividades como correr o calistenia.
-- **Comida:** cada alimento se guarda por separado con su medida (pieza, taza, cucharada, gramos), la hora y las calorías. Incluye gráfica por día, semana, mes, año y todo. La IA es opcional y solo entra con alimentos nuevos.
+- **Comida:** cada alimento se guarda por separado con su medida (pieza, taza, cucharada, gramos), la hora y las calorías. En Hoy ves cuánto te queda o te sobra según tu ejercicio del día. Incluye gráfica por día, semana, mes, año y todo. La IA es opcional y solo entra con alimentos nuevos.
 - **Mi perfil:** meta diaria de calorías según tu cuerpo, tu ejercicio y tu objetivo, sin IA.
 - **Dinero:** cuánto te queda en la semana y cuánto puedes gastar por día, y el total por cuentas y deudas.
 

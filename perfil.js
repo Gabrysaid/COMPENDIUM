@@ -36,6 +36,32 @@ window.CompendiumPerfil = (() => {
     return { kg, edad: e, imc, reposo, diario, ejer, formula, real, gasto, dif, obj, meta: m5(gasto + dif), prote: [m5(kg * 1.3), m5(kg * 1.6)], semana, avisos, porDia, sesiones: s.length };
   }
 
+  // El día de hoy: lo que comiste contra lo que gastas. La meta ya trae tu ejercicio promedio, así que aquí solo entra la diferencia con lo que hiciste hoy.
+  // El cuerpo compensa parte del ejercicio gastando menos en lo demás: de cada 100 kcal quedan unas 72 (Careau y otros, Current Biology, 2021)
+  const NETO = .72;
+  function balance(r, comidas, sesiones, hoy, hora) {
+    const l = comidas.filter(c => c.dia === hoy), k = l.reduce((a, c) => a + (c.kcal || 0), 0), pend = l.filter(c => c.pend).length;
+    if (!r || !(k > 0)) return null;
+    const se = sesiones.filter(x => x.dia === hoy), hizo = se.reduce((a, x) => a + quema(x, r.kg), 0), min = se.reduce((a, x) => a + Math.min(300, x.min || 0), 0), gasto = r.gasto + (hizo - r.ejer) * NETO, sobra = k - Math.max(r.meta, gasto);
+    const d7 = [1, 2, 3, 4, 5, 6, 7].map(i => r.porDia[mas(hoy, -i)]).filter(x => x >= 800), prom = d7.length >= 3 ? d7.reduce((a, b) => a + b) / d7.length : null, poco = prom !== null && prom < r.reposo;
+    const o = { k, meta: r.meta, gasto, hizo, sobra, tipo: '', titulo: '', valor: '', texto: '', semana: '' };
+    if (k <= r.meta) Object.assign(o, { tipo: 'queda', titulo: 'Te quedan hoy', valor: `${f(r.meta - k)} kcal`, texto: 'Tu meta ya incluye el ejercicio que sueles hacer.' });
+    else if (r.obj === 'subir') Object.assign(o, { tipo: 'subir', titulo: 'Pasaste tu meta', valor: `+${f(k - r.meta)} kcal`, texto: 'Para subir de peso, pasarte un poco está bien.' });
+    else if (sobra <= 0) Object.assign(o, { tipo: 'bien', titulo: 'Pasaste tu meta', valor: `+${f(k - r.meta)} kcal`, texto: `Aun así, hoy gastas unas ${f(m5(gasto))}: sigues comiendo menos de lo que gastas. No tienes que compensar nada.` });
+    else if (sobra < 100) Object.assign(o, { tipo: 'mano', titulo: 'Quedaste casi a mano', valor: `+${f(m5(sobra))} kcal`, texto: 'Es tan poco que cabe en el margen de error. No hace falta quemarlo.' });
+    else {
+      Object.assign(o, { tipo: 'sobra', titulo: 'Hoy te sobran', valor: `unas ${f(m5(sobra))} kcal` });
+      const xmin = 3.3 * r.kg / 60 * NETO, t = Math.min(40, Math.max(10, Math.ceil(sobra / xmin / 5) * 5));
+      if (r.edad < 18 || r.imc < 18.5 || poco) o.texto = 'Un día así no cambia nada. Mañana sigue normal, sin saltarte comidas.';
+      else if (min >= 60) o.texto = `Y eso que ya cuenta tu ejercicio de hoy. Ya te moviste ${f(min)} minutos: descansa y mañana vuelve a tu meta.`;
+      else if (hora >= 21.5 || hora < 5) o.texto = 'Ya es tarde: mejor duerme bien. Mañana vuelve a tu meta, sin saltarte comidas.';
+      else o.texto = `Caminar rápido ${t} minutos gasta unas ${f(m5(t * xmin))}. ${t * xmin >= sobra ? 'Con eso quedas a mano, si se te antoja.' : 'Lo demás no lo persigas con ejercicio: mañana vuelve a tu meta y ya.'}`;
+    }
+    if (prom !== null) o.semana = `Últimos 7 días: ${f(m5(prom))} al día. ${poco ? 'Es poco para tu cuerpo: come un poco más.' : prom <= r.meta + 50 ? 'Vas en tu meta.' : prom <= r.gasto ? 'Pasas tu meta, pero comes menos de lo que gastas.' : r.obj === 'subir' ? 'Vas bien para subir.' : 'Es más de lo que gastas: baja un poco las porciones.'}`;
+    if (pend) o.texto += ` Falta calcular ${pend === 1 ? '1 comida' : `${pend} comidas`}.`;
+    return o;
+  }
+
   // Lo que conviene cambiar, del más importante al menos
   function consejos(p, r, comidas, sesiones, hoy) {
     const l = [], d7 = [1, 2, 3, 4, 5, 6, 7].map(i => mas(hoy, -i)), con = d7.filter(d => r.porDia[d] >= 500), sem = comidas.filter(c => !c.pend && c.dia >= d7[6] && c.dia < hoy);
@@ -57,5 +83,5 @@ window.CompendiumPerfil = (() => {
     if (r.obj === 'bajar' && fz < 2) l.push(['Haz fuerza al menos 2 días', 'Ayuda a que lo que bajes sea grasa y no músculo.']);
     return l.slice(0, 4);
   }
-  return { quema, calcula, consejos, pesos, completo, edad };
+  return { quema, calcula, balance, consejos, pesos, completo, edad };
 })();
