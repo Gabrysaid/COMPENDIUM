@@ -5,7 +5,7 @@
 // Los comentarios son publicaciones reales y públicas de Bluesky sobre el mismo tema; los tuyos solo se guardan aquí
 'use strict';
 window.crearDescubre = ({ raiz, guardar, salir }) => {
-  const K = 'compendium-descubre', KR = K + '-reserva2', RESERVA = 90, VIDEOS = 24, AVISO = 30;
+  const K = 'compendium-descubre', KR = K + '-reserva3', RESERVA = 90, VIDEOS = 24, AVISO = 30;
   const SIN = ' -articletopic:biography -articletopic:medicine-and-health', SINV = SIN + ' -articletopic:military-and-warfare';
   // q: búsqueda en Wikipedia (rel: las más parecidas primero; azar: revueltas). v: búsqueda de artículos con video.
   // tope: hasta qué lugar de los resultados se busca; crece solo cuando el tema se va acabando
@@ -78,9 +78,10 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
   }
   // Artículos en español que traen un video corto
   const puedeVideo = !!document.createElement('video').canPlayType('video/webm; codecs="vp9"');
+  const usado = new Map(); // un video que sale en varios artículos es de una plantilla, no del tema
   async function videos(k) {
     const t = tema(k), j = await baja(WIKI, { ...BASE, generator: 'search', gsrsearch: (Math.random() < .5 ? 'insource:webm ' : 'insource:ogv ') + t.v + SINV, gsrsort: 'random', gsrnamespace: 0, gsrlimit: 20, prop: 'extracts|images|info|description', exintro: 1, explaintext: 1, exlimit: 20, imlimit: 500, inprop: 'url' });
-    const de = new Map(); for (const x of j.query?.pages || []) { const v = (x.images || []).find(i => /\.(webm|ogv)$/i.test(i.title) && !/interview|entrevista|speech|discurso|crash|attack/i.test(i.title)); if (v && sirve(x) && !de.has(v.title)) de.set(v.title, x); }
+    const de = new Map(); for (const x of j.query?.pages || []) { const v = (x.images || []).find(i => /\.(webm|ogv)$/i.test(i.title) && (usado.get(i.title) ?? x.pageid) === x.pageid && !/cradle|cuna de newton|interview|entrevista|speech|discurso|crash|attack/i.test(i.title)); if (v && de.has(v.title)) { de.delete(v.title); usado.set(v.title, 0); } else if (v && sirve(x)) { de.set(v.title, x); usado.set(v.title, x.pageid); } }
     if (!de.size) return [[], 0];
     const w = await baja(WIKI, { ...BASE, titles: [...de.keys()].join('|'), prop: 'videoinfo', viprop: 'url|size|derivatives', viurlwidth: 500 });
     const norm = Object.fromEntries((w.query?.normalized || []).map(x => [x.to, x.from]));
@@ -115,7 +116,7 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
     [/(ocurre cuando|se produce cuando|se debe a|debido a|porque|a causa de|gracias a)/i, 2.6, '¿Por qué pasa?'],
     [/(capa[cz]|capaces) de/i, 2.8, '¿Qué es capaz de hacer?'],
     [/(a diferencia de|se diferencia|se distingue)/i, 2.3, '¿Qué lo hace diferente?'],
-    [/(sirven? para|se (utiliza|usa|emplea)n?|utilizad[oa]s? (para|en|como)|usad[oa]s? (para|en|como)|su función)/i, 2.4, '¿Para qué sirve?'],
+    [/(sirven? para|se (utiliza|usa|emplea)n? para|(utilizad|usad|emplead)[oa]s? para|su función)/i, 2.4, '¿Para qué sirve?'],
     [/(se alimenta|su dieta|depreda)/i, 2.4, '¿Qué come?'],
   ];
   const cifras = f => (f.match(/\d[\d.,]*/g) || []).length;
@@ -136,7 +137,7 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
   const respuesta = c => c.g || corto(c.x);
 
   // ---- Reserva: siempre hay tarjetas listas, aunque internet tarde
-  try { localStorage.removeItem(K + '-reserva'); } catch {}
+  try { ['-reserva', '-reserva2'].forEach(x => localStorage.removeItem(K + x)); } catch {}
   let reserva = lee(KR); reserva = Array.isArray(reserva) ? reserva : []; let reponiendo = null, falla = null, luego = 0;
   const tengo = new Set(reserva.map(c => c.id)), calientes = new Map();
   const vivas = () => [...raiz.querySelectorAll('.ds-po,.ds-v')].filter(e => e._c && !e._vista && !e._fija).map(e => e._c);
@@ -268,7 +269,7 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
     // Si te detienes, trae los comentarios para enseñarte el mejor
     tC = setTimeout(() => muestraCom(e), 700); if (abierta) llena();
   }
-  async function muestraCom(e) { if (e._com || lenta()) return; e._com = true; try { const r = await comentarios(e._c), n = r.l.length + mios(e._c).length; const s = q('[data-ds=coms] span', e); if (s && n) s.textContent = n; const p = q('.ds-cp', e), m = r.l[0]; if (p && m && !r.de) { p.innerHTML = `<b>${esc(m.n.slice(0, 26))}</b> ${esc(corto(m.t, 90))}`; p.hidden = false; } } catch { e._com = false; } }
+  async function muestraCom(e) { if (e._com || lenta()) return; e._com = true; try { const r = await comentarios(e._c), n = r.l.length + mios(e._c).length; const s = q('[data-ds=coms] span', e); if (s && n) s.textContent = n; const p = q('.ds-cp', e), m = r.l[0]; if (p && m && !r.de) { const t = plano(e._c.t.split(' ')[0]), f = frases(m.t).find(f => plano(f).includes(t)) || m.t; p.innerHTML = `<b>${esc(m.n.slice(0, 26))}</b> ${esc(corto(f, 110))}`; p.hidden = false; } } catch { e._com = false; } }
   const mira = r => new IntersectionObserver(l => { for (const x of l) if (x.isIntersecting && x.target._c) enfoca(x.target); }, r);
   const oIni = mira({ root: pIni, rootMargin: '-45% 0px -45% 0px' }), oLis = mira({ root: lisS, rootMargin: '-45% 0px -45% 0px' }), oVid = mira({ root: pVid, threshold: .6 });
 
