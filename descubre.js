@@ -113,7 +113,7 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
     [/\b(se extingui|extint[oa]s?\b)/i, 3, '¿Todavía existe?'],
     [/(inventad[oa]s?|inventó|patentad[oa]|diseñad[oa]s? por|cread[oa]s? por|desarrollad[oa]s? por)/i, 3, '¿De quién fue la idea?'],
     [/(descubiert[oa]s?|descubrió)[^.]*\bpor\b/i, 2.8, '¿Quién lo descubrió?'],
-    [/(ocurre cuando|se produce cuando|se debe a|debido a|porque|a causa de|gracias a)/i, 2.6, '¿Por qué pasa?'],
+    [/(ocurre cuando|se produce cuando|se debe a|debido a|porque|a causa de|gracias a)/i, 2.6, '¿Por qué es así?'],
     [/(capa[cz]|capaces) de/i, 2.8, '¿Qué es capaz de hacer?'],
     [/(a diferencia de|se diferencia|se distingue)/i, 2.3, '¿Qué lo hace diferente?'],
     [/(sirven? para|se (utiliza|usa|emplea)n? para|(utilizad|usad|emplead)[oa]s? para|su función)/i, 2.4, '¿Para qué sirve?'],
