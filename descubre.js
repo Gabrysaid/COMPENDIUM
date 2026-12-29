@@ -147,7 +147,7 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
   const calienta = c => { if (calientes.has(c.id)) return; calientes.set(c.id, [c.m, c.i].map(u => { const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = u; return i; })); if (calientes.size > 30) calientes.delete(calientes.keys().next().value); };
   async function trae(k, video) {
     const t = tema(k), visto = new Set(G.vistos), [l, hubo] = await (t.nasa ? nasa(k) : video ? videos(k) : fotos(k));
-    const n = l.filter(c => !visto.has(c.id) && !tengo.has(c.id)); n.forEach(c => tengo.add(c.id));
+    const par = c => (c.id[0] === 'v' ? 'w' : 'v') + c.id.slice(1), n = l.filter(c => !visto.has(c.id) && !tengo.has(c.id) && !tengo.has(par(c))); n.forEach(c => tengo.add(c.id));
     // Si el tema se está acabando, busca más lejos
     if (!video && !t.nasa) { if (!hubo && G.topes[k]) G.topes[k] = Math.max(40, Math.floor(G.topes[k] / 2)); else if (!hubo) G.topes[k] = Math.max(20, Math.floor((t.tope || 400) / 2)); else if (n.length < 3) G.topes[k] = Math.min(9500, Math.round((G.topes[k] || t.tope || 600) * 1.6)); }
     return n;
@@ -172,12 +172,12 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
   }
   // Escoge la siguiente tarjeta: pesa tus gustos, no repite tema seguido y prefiere los mejores ganchos
   let ultimo = '';
-  function saca(tipo, holgado) {
+  function saca(tipo, holgado, chicas) {
     const mios = new Set(elegidos()); let l = tipo === 'video' ? reserva.filter(c => c.v) : tipo === 'foto' ? reserva.filter(c => !c.v) : reserva; if (!l.length) return null;
     const nuevo = G.nuevo && Math.random() < .2, a = l.filter(c => mios.has(c.k) !== nuevo); if (a.length) l = a;
     const b = l.filter(c => c.k !== ultimo); if (b.length) l = b; else if (!holgado && reponiendo && mios.size > 1) return null;
     const k = sortea([...new Set(l.map(c => c.k))]), c = l.filter(c => c.k === k).map(c => [c, c.p + Math.random() * 1.8]).sort((a, b) => b[1] - a[1])[0][0];
-    reserva.splice(reserva.indexOf(c), 1); c.otro = !mios.has(k); ultimo = k; calienta(c); return c;
+    reserva.splice(reserva.indexOf(c), 1); c.otro = !mios.has(k); ultimo = k; if (!chicas) calienta(c); return c;
   }
   function haceReto(c) { // convierte una tarjeta en un reto de adivinar
     if (!c || c.dib || c.en || c.t.length > 42 || c.k === 'animales' && !c.la) return false;
@@ -232,9 +232,15 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
   addEventListener('popstate', () => { if (abierta && capas.length) capas.pop()(); });
 
   // Foto o video de una tarjeta
-  const fondoUrl = u => { try { u = encodeURI(decodeURI(u)); } catch {} return `background-image:url(&quot;${esc(u.replace(/["()\\]/g, x => '%' + x.charCodeAt(0).toString(16)))}&quot;)`; };
-  const media = (c, reto) => `<i style="${fondoUrl(c.m)}"></i>` + (c.v ? `<video muted loop playsinline preload="none" poster="${esc(c.i)}" aria-label="${reto ? 'Video del reto' : esc(c.t)}"></video>` : `<img src="${esc(c.i)}" alt="${reto ? 'Foto del reto' : esc(c.d ? `${c.t}: ${c.d}` : c.t)}" decoding="async" referrerpolicy="no-referrer">`);
-  const listaImg = e => qq('img', e).forEach(m => { const ya = () => m.classList.add('ds-ya'); m.complete && m.naturalWidth ? ya() : m.onload = ya; m.onerror = () => m.remove(); });
+  const fondoUrl = u => `background-image:url(&quot;${esc(u.replace(/["()\\\s]/g, x => '%' + x.charCodeAt(0).toString(16)))}&quot;)`;
+  const mini = (c, u = c.m) => `<i${c.dib ? ' class="ds-pa"' : ''}><img src="${esc(u)}" data-otra="${esc(u === c.m ? c.i : c.m)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></i>`;
+  // Wikimedia rechaza ráfagas de pedidos: si una imagen falla, se vuelve a pedir con calma
+  raiz.addEventListener('error', e => {
+    const m = e.target; if (m.tagName !== 'IMG') return; const n = m._n = (m._n || 0) + 1; if (n > 4) return m.remove();
+    setTimeout(() => { if (!m.isConnected) return; const u = n === 3 && m.dataset.otra || m.getAttribute('src'); m.removeAttribute('src'); m.src = u; }, 900 * 2 ** (n - 1) + alea(900));
+  }, true);
+  const media = (c, reto) => `<i style="${fondoUrl(c.m)}"></i>` + (c.v ? `<video muted loop playsinline preload="none" poster="${esc(c.i)}" aria-label="${reto ? 'Video del reto' : esc(c.t)}"></video>` : `<img src="${esc(c.i)}" data-otra="${esc(c.m)}" alt="${reto ? 'Foto del reto' : esc(c.d ? `${c.t}: ${c.d}` : c.t)}" decoding="async" referrerpolicy="no-referrer">`);
+  const listaImg = e => qq('img', e).forEach(m => { const ya = () => m.classList.add('ds-ya'); m.complete && m.naturalWidth ? ya() : m.onload = ya; });
   const acc = (a, d, t, on) => `<button type="button" class="ds-a" data-ds="${a}" aria-label="${t}"${a === 'like' || a === 'nota' ? ` aria-pressed="${!!on}"` : ''}>${svg(d)}<span></span></button>`;
   const guardado = c => G.guard.some(x => x.id === c.id);
   // Texto con la pregunta abierta: la respuesta sale al tocar
@@ -288,10 +294,10 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
     if (!pendientes(mIni, pIni)) estado(mIni, reponiendo ? 'Trayendo cosas nuevas…' : vacio(), !reponiendo);
   }
   function estante() { // fila de videos para escoger, como en Instagram
-    const l = []; for (let i = 0; i < 6; i++) { const c = saca('video', true); if (!c) break; l.push(c); } if (l.length < 3) { reserva.push(...l); return; }
-    const d = document.createElement('div'); d.className = 'ds-et'; d.innerHTML = `<h3>Videos para ti</h3><div>${l.map((c, i) => `<button type="button" data-es="${i}" style="--dc:${tema(c.k).c}"><i style="${fondoUrl(c.i)}"></i><span>${esc(c.t)}</span></button>`).join('')}</div>`; d._l = l; mIni.append(d);
+    const l = []; for (let i = 0; i < 6; i++) { const c = saca('video', true, true); if (!c) break; l.push(c); } if (l.length < 3) { reserva.push(...l); return; }
+    const d = document.createElement('div'); d.className = 'ds-et'; d.innerHTML = `<h3>Videos para ti</h3><div>${l.map((c, i) => `<button type="button" data-es="${i}" style="--dc:${tema(c.k).c}">${mini(c, c.i)}<span>${esc(c.t)}</span></button>`).join('')}</div>`; d._l = l; mIni.append(d);
   }
-  function circulos() { q('.ds-ci').innerHTML = elegidos().map(k => { const t = tema(k), c = reserva.find(c => c.k === k && !c.dib) || reserva.find(c => c.k === k); return `<button type="button" data-ci="${esc(k)}" style="--dc:${t.c}" class="${G.circ[k] ? 'ds-ya' : ''}${c ? '' : ' ds-sin'}"><i style="${c ? fondoUrl(c.m) : ''}">${c ? '' : esc(t.n[0])}</i><span>${esc(t.n.replace(/ \(.*| y .*/, ''))}</span></button>`; }).join('') + `<button type="button" data-ds="temas"><i>+</i><span>Temas</span></button>`; }
+  function circulos() { q('.ds-ci').innerHTML = elegidos().map(k => { const t = tema(k), c = reserva.find(c => c.k === k && !c.dib) || reserva.find(c => c.k === k); return `<button type="button" data-ci="${esc(k)}" style="--dc:${t.c}" class="${G.circ[k] ? 'ds-ya' : ''}${c ? '' : ' ds-sin'}">${c ? mini(c) : `<i>${esc(t.n[0])}</i>`}<span>${esc(t.n.replace(/ \(.*| y .*/, ''))}</span></button>`; }).join('') + `<button type="button" data-ds="temas"><i>+</i><span>Temas</span></button>`; }
 
   // ---- Lista: lo que abriste desde Explorar, un tema o tus guardados
   let fuente = null, nLis = 0;
@@ -310,7 +316,7 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
 
   // ---- Explorar
   let filtro = '', buscaN = 0;
-  const cuadro = (c, i, g) => `<button type="button" data-re="${i}" class="${g ? 'ds-gr' : ''}" style="--dc:${tema(c.k).c}"><i style="${fondoUrl(g ? c.i : c.m)}"></i>${c.v ? svg(I.play) : ''}<span>${esc(g && c.pr ? `${c.t}. ${c.pr}` : c.t)}</span></button>`;
+  const cuadro = (c, i, g) => `<button type="button" data-re="${i}" class="${g ? 'ds-gr' : ''}" style="--dc:${tema(c.k).c}">${mini(c, g ? c.i : c.m)}${c.v ? svg(I.play) : ''}<span>${esc(g && c.pr ? `${c.t}. ${c.pr}` : c.t)}</span></button>`;
   // Lo que buscaste y no es de tus temas no se mezcla con Inicio
   const devuelve = l => { const v = new Set(G.vistos), m = new Set(elegidos()); l.forEach(c => { if (v.has(c.id) || reserva.includes(c)) return; if (TEMAS[c.k] || m.has(c.k)) reserva.push(c); else tengo.delete(c.id); }); };
   function pintaFil() { q('.ds-fi').innerHTML = ['', ...elegidos(), ...(filtro && !elegidos().includes(filtro) ? [filtro] : [])].map(k => `<button type="button" data-fi="${esc(k)}" aria-pressed="${k === filtro}">${k ? esc(tema(k).n) : 'Todo'}</button>`).join(''); }
@@ -319,7 +325,7 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
   }
   async function llenaExp() {
     if (rejilla.length && rej.scrollHeight - 0 > pExp.scrollTop + pExp.clientHeight * 2) return; const id = buscaN;
-    if (!filtro) { const l = []; while (l.length < 18) { const c = saca(l.length % 4 === 1 && hayVideo() ? 'video' : 'foto', true) || saca('', true); if (!c) break; l.push(c); } if (l.length) sumaRej(l); if (!rejilla.length) estado(rej, reponiendo ? 'Trayendo cosas nuevas…' : vacio(), !reponiendo); return; }
+    if (!filtro) { const l = []; while (l.length < 18) { const c = saca(l.length % 4 === 1 && hayVideo() ? 'video' : 'foto', true, true) || saca('', true, true); if (!c) break; l.push(c); } if (l.length) sumaRej(l); if (!rejilla.length) estado(rej, reponiendo ? 'Trayendo cosas nuevas…' : vacio(), !reponiendo); return; }
     if (llenaExp.v) return; llenaExp.v = true; if (!rejilla.length) estado(rej, `Buscando ${tema(filtro).n.toLowerCase()}…`); let l = reserva.filter(c => c.k === filtro); reserva = reserva.filter(c => c.k !== filtro);
     try { if (l.length < 9) for (let i = 0; i < 4 && l.length < 9; i++) l.push(...await trae(filtro, i === 1 && hayVideo() && tema(filtro).v)); } catch (e) { falla = e; } llenaExp.v = false;
     if (id !== buscaN) { devuelve(l); return llenaExp(); } if (l.length) sumaRej(l); else if (!rejilla.length) estado(rej, falla ? vacio() : `No encontré nada con fotos de “${esc(tema(filtro).n)}”. Prueba con otra palabra.`, !!falla);
@@ -339,7 +345,7 @@ window.crearDescubre = ({ raiz, guardar, salir }) => {
     const t = G.si + G.no, top = Object.entries(G.puntos).filter(([k]) => TEMAS[k] || G.propios.includes(k.slice(1))).sort((a, b) => b[1] - a[1]).slice(0, 3).filter(x => x[1] > 1.1), nc = Object.values(G.coms).reduce((a, l) => a + l.length, 0);
     pTu.innerHTML = `<div class="ds-st"><p><b>${G.dias}</b>${G.dias === 1 ? 'día seguido' : 'días seguidos'}</p><p><b>${G.no}</b>cosas que no sabías</p><p><b>${G.mejor}</b>mejor racha de retos</p></div>
 ${top.length ? `<p class="ds-to">Lo que más te gusta: <b>${top.map(([k]) => esc(tema(k).n)).join(', ')}</b></p>` : ''}<button type="button" class="ds-aj" data-ds="temas">Temas y ajustes</button>
-<h2>Guardados</h2>${G.guard.length ? `<div class="ds-re">${G.guard.slice().reverse().map((c, i) => `<button type="button" data-gu="${i}" style="--dc:${tema(c.k).c}"><i style="${fondoUrl(c.m)}"></i>${c.v ? svg(I.play) : ''}<span>${esc(c.t)}</span></button>`).join('')}</div>` : '<p class="ds-to">Lo que guardes aparecerá aquí y también en tus Notas.</p>'}${nc ? `<p class="ds-to">Has escrito ${nc} ${nc === 1 ? 'comentario' : 'comentarios'}.</p>` : ''}`;
+<h2>Guardados</h2>${G.guard.length ? `<div class="ds-re">${G.guard.slice().reverse().map((c, i) => `<button type="button" data-gu="${i}" style="--dc:${tema(c.k).c}">${mini(c)}${c.v ? svg(I.play) : ''}<span>${esc(c.t)}</span></button>`).join('')}</div>` : '<p class="ds-to">Lo que guardes aparecerá aquí y también en tus Notas.</p>'}${nc ? `<p class="ds-to">Has escrito ${nc} ${nc === 1 ? 'comentario' : 'comentarios'}.</p>` : ''}`;
   }
 
   function llena() {
@@ -392,7 +398,7 @@ ${top.length ? `<p class="ds-to">Lo que más te gusta: <b>${top.map(([k]) => esc
     agrega(); if (!marca.size && !G.propios.length) return avisa('Elige al menos un tema.');
     const primera = !G.temas; G.temas = [...marca]; qq('[data-op]').forEach(i => G[i.dataset.op] = i.checked); graba();
     // deja solo lo que va con tus temas
-    const m = new Set(elegidos()), va = x => (m.has(x.k) || G.nuevo && TEMAS[x.k] && !TEMAS[x.k].nasa) && (!x.v || G.videos), v = new Set(G.vistos), todo = new Map([...vivas(), ...rejilla, ...reserva, ...qq('.ds-et').flatMap(e => e._l)].map(c => [c.id, c]));
+    const m = new Set(elegidos()), va = x => (m.has(x.k) || !primera && G.nuevo && TEMAS[x.k] && !TEMAS[x.k].nasa) && (!x.v || G.videos), v = new Set(G.vistos), todo = new Map([...vivas(), ...rejilla, ...reserva, ...qq('.ds-et').flatMap(e => e._l)].map(c => [c.id, c]));
     reserva = [...todo.values()].filter(x => !v.has(x.id) && va(x) || (tengo.delete(x.id), false)); reserva.forEach(c => delete c.o); rejilla = []; rej.replaceChildren(); filtro = ''; oIni.disconnect(); oVid.disconnect(); actual = null; mIni.replaceChildren(); pVid.replaceChildren(); pIni.scrollTop = 0; nIni = 0; luego = 0;
     if (primera) { pt.hidden = true; repon(); ve('inicio'); } else { ve.ya = false; repon(); atras(); setTimeout(() => ve('inicio'), 60); }
   }
