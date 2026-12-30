@@ -9,7 +9,7 @@
 
   // Lo que vive fuera de los datos principales también se respalda, en extras.json: ruletas, Descubre, juegos, ajustes y el avance de tus libros.
   // Nunca se suben llaves ni contraseñas: la de GitHub, la de la IA, la sesión de Google y la del diario se quedan aquí
-  const KX = 'compendium-extras', KA = 'compendium-aplica', KF = 'compendium-lib-fuera', EXT = 'extras.json', CLAVES = ['compendium-ruleta', 'compendium-descubre', 'compendium-juegos', 'compendium-estante', 'compendium-papel', 'compendium-grafica', 'compendium-separadas', 'compendium-dibujo', 'compendium-anim', 'compendium-libros-nube', 'rumbo-tema', 'rumbo-modo', 'rumbo-letrero', 'rumbo-nivel', 'rumbo-unid', 'rumbo-calc', 'rumbo-calculos', 'rumbo-cal', 'rumbo-cta', 'rumbo-pomo-t', 'rumbo-pomo-son', 'rumbo-entreno', 'rumbo-analisis', 'rumbo-ult-animo', 'rumbo-diario-b'];
+  const KX = 'compendium-extras', KA = 'compendium-aplica', KF = 'compendium-lib-fuera', EXT = 'extras.json', CLAVES = ['compendium-ruleta', 'compendium-descubre', 'compendium-juegos', 'compendium-estante', 'compendium-papel', 'compendium-grafica', 'compendium-separadas', 'compendium-dibujo', 'compendium-anim', 'compendium-ayudas', 'compendium-libros-nube', 'rumbo-tema', 'rumbo-modo', 'rumbo-letrero', 'rumbo-nivel', 'rumbo-unid', 'rumbo-calc', 'rumbo-calculos', 'rumbo-cal', 'rumbo-cta', 'rumbo-pomo-t', 'rumbo-pomo-son', 'rumbo-entreno', 'rumbo-analisis', 'rumbo-ult-animo', 'rumbo-diario-b'];
   const hz = t => { let a = 5381, b = 52711; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = a * 33 ^ c; b = b * 31 ^ c; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
   // Lo que llegó de la nube se pone antes de que cargue el resto de la app, para que nadie lo pise
   try {
@@ -27,7 +27,7 @@
 
   async function api(ruta, op = {}, llave = n.t) {
     let r;
-    try { r = await fetch('https://api.github.com' + ruta, { ...op, cache: 'no-store', headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + llave } }); }
+    try { r = await fetch('https://api.github.com' + ruta, { signal: AbortSignal.timeout(180000), ...op, cache: 'no-store', headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + llave } }); }
     catch { throw { st: 0 }; }
     if (!r.ok) throw { st: r.status };
     return r.json();

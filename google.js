@@ -21,7 +21,7 @@
 
   async function api(c, url, op = {}) {
     let r;
-    try { r = await fetch(url, { ...op, cache: 'no-store', headers: { Authorization: 'Bearer ' + c.tok, ...(op.body ? { 'Content-Type': 'application/json' } : {}) } }); }
+    try { r = await fetch(url, { signal: AbortSignal.timeout(30000), ...op, cache: 'no-store', headers: { Authorization: 'Bearer ' + c.tok, ...(op.body ? { 'Content-Type': 'application/json' } : {}) } }); }
     catch { throw { st: 0 }; }
     if (!r.ok) { const e = await r.json().catch(() => null); throw { st: r.status, por: e?.error?.errors?.[0]?.reason || '', msg: e?.error?.message || '' }; }
     return r.status === 204 ? null : r.json();

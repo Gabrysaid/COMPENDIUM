@@ -82,5 +82,16 @@
     };
   });
   navigator.storage?.persist?.().catch(() => {});
-  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  if ('serviceWorker' in navigator) {
+    // Con versión nueva lista: si acabas de abrir y no has tocado nada, se pone sola; si no, avisa y tú decides
+    const sw = navigator.serviceWorker, habia = !!sw.controller; let toco = false, ult = Date.now(), reg = null;
+    for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => toco = true, { once: true, capture: true });
+    sw.addEventListener('controllerchange', () => {
+      if (!habia) return;
+      if (!toco && performance.now() < 8000 && !location.search) return location.reload();
+      const b = document.getElementById('act-nueva'); if (b) b.hidden = false;
+    });
+    addEventListener('load', () => sw.register('sw.js').then(r => reg = r).catch(() => {}));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && reg && Date.now() - ult > 18e5) { ult = Date.now(); reg.update().catch(() => {}); } });
+  }
 }
