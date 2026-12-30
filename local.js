@@ -81,6 +81,27 @@
       } catch { di('Ese archivo no es una copia válida de Compendium. No se cambió nada.'); }
     };
   });
+  // Versión y arranque: guarda cuánto tardaron las últimas veces, solo en este teléfono
+  const VER = 82, KT = 'compendium-arranques', hist = () => { try { return JSON.parse(localStorage.getItem(KT)) || []; } catch { return []; } };
+  const seg = m => (m / 1000).toLocaleString('es-MX', { maximumFractionDigits: 1 }) + ' s';
+  window.COMP_LISTA = () => {
+    const x = performance.getEntriesByType('navigation')[0], c = navigator.connection;
+    const o = { t: Date.now(), v: VER, l: Math.round(performance.now()), r: Math.round(x?.responseEnd || 0), d: Math.round(x?.domInteractive || 0), c: navigator.onLine ? c?.effectiveType || 'si' : 'no', g: navigator.serviceWorker?.controller ? 1 : 0 };
+    try { localStorage.setItem(KT, JSON.stringify([o, ...hist()].slice(0, 8))); } catch {}
+    const f = () => {
+      const $ = i => document.getElementById(i); if (!$('vs-v')) return;
+      $('vs-s').textContent = 'Versión ' + VER; $('vs-v').textContent = `Esta vez abrió en ${seg(o.l)}.`;
+      $('vs-l').innerHTML = hist().map(h => `<div class="kh"><span>${new Date(h.t).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}, ${h.c === 'no' ? 'sin internet' : 'con internet'}</span><b>${seg(h.l)}</b></div>`).join('');
+      $('vs-b').onclick = async () => {
+        const di = x => $('vs-e').textContent = x, r = await navigator.serviceWorker?.getRegistration(); if (!r) return di('Aquí no se puede buscar.'); di('Buscando…');
+        try { await r.update(); } catch { return di('No hay buena señal. Intenta con wifi.'); }
+        const w = r.installing; if (!w) return di('Ya tienes la versión más nueva.'); di('Bajando la versión nueva. Deja la app abierta…');
+        w.addEventListener('statechange', () => { if (w.state === 'activated') location.reload(); if (w.state === 'redundant') di('Se cortó la señal. Toca otra vez para seguir donde se quedó.'); });
+      };
+      $('vs-c').onclick = async () => { const x = `Compendium ${VER}\n${navigator.userAgent}\ndatos ${Math.round((localStorage.getItem('rumbo-datos') || '').length / 1024)} KB, guardados: ${(await caches.keys()).join(' ')}\n` + hist().map(h => `v${h.v} listo ${h.l} | archivo ${h.r} | pagina ${h.d} | red ${h.c} | copia ${h.g}`).join('\n'); try { await navigator.clipboard.writeText(x); $('vs-e').textContent = 'Copiado. Pégalo en el chat.'; } catch { $('vs-e').textContent = x; } };
+    };
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', f) : f();
+  };
   navigator.storage?.persist?.().catch(() => {});
   if ('serviceWorker' in navigator) {
     // Con versión nueva lista: si acabas de abrir y no has tocado nada, se pone sola; si no, avisa y tú decides
@@ -91,7 +112,11 @@
       if (!toco && performance.now() < 8000 && !location.search) return location.reload();
       const b = document.getElementById('act-nueva'); if (b) b.hidden = false;
     });
-    addEventListener('load', () => sw.register('sw.js').then(r => reg = r).catch(() => {}));
+    // Sin esperar al evento load: con mala señal puede tardar muchísimo
+    document.addEventListener('DOMContentLoaded', () => setTimeout(() => {
+      sw.register('sw.js').then(r => reg = r).catch(() => {});
+      sw.ready.then(r => setTimeout(() => r.active?.postMessage('lector'), 5000));
+    }, 1500));
     document.addEventListener('visibilitychange', () => { if (!document.hidden && reg && Date.now() - ult > 18e5) { ult = Date.now(); reg.update().catch(() => {}); } });
   }
 }

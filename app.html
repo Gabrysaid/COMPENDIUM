@@ -856,6 +856,7 @@ html:not([data-ayudas]) .ayx{display:none!important}.ayh{display:flex;align-item
   <div class="act" id="nb-on" style="margin-top:14px" hidden><button type="button" id="nb-ya">Guardar ahora</button><button type="button" id="nb-cl" hidden>Recordar mi llave</button><button type="button" id="nb-off">Desconectar</button></div><details class="ayd"><summary>Qué se respalda</summary><p>Se respaldan tus datos, notas con sus fondos, fotos, audios, videos, dibujos, ruletas, partidas, lo guardado en Descubre, tus ajustes y el avance de tus libros.</p></details></div></details>
  <details class="cfs" id="cf-c"><summary>Copia en archivo</summary><div class="cfb"><details class="ayd"><summary>Qué incluye la copia</summary><p>Por si quieres tener una aparte. Lleva tus textos y números; las fotos, audios y videos van en el guardado automático. Incluye tu diario, así que ponla en un lugar privado.</p></details>
   <div class="act"><button type="button" id="cp-guardar">Guardar copia</button><button type="button" id="cp-abrir">Restaurar copia</button></div><input type="file" id="cp-archivo" accept="application/json,.json" hidden><p id="cp-nota" role="status" style="margin-top:10px"></p></div></details>
+ <details class="cfs" id="cf-v"><summary>Versión y arranque<small id="vs-s"></small></summary><div class="cfb"><p id="vs-v"></p><div class="act" style="margin-top:14px"><button type="button" id="vs-b">Buscar versión nueva</button><button type="button" id="vs-c">Copiar reporte</button></div><p id="vs-e" role="status" style="margin-top:10px;overflow-wrap:anywhere;white-space:pre-line"></p><details class="ayd"><summary>Últimas veces que la abriste</summary><div id="vs-l"></div></details></div></details>
 
 </div></details></dialog>
 <section class="v" id="v-dinero" hidden>
@@ -937,13 +938,13 @@ try{['rumbo-frase-dia','rumbo-frase-hoy'].forEach(k=>localStorage.removeItem(k))
 {
 const $=i=>document.getElementById(i),CATS=['Comida','Transporte','Escuela','Salidas','Casa','Otros'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const fmt=n=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('es-MX',{minimumFractionDigits:Math.abs(n)%1>.004?2:0,maximumFractionDigits:Math.abs(n)%1>.004?2:0});
+const FP=[0,2].map(d=>new Intl.NumberFormat('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d})),fmt=n=>(n<0?'-':'')+'$'+FP[Math.abs(n)%1>.004?1:0].format(Math.abs(n));
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dt=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
 const lunes=s=>add(s,-((dt(s).getDay()+6)%7));
 const hoy=()=>iso(new Date());
-const corto=s=>dt(s).toLocaleDateString('es-MX',{day:'numeric',month:'short'});
+const FC=new Intl.DateTimeFormat('es-MX',{day:'numeric',month:'short'}),corto=s=>FC.format(dt(s));
 const num=v=>{const t=String(v).replace(/[$,\s]/g,'');return /^\d+(\.\d{1,2})?$/.test(t)?Number(t):NaN};
 let db=null,movs=[],planes=null,listoM=false,listoP=false,edit=null,tope=15,planAbierto=false,deshace=null,tm;
 $('chips').innerHTML=CATS.map((c,i)=>`<label><input type="radio" name="cat" id="c-${i}" value="${c}" ${i?'':'checked'}><span>${c}</span></label>`).join('');
@@ -2201,7 +2202,7 @@ async function start(d){
  const falla=()=>{clearTimeout(lento);est('No se pueden abrir tus datos. Cierra la app y vuelve a abrirla.');$('dia').textContent='';$('guardar').disabled=true};
  if(LIA){ia=LIA;conFoto=true;$('c-cam').hidden=$('x-ia').hidden=false}else window.claude?.use?.('sample').then(async s=>{if(!s)return;ia=s;conFoto=!!(await s.limits().catch(()=>null))?.images;$('c-cam').hidden=!conFoto}).catch(()=>{});
  db=await window.claude?.use?.('db')??null;if(!db)return falla();
- let evV=d?.evt;const ok=c=>{carg[c]=true;if(c==='eventos'&&evV){const x=evV;evV=null;evAbre(x,x.ref)}if(todo.every(x=>carg[x])){clearTimeout(lento);est('')}pintaTodo()};
+ let evV=d?.evt;const ok=c=>{carg[c]=true;if(c==='eventos'&&evV){const x=evV;evV=null;evAbre(x,x.ref)}if(!todo.every(x=>carg[x]))return;clearTimeout(lento);est('');pintaTodo();if(!ok.ya){ok.ya=1;window.COMP_LISTA?.()}};
  const oye=(c,q,f)=>q.onSnapshot(s=>{if(s.metadata.fromCache&&s.empty&&!carg[c])return;f(s.docs.map(x=>({...x.data(),id:x.id})));ok(c)},falla);
  oye('movimientos',col('movimientos').orderBy('ts','desc').limit(1000),a=>{movs=a.filter(m=>m.dia&&m.monto>0).sort((a,b)=>b.dia.localeCompare(a.dia)||b.ts-a.ts);listoM=true});
  db.doc('config/main').onSnapshot(s=>{if(s.metadata.fromCache&&!s.exists)return;planes=s.exists?s.data().planes||[]:null;listoP=true;ok('config')},falla);
