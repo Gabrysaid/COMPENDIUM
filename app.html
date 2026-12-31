@@ -555,6 +555,10 @@ h2,h3,.top .big,.tool h1,#h-fra{color:var(--tit)}#nav{background:var(--soft)}
 :is(#_ #_ #_,p,div).ay.on{display:block;animation:ayu .18s ease-out}[data-ayudas] :is(#_ #_ #_,p,div).ay{display:block}[data-ayudas] :is(#_ #_ #_,button).ayb{display:none}@keyframes ayu{from{opacity:0;transform:translateY(-4px)}}
 html:not([data-ayudas]) .ayx{display:none!important}.ayh{display:flex;align-items:center}.ayh h2{margin:0}
 .ayd{margin-top:12px}.ayd p{color:var(--mute);margin-bottom:12px}.ayd summary,.pft summary{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;list-style:none}.ayd summary::-webkit-details-marker,.pft summary::-webkit-details-marker{display:none}.ayd summary::after,.pft summary::after{content:"";margin-left:auto;width:8px;height:8px;flex:none;border:solid var(--or);border-width:0 2px 2px 0;transform:rotate(45deg)}.ayd[open] summary::after,.pft[open] summary::after{transform:rotate(225deg)}
+/* Pestañas dentro de cada sección */
+#v-comida:not([data-k=lista],[data-k=graf]) :is(#cp-x,#c-meta){display:none}
+.pn{display:none!important}.psb{padding-block:12px 0!important}.pst{gap:2px}.pst button{flex:1 1 auto!important;padding:6px 8px;font-size:15px;position:relative}.pst[hidden]{display:none}#v-perfil .pst{margin:14px 0 20px}#v-perfil [data-p]>h2:first-child{margin-top:0}
+@media(max-width:380px){.pst button{font-size:14px;padding:6px 4px}}.pst .avi::after{content:"";position:absolute;top:8px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--or)}.ent [data-p=rut]:not(#e-act){display:none}#act-nueva{padding-right:72px!important}#c-dt .cfb{padding-bottom:18px}#k-mueve .cfb,#k-d .cfb{padding-bottom:20px}#h-ana{margin-bottom:22px}
 </style>
 </head>
 <body>
@@ -567,15 +571,16 @@ html:not([data-ayudas]) .ayx{display:none!important}.ayh{display:flex;align-item
  <header class="band top"><div id="pai" aria-hidden="true" hidden><canvas id="pai-c" width="360" height="190"></canvas></div><div class="in">
   <h1 id="h-fecha">Hoy</h1><p id="h-fra"></p>
   <div class="dia"><p><span>Tu día</span><b class="num" id="h-bn">0%</b></p><div class="dib" id="h-bat" role="img" aria-label="Avance del día"><i id="h-bf"></i></div><p id="h-bt"></p></div></div></header>
- <div class="band"><div class="in"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Lo que tienes hoy</h2><button type="button" id="h-evn">Agregar</button></div><div id="h-evs"></div></div></div>
- <div class="band"><div class="in rc" id="rc"><div class="rct"><svg id="rc-f" viewBox="0 0 48 60" aria-hidden="true"><path d="M25 2c3 12 19 18 19 36a20 20 0 0 1-40 0C4 28 10 22 14 17c1 6 4 9 7 10C18 18 20 8 25 2z"/><path class="d" d="M25 28c1 6 8 9 8 17a9 9 0 0 1-18 0c0-5 3-8 5-11 1 3 2 4 4 5-1-4 0-8 1-11z"/></svg><div><h2>Racha completa</h2><p class="num" id="rc-n">0 días</p><p id="rc-s"></p></div></div>
+ <div class="band psb"><div class="in"><div class="tabs pst" id="ps-hoy" role="group" aria-label="Partes de esta sección"><button type="button" data-pv="hoy" data-pk="dia" aria-current="true">Mi día</button><button type="button" data-pv="hoy" data-pk="racha">Racha</button><button type="button" data-pv="hoy" data-pk="res">Resumen</button></div></div></div>
+ <div class="band" data-p="dia"><div class="in"><button type="button" data-ir="analisis" id="h-ana" class="pri" hidden><span>Tu análisis semanal está listo</span><b>Ver</b></button><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Lo que tienes hoy</h2><button type="button" id="h-evn">Agregar</button></div><div id="h-evs"></div></div></div>
+ <div class="band pn" data-p="racha"><div class="in rc" id="rc"><div class="rct"><svg id="rc-f" viewBox="0 0 48 60" aria-hidden="true"><path d="M25 2c3 12 19 18 19 36a20 20 0 0 1-40 0C4 28 10 22 14 17c1 6 4 9 7 10C18 18 20 8 25 2z"/><path class="d" d="M25 28c1 6 8 9 8 17a9 9 0 0 1-18 0c0-5 3-8 5-11 1 3 2 4 4 5-1-4 0-8 1-11z"/></svg><div><h2>Racha completa</h2><p class="num" id="rc-n">0 días</p><p id="rc-s"></p></div></div>
   <div id="rc-l"></div><button type="button" class="pri" id="rc-ok" disabled>Activar racha de hoy</button><button type="button" id="rc-ay" hidden>Ayer completaste todo: activar ayer</button></div></div>
- <div class="band"><div class="in"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Tareas de hoy</h2><b class="num" id="h-num">0 de 0</b></div><div id="h-lista"></div></div></div>
- <div class="band"><div class="in"><h2>Tu resumen</h2><button type="button" data-ir="analisis" id="h-ana" class="pri" hidden><span>Tu análisis semanal está listo</span><b>Ver</b></button><div class="tiles">
+ <div class="band" data-p="dia"><div class="in"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Tareas de hoy</h2><b class="num" id="h-num">0 de 0</b></div><div id="h-lista"></div></div></div>
+ <div class="band pn" data-p="res"><div class="in"><h2>Tu resumen</h2><div class="tiles">
   <button type="button" data-ir="diario"><span>Diario de hoy</span><b class="num" id="h-dia">Sin escribir</b></button>
   <button type="button" data-ir="dinero"><span>Te queda esta semana</span><b class="num" id="h-din">$0</b></button>
   <button type="button" data-ir="cuentas"><span>Tengo en total</span><b class="num" id="h-tot">Agregar</b></button>
-  <button type="button" data-ir="comida"><span>Calorías de hoy</span><b class="num" id="h-kcal">0</b></button>
+  <button type="button" data-ir="comida" data-ip="lista"><span>Calorías de hoy</span><b class="num" id="h-kcal">0</b></button>
   <button type="button" data-ir="ejercicio"><span>Ejercicio de hoy</span><b class="num" id="h-ej">Sin registrar</b></button>
   <button type="button" data-ir="comida" id="h-pro" class="bal" hidden><span class="blt"><b>Proteína de hoy</b><b class="num" id="hp-v"></b></span><i class="hpb" aria-hidden="true"><i id="hp-i"></i></i><span id="hp-x"></span><small id="hp-s"></small></button>
   <button type="button" data-ir="perfil" id="h-bal" class="bal" hidden><span class="blt"><b id="hb-bt"></b><b class="num" id="hb-bv"></b></span><span id="hb-bx"></span><small id="hb-bs"></small></button></div></div></div>
@@ -583,8 +588,9 @@ html:not([data-ayudas]) .ayx{display:none!important}.ayh{display:flex;align-item
 
 <section class="v" id="v-habitos" hidden>
  <header class="band top"><div class="in"><h1>Tu racha más larga activa</h1><p class="big" id="hb-num">0 días</p><p class="sub" id="hb-sub"></p></div></header>
- <div class="band"><div class="in"><h2>Mis tareas</h2><div id="hb-lista" class="cards"></div></div></div>
- <div class="band soft"><div class="in"><h2 id="hb-t">Nueva tarea</h2>
+ <div class="band psb"><div class="in"><div class="tabs pst" id="ps-habitos" role="group" aria-label="Partes de esta sección"><button type="button" data-pv="habitos" data-pk="lista" aria-current="true">Mis tareas</button><button type="button" data-pv="habitos" data-pk="nueva">Nueva tarea</button></div></div></div>
+ <div class="band" data-p="lista"><div class="in"><h2>Mis tareas</h2><div id="hb-lista" class="cards"></div></div></div>
+ <div class="band soft pn" data-p="nueva"><div class="in"><h2 id="hb-t">Nueva tarea</h2>
   <form id="hb-form" class="f"><div><label class="lb" for="hb-nom">Tarea</label><input id="hb-nom" type="text" maxlength="50" autocomplete="off" placeholder="Ej. Leer 20 minutos"></div>
   <fieldset><legend>¿Qué días toca?<button type="button" class="ayb" data-ay="ay-hb" aria-expanded="false" aria-controls="ay-hb" aria-label="Explicación: días de la tarea">?</button></legend><p class="ay" id="ay-hb">Los días que no tocan no rompen tu racha.</p><div class="chips d7" id="hb-dias"></div></fieldset>
   
@@ -593,7 +599,8 @@ html:not([data-ayudas]) .ayx{display:none!important}.ayh{display:flex;align-item
 
 <section class="v" id="v-diario" hidden>
  <header class="band top"><div class="in"><h1>Diario</h1><p class="big" id="d-tit">¿Cómo te fue?</p><p class="sub" id="d-reloj"></p></div></header>
- <div class="band"><div class="in"><form id="d-form" class="f">
+ <div class="band psb"><div class="in"><div class="tabs pst" id="ps-diario" role="group" aria-label="Partes de esta sección"><button type="button" data-pv="diario" data-pk="esc" aria-current="true">Escribir</button><button type="button" data-pv="diario" data-pk="dias">Mis días</button></div></div></div>
+ <div class="band" data-p="esc"><div class="in"><form id="d-form" class="f">
   <div><label class="lb" for="d-texto" id="d-t">¿Qué hiciste hoy?</label><textarea id="d-texto" rows="8" maxlength="20000" placeholder="En la mañana fui a..., luego comí con..., en la tarde..."></textarea><div id="d-md" class="mdc"></div></div>
   <fieldset id="d-cual"><legend>¿De qué día es?</legend><div class="chips"><label><input type="radio" name="ddia" id="dd-0" value="0" checked><span>Hoy</span></label><label><input type="radio" name="ddia" id="dd-1" value="1"><span>Ayer</span></label></div></fieldset>
   <fieldset><legend>¿Qué hubo en tu día?</legend><div class="chips" id="d-ctx"></div><div class="row" style="margin-top:10px"><input type="text" id="d-otra" maxlength="30" autocomplete="off" aria-label="Otra actividad" placeholder="Otra actividad"><button type="button" id="d-agr">Agregar</button></div></fieldset>
@@ -602,8 +609,8 @@ html:not([data-ayudas]) .ayx{display:none!important}.ayh{display:flex;align-item
   <p class="err" id="d-err" role="alert" hidden></p>
   <div class="act"><button class="pri" id="d-ok">Guardar en mi diario</button><button type="button" id="d-no" hidden>Cancelar</button><button type="button" id="d-del" hidden>Borrar</button></div></form>
   <p class="apoyo" id="d-apoyo" hidden></p></div></div>
- <div class="band soft"><div class="in"><h2>Tu ánimo, últimos 7 días</h2><div class="days" id="d-days"></div><button type="button" class="pri" data-ir="analisis" style="margin-top:18px;width:100%">Ver qué te hace sentir mejor</button></div></div>
- <div class="band"><div class="in"><h2>Tus días</h2>
+ <div class="band soft pn" data-p="dias"><div class="in"><h2>Tu ánimo, últimos 7 días</h2><div class="days" id="d-days"></div><button type="button" class="pri" data-ir="analisis" style="margin-top:18px;width:100%">Ver qué te hace sentir mejor</button></div></div>
+ <div class="band pn" data-p="dias"><div class="in"><h2>Tus días</h2>
  <div id="d-llave"><form id="dv-f" class="f" novalidate><p id="dv-t"></p><p id="dv-i"></p>
   <div><label class="lb" for="dv-c" id="dv-l">Contraseña</label><input id="dv-c" type="password" maxlength="60" autocomplete="off"></div>
   <div id="dv-2w"><label class="lb" for="dv-2">Escríbela otra vez</label><input id="dv-2" type="password" maxlength="60" autocomplete="new-password"></div>
@@ -623,22 +630,24 @@ html:not([data-ayudas]) .ayx{display:none!important}.ayh{display:flex;align-item
 <section class="v" id="v-enfoque" hidden>
  <header class="band top"><div class="in"><h1 id="p-fase">Enfoque</h1><p class="big" id="p-reloj" role="timer">25:00</p><p class="sub" id="p-sub"></p>
   <div class="act" id="p-bot"><button type="button" class="pri" id="p-ir">Empezar</button><button type="button" id="p-re">Reiniciar</button><button type="button" id="p-salta">Saltar</button></div></div></header>
- <div class="band"><div class="in f"><div><label class="lb" for="p-tarea">¿En qué te vas a enfocar? (opcional)</label><input id="p-tarea" type="text" maxlength="80" autocomplete="off" placeholder="Ej. Tarea de cálculo"></div></div></div>
- <div class="band soft"><div class="in f"><h2 style="margin:0">Tiempos<button type="button" class="ayb" data-ay="ay-po" aria-expanded="false" aria-controls="ay-po" aria-label="Explicación: cómo funciona">?</button></h2><div class="ay" id="ay-po"><p>Los tiempos van en minutos. El descanso largo llega después de 4 pomodoros.</p><p id="p-nota"></p></div>
+ <div class="band psb"><div class="in"><div class="tabs pst" id="ps-enfoque" role="group" aria-label="Partes de esta sección"><button type="button" data-pv="enfoque" data-pk="foco" aria-current="true">Enfoque</button><button type="button" data-pv="enfoque" data-pk="tiempos">Tiempos</button><button type="button" data-pv="enfoque" data-pk="hist">Historial</button></div></div></div>
+ <div class="band" data-p="foco"><div class="in f"><div><label class="lb" for="p-tarea">¿En qué te vas a enfocar? (opcional)</label><input id="p-tarea" type="text" maxlength="80" autocomplete="off" placeholder="Ej. Tarea de cálculo"></div></div></div>
+ <div class="band soft pn" data-p="tiempos"><div class="in f"><h2 style="margin:0">Tiempos<button type="button" class="ayb" data-ay="ay-po" aria-expanded="false" aria-controls="ay-po" aria-label="Explicación: cómo funciona">?</button></h2><div class="ay" id="ay-po"><p>Los tiempos van en minutos. El descanso largo llega después de 4 pomodoros.</p><p id="p-nota"></p></div>
   <div class="chips"><button type="button" data-pt="25,5,15">25 y 5 min</button><button type="button" data-pt="50,10,20">50 y 10 min</button><button type="button" data-pt="15,3,10">15 y 3 min</button></div>
   <div class="tres"><div><label class="lb" for="p-t0">Enfoque</label><input id="p-t0" type="text" inputmode="numeric" maxlength="3"></div><div><label class="lb" for="p-t1">Descanso</label><input id="p-t1" type="text" inputmode="numeric" maxlength="3"></div><div><label class="lb" for="p-t2">Largo</label><input id="p-t2" type="text" inputmode="numeric" maxlength="3"></div></div>
   <div class="chips"><label><input type="checkbox" id="p-son"><span>Sonido al terminar</span></label><button type="button" id="p-avi" hidden>Activar notificación</button></div></div></div>
- <div class="band"><div class="in"><h2>Minutos de enfoque, últimos 7 días</h2><div class="days" id="p-days"></div></div></div>
- <div class="band"><div class="in"><h2>Pomodoros hechos</h2><div id="p-lista"></div></div></div>
+ <div class="band pn" data-p="hist"><div class="in"><h2>Minutos de enfoque, últimos 7 días</h2><div class="days" id="p-days"></div></div></div>
+ <div class="band pn" data-p="hist"><div class="in"><h2>Pomodoros hechos</h2><div id="p-lista"></div></div></div>
 </section>
 
 <section class="v" id="v-ejercicio" hidden>
  <header class="band top"><div class="in"><h1>Ejercicio esta semana</h1><p class="big" id="e-num">0 sesiones</p><p class="sub" id="e-sub"></p></div></header>
- <div class="band" id="e-act" hidden><div class="in"><h2 id="e-nom"></h2>
+ <div class="band psb"><div class="in"><div class="tabs pst" id="ps-ejercicio" role="group" aria-label="Partes de esta sección"><button type="button" data-pv="ejercicio" data-pk="rut" aria-current="true">Rutinas</button><button type="button" data-pv="ejercicio" data-pk="hist">Historial</button></div></div></div>
+ <div class="band" data-p="rut" id="e-act" hidden><div class="in"><h2 id="e-nom"></h2>
   <div class="crono"><b class="num" id="e-crono" role="timer">Descanso</b><div class="chips"><label><input type="radio" name="desc" id="d-1" value="60"><span>1 min</span></label><label><input type="radio" name="desc" id="d-2" value="120"><span>2 min</span></label><label><input type="radio" name="desc" id="d-3" value="180" checked><span>3 min</span></label></div></div>
   <div id="e-sets"></div><div class="act"><button type="button" class="pri" id="e-fin">Terminar y guardar</button><button type="button" id="e-can">Descartar</button></div></div></div>
- <div class="band"><div class="in"><h2>Mis rutinas</h2><div id="r-lista"></div></div></div>
- <div class="band"><div class="in"><details class="cfs" id="x-d"><summary>Hice otro ejercicio<small id="x-ds"></small></summary><div class="cfb">
+ <div class="band" data-p="rut"><div class="in"><h2>Mis rutinas</h2><div id="r-lista"></div></div></div>
+ <div class="band" data-p="rut"><div class="in"><details class="cfs" id="x-d"><summary>Hice otro ejercicio<small id="x-ds"></small></summary><div class="cfb">
   <form id="x-form" class="f">
   <div id="x-ia" hidden><label class="lb" for="x-des">Cuéntalo con tus palabras (opcional)</label><textarea id="x-des" rows="2" maxlength="400" placeholder="Ej. Ayudé en una mudanza hora y media y subí escaleras con cajas"></textarea><div class="act"><button type="button" id="x-llena">Llenar con IA</button><button type="button" id="x-con" hidden>Conectar IA</button></div><p id="x-inota" role="status"></p></div>
   <fieldset><legend>¿Qué hiciste?</legend><div class="chips" id="x-tip"></div></fieldset>
@@ -653,40 +662,42 @@ html:not([data-ayudas]) .ayx{display:none!important}.ayh{display:flex;align-item
   <form id="r-form" class="f"><div><label class="lb" for="r-nom">Nombre</label><input id="r-nom" type="text" maxlength="50" autocomplete="off" placeholder="Ej. Pecho y tríceps"></div>
   <div id="r-ej"></div><button type="button" id="r-mas" class="claro">Agregar ejercicio</button>
   <div class="act"><button class="pri" id="r-ok">Guardar rutina</button><button type="button" id="r-no" hidden>Cancelar</button><button type="button" id="r-del" hidden>Borrar</button></div></form></div></details></div></div>
- <div class="band"><div class="in"><h2>Historial</h2><div id="s-lista"></div></div></div>
+ <div class="band pn" data-p="hist"><div class="in"><h2>Historial</h2><div id="s-lista"></div></div></div>
 </section>
 
 <section class="v" id="v-comida" hidden>
  <header class="band top"><div class="in"><h1>Calorías de hoy</h1><p class="big" id="c-num">0</p><p class="sub" id="c-sub"></p><div class="pfp" id="c-bar" hidden><i></i></div><div id="c-pro" hidden><p class="cpl"><span>Proteína</span><b class="num" id="cp-v"></b></p><div class="pfp"><i id="cp-i"></i></div><p id="cp-x"></p></div><button type="button" id="c-meta" data-ir="perfil">Calcular mi meta</button></div></header>
- <div class="band"><div class="in"><h2 id="c-t">Anotar comida</h2>
+ <div class="band psb"><div class="in"><div class="tabs pst" id="ps-comida" role="group" aria-label="Partes de esta sección"><button type="button" data-pv="comida" data-pk="anota" aria-current="true">Anotar</button><button type="button" data-pv="comida" data-pk="lista">Comidas</button><button type="button" data-pv="comida" data-pk="graf">Gráfica</button></div></div></div>
+ <div class="band" data-p="anota"><div class="in"><h2 id="c-t">Anotar comida</h2>
   <form id="c-form" class="f"><div><label class="lb" for="c-nom">¿Qué comiste?</label><input id="c-nom" type="text" maxlength="200" autocomplete="off" enterkeyhint="done" placeholder="Ej. 5 tacos al pastor y 1 de bistec"></div>
   <div id="c-rep" hidden><p class="em" id="c-rt">Mis alimentos</p><div class="chips" id="c-chips"></div></div>
   <div><input type="file" id="c-foto" accept="image/jpeg,image/png,image/webp" hidden><img id="c-prev" alt="Foto de tu comida" hidden>
    <div class="act"><button type="button" id="c-est">Agregar</button><button type="button" id="c-cam" hidden>Foto</button><button type="button" id="c-man" hidden>Ponerlas yo</button><button type="button" id="c-sin" hidden>Quitar foto</button></div>
    <p id="c-nota" role="status"></p><button type="button" id="c-con" hidden>Conectar IA</button></div>
   <div id="c-its" hidden><p class="lb">Lo que comiste</p><div id="c-it"></div><p class="cit"><span>Total</span><b class="num" id="c-tot"></b></p></div>
-  <div class="two ch2"><div><label class="lb" for="c-hora">Hora (vacío = ahora)</label><input id="c-hora" type="time"></div>
+  <details class="cfs" id="c-dt"><summary>Hora, día y tipo<small>Opcional</small></summary><div class="cfb f"><div class="two ch2"><div><label class="lb" for="c-hora">Hora (vacío = ahora)</label><input id="c-hora" type="time"></div>
   <div><label class="lb" for="c-dia">Día (vacío = hoy)</label><input id="c-dia" type="date"></div></div>
-  <fieldset><legend>¿Qué tipo de comida fue? (opcional)</legend><div class="chips" id="c-tipos"></div></fieldset>
+  <fieldset><legend>¿Qué tipo de comida fue? (opcional)</legend><div class="chips" id="c-tipos"></div></fieldset></div></details>
   <p id="c-err" class="err" role="alert" hidden></p>
   <div class="act"><button class="pri" id="c-ok">Guardar</button><button type="button" id="c-otra" hidden>Repetir ahora</button><button type="button" id="c-no" hidden>Cancelar</button><button type="button" id="c-del" hidden>Borrar</button></div></form></div></div>
- <div class="band"><div class="in"><div class="cde"><h2>Comidas</h2><button type="button" id="c-al">Mis alimentos</button></div><div id="c-lista"></div><button type="button" id="c-mas" hidden>Ver más días</button></div></div>
- <div class="band soft"><div class="in"><h2>Mis calorías</h2><div class="cgm" id="cg-m" role="group" aria-label="Periodo de la gráfica"></div>
+ <div class="band pn" data-p="lista"><div class="in"><div class="cde"><h2>Comidas</h2><button type="button" id="c-al">Mis alimentos</button></div><div id="c-lista"></div><button type="button" id="c-mas" hidden>Ver más días</button></div></div>
+ <div class="band soft pn" data-p="graf"><div class="in"><h2>Mis calorías</h2><div class="cgm" id="cg-m" role="group" aria-label="Periodo de la gráfica"></div>
   <div class="cgn"><button type="button" id="cg-a" aria-label="Anterior">‹</button><b id="cg-t"></b><button type="button" id="cg-s" aria-label="Siguiente">›</button></div>
   <p class="big num" id="cg-c"></p><p id="cg-b"></p><div id="cg"></div><div class="cgp"><p id="cg-p" role="status"></p><button type="button" id="cg-v" hidden></button></div></div></div>
 </section>
 
 <section class="v" id="v-cuentas" hidden>
- <header class="band top"><div class="in"><div class="tabs"><button type="button" data-ir="dinero">Esta semana</button><button type="button" aria-current="true">Mis cuentas</button></div><h1 style="margin-top:20px">Tengo en total</h1><p class="big" id="k-tot">$0</p><p class="sub" id="k-sub"></p></div></header>
+ <header class="band top"><div class="in"><h1>Tengo en total</h1><p class="big" id="k-tot">$0</p><p class="sub" id="k-sub"></p></div></header>
+ <div class="band psb"><div class="in"><div class="tabs pst" id="ps-cuentas" role="group" aria-label="Partes de esta sección"><button type="button" data-ir="dinero" data-ip="anota">Anotar</button><button type="button" data-ir="dinero" data-ip="movs">Movimientos</button><button type="button" data-ir="dinero" data-ip="graf">Resumen</button><button type="button" data-pv="cuentas" data-pk="todas" aria-current="true">Cuentas</button></div></div></div>
  <div class="band"><div class="in"><div id="k-lista"></div></div></div>
- <div class="band soft" id="k-mueve" hidden><div class="in"><h2>Mover dinero o pagar tarjeta</h2><form id="k-mf" class="f"><div class="two"><div><label class="lb" for="k-de">De</label><select id="k-de"></select></div><div><label class="lb" for="k-a">A</label><select id="k-a"></select></div></div>
-  <div><label class="lb" for="k-mm">Cantidad</label><input id="k-mm" type="text" inputmode="decimal" autocomplete="off" placeholder="$0"></div><div class="act"><button class="pri">Mover</button></div></form></div></div>
- <div class="band soft"><div class="in"><h2 id="k-t">Agregar cuenta</h2><form id="k-form" class="f">
+ <div class="band soft" id="k-mueve" hidden><div class="in"><details class="cfs"><summary>Mover dinero o pagar tarjeta</summary><div class="cfb"><form id="k-mf" class="f"><div class="two"><div><label class="lb" for="k-de">De</label><select id="k-de"></select></div><div><label class="lb" for="k-a">A</label><select id="k-a"></select></div></div>
+  <div><label class="lb" for="k-mm">Cantidad</label><input id="k-mm" type="text" inputmode="decimal" autocomplete="off" placeholder="$0"></div><div class="act"><button class="pri">Mover</button></div></form></div></details></div></div>
+ <div class="band soft"><div class="in"><details class="cfs" id="k-d"><summary><span id="k-t">Agregar cuenta</span></summary><div class="cfb"><form id="k-form" class="f">
   <fieldset><legend>¿Qué es?</legend><div class="chips"><label><input type="radio" name="kt" id="kt-0" value="efectivo" checked><span>Efectivo</span></label><label><input type="radio" name="kt" id="kt-1" value="debito"><span>Tarjeta o banco</span></label><label><input type="radio" name="kt" id="kt-2" value="inversion"><span>Inversión</span></label><label><input type="radio" name="kt" id="kt-3" value="credito"><span>Tarjeta de crédito</span></label></div></fieldset>
   <div><label class="lb" for="k-nom">Nombre</label><input id="k-nom" type="text" maxlength="30" autocomplete="off" placeholder="Ej. Nu, Banamex, GBM"></div>
   <div><label class="lb" for="k-sal" id="k-sl">¿Cuánto tienes ahí?</label><input id="k-sal" type="text" inputmode="decimal" autocomplete="off" placeholder="$0"></div>
   <p class="em">Solo pon el nombre. Nunca escribas aquí el número de tu tarjeta ni tu NIP.</p><p class="err" id="k-err" role="alert" hidden></p>
-  <div class="act"><button class="pri" id="k-ok">Agregar cuenta</button><button type="button" id="k-no" hidden>Cancelar</button><button type="button" id="k-del" hidden>Borrar</button></div></form></div></div>
+  <div class="act"><button class="pri" id="k-ok">Agregar cuenta</button><button type="button" id="k-no" hidden>Cancelar</button><button type="button" id="k-del" hidden>Borrar</button></div></form></div></details></div></div>
 </section>
 
 <section class="v" id="v-calendario" hidden>
@@ -745,12 +756,13 @@ html:not([data-ayudas]) .ayx{display:none!important}.ayh{display:flex;align-item
  <div id="nt-l"><div class="ntb"><input id="nt-b" type="search" autocomplete="off" placeholder="Buscar" aria-label="Buscar en tus notas"><button type="button" class="pri" id="nt-n">Nueva</button></div><div class="nto" id="nt-o" hidden><button type="button" data-no="mio">Mi orden</button><button type="button" data-no="reciente">Recientes</button></div><div id="nt-ls"></div></div>
  <div id="nt-e" hidden><div class="ntb"><button type="button" id="nt-v">‹ Notas</button><span id="nt-g" role="status"></span></div><input id="nt-t" type="text" maxlength="120" autocomplete="off" placeholder="Título" aria-label="Título"><textarea id="nt-x" rows="6" maxlength="20000" placeholder="Escribe aquí" aria-label="Nota"></textarea><div id="nt-md" class="mdc"></div><div class="ntp" role="group" aria-label="Color y fondo"><div id="nt-k"></div><button type="button" id="nt-ff">Foto de fondo</button><button type="button" id="nt-fq" hidden>Quitar foto</button><input type="file" id="nt-fi" accept="image/*" hidden></div><div class="act"><button type="button" id="nt-f" aria-pressed="false">Fijar arriba</button><button type="button" id="nt-c">Copiar</button><button type="button" id="nt-d">Borrar</button></div></div></div></section>
 <section class="v tool" id="v-perfil" hidden><div class="in"><h1>Mi perfil</h1>
- <div id="pf-r" hidden><p class="pfl">Tu meta de hoy<button type="button" class="ayb" data-ay="ay-pf" aria-expanded="false" aria-controls="ay-pf" aria-label="Explicación: cómo se calcula">?</button></p><p class="ay" id="ay-pf">Tu ejercicio ya está contado: no tienes que comértelo aparte.</p><p class="big num" id="pf-m"></p><p id="pf-s"></p><div class="pfb" id="pf-b"></div><p id="pf-av" role="status" hidden></p>
-  <h2>Cómo vas</h2><div id="pf-c"></div>
-  <h2>Mi peso</h2><div id="pf-g"></div>
-  <form id="pp-f" class="f" novalidate><div class="q2"><div><label class="lb" for="pp-k">Peso (kg)</label><input id="pp-k" type="text" inputmode="decimal" maxlength="6" autocomplete="off"></div><div><label class="lb" for="pp-c">Cintura (cm), opcional</label><input id="pp-c" type="text" inputmode="decimal" maxlength="6" autocomplete="off"></div></div><p class="err" id="pp-e" role="alert" hidden></p><button class="pri">Guardar peso de hoy</button></form><div id="pf-l"></div></div>
+ <div class="tabs pst" id="ps-perfil" role="group" aria-label="Partes de esta sección"><button type="button" data-pv="perfil" data-pk="meta" aria-current="true">Meta</button><button type="button" data-pv="perfil" data-pk="como">Cómo vas</button><button type="button" data-pv="perfil" data-pk="peso">Peso</button><button type="button" data-pv="perfil" data-pk="datos">Datos</button></div>
+ <div id="pf-r" hidden><div data-p="meta"><p class="pfl">Tu meta de hoy<button type="button" class="ayb" data-ay="ay-pf" aria-expanded="false" aria-controls="ay-pf" aria-label="Explicación: cómo se calcula">?</button></p><p class="ay" id="ay-pf">Tu ejercicio ya está contado: no tienes que comértelo aparte.</p><p class="big num" id="pf-m"></p><p id="pf-s"></p><div class="pfb" id="pf-b"></div><p id="pf-av" role="status" hidden></p></div>
+  <div data-p="como" class="pn"><h2>Cómo vas</h2><div id="pf-c"></div></div>
+  <div data-p="peso" class="pn"><h2>Mi peso</h2><div id="pf-g"></div>
+  <form id="pp-f" class="f" novalidate><div class="q2"><div><label class="lb" for="pp-k">Peso (kg)</label><input id="pp-k" type="text" inputmode="decimal" maxlength="6" autocomplete="off"></div><div><label class="lb" for="pp-c">Cintura (cm), opcional</label><input id="pp-c" type="text" inputmode="decimal" maxlength="6" autocomplete="off"></div></div><p class="err" id="pp-e" role="alert" hidden></p><button class="pri">Guardar peso de hoy</button></form><div id="pf-l"></div></div></div>
  <p id="pf-i">Con estos datos calculo cuántas calorías te convienen al día. Se queda en tu app y en tu respaldo privado.</p>
- <details class="cfs" id="pf-d"><summary>Mis datos</summary><form id="pf-f" class="f" novalidate>
+ <details class="cfs pn" id="pf-d" data-p="datos" open><summary>Mis datos</summary><form id="pf-f" class="f" novalidate>
   <div class="q2"><div><label class="lb" for="pf-a">Altura (cm)</label><input id="pf-a" type="text" inputmode="decimal" maxlength="5" autocomplete="off" placeholder="170"></div><div id="pf-kw"><label class="lb" for="pf-k">Peso (kg)</label><input id="pf-k" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="70"></div></div>
   <div><label class="lb" for="pf-n">Fecha de nacimiento</label><input id="pf-n" type="date"></div>
   <fieldset><legend>Sexo (la fórmula lo necesita)</legend><div class="chips"><label><input type="radio" name="pfx" id="pfx-1" value="h"><span>Hombre</span></label><label><input type="radio" name="pfx" id="pfx-2" value="m"><span>Mujer</span></label></div></fieldset>
@@ -862,7 +874,7 @@ html:not([data-ayudas]) .ayx{display:none!important}.ayh{display:flex;align-item
 <section class="v" id="v-dinero" hidden>
 
 <header class="band top"><div class="in">
- <div class="tabs" style="margin-bottom:20px"><button type="button" aria-current="true">Esta semana</button><button type="button" data-ir="cuentas">Mis cuentas</button></div><div class="row"><h1>Te queda esta semana</h1><button id="verplan" type="button" hidden>Cambiar monto</button></div>
+ <div class="row"><h1>Te queda esta semana</h1><button id="verplan" type="button" hidden>Cambiar monto</button></div>
  <p class="big" id="queda">$0</p>
  <p id="dia">Cargando tus datos…</p>
  <div class="meter" aria-hidden="true"><i id="barra"></i></div>
@@ -874,10 +886,11 @@ html:not([data-ayudas]) .ayx{display:none!important}.ayh{display:flex;align-item
   <p class="ay" id="ay-pl">La semana va de lunes a domingo. Si no recibes una cantidad fija, pon 0 y solo anota lo que te den.</p>
  </form>
 </div></header>
+ <div class="band psb"><div class="in"><div class="tabs pst" id="ps-dinero" role="group" aria-label="Partes de esta sección"><button type="button" data-pv="dinero" data-pk="anota" aria-current="true">Anotar</button><button type="button" data-pv="dinero" data-pk="movs">Movimientos</button><button type="button" data-pv="dinero" data-pk="graf">Resumen</button><button type="button" data-ir="cuentas" data-ip="todas">Cuentas</button></div></div></div>
 
 
 
-<section class="band"><div class="in">
+<section class="band" data-p="anota"><div class="in">
  <h2 id="ft">Anotar movimiento</h2>
  <form id="mov">
   <div class="seg" role="radiogroup" aria-label="Tipo">
@@ -901,12 +914,14 @@ html:not([data-ayudas]) .ayx{display:none!important}.ayh{display:flex;align-item
 </div></section>
 
 
-<section class="band soft"><div class="in cols">
+<section class="band soft pn" data-p="graf"><div class="in cols">
  <div><h2>Gasto por día</h2><div class="days" id="days"></div></div>
  <div><h2>En qué se va</h2><div id="porcat"></div></div>
 </div></section>
-<section class="band"><div class="in cols">
+<section class="band pn" data-p="movs"><div class="in">
  <div><h2>Movimientos</h2><div id="lista"></div><button type="button" id="mas" hidden style="margin-top:12px">Ver más</button></div>
+</div></section>
+<section class="band pn" data-p="graf"><div class="in">
  <div><h2>Semanas anteriores</h2><div id="hist"></div></div>
 </div></section>
 </section>
@@ -979,7 +994,7 @@ function pinta(){
 }
 function toast(t,u){$('tt').textContent=t;deshace=u||null;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,6000)}
 function error(t){$('err').textContent=t;$('err').hidden=!t}
-function limpia(){edit=null;$('mov').reset();ctaPon(lee('rumbo-cta',''));tipo();error('');$('ft').textContent='Anotar movimiento';$('guardar').textContent='Guardar';$('cancelar').hidden=$('borrar').hidden=true}
+function limpia(){edit=null;regresa('dinero');$('mov').reset();ctaPon(lee('rumbo-cta',''));tipo();error('');$('ft').textContent='Anotar movimiento';$('guardar').textContent='Guardar';$('cancelar').hidden=$('borrar').hidden=true}
 function modoEdit(id){edit=id;$('ft').textContent='Editar movimiento';$('guardar').textContent='Guardar cambios';$('cancelar').hidden=$('borrar').hidden=false}
 document.querySelectorAll('[name=tipo]').forEach(e=>e.addEventListener('change',tipo));
 $('verplan').onclick=()=>{planAbierto=!planAbierto;$('semanal').value=presup(lunes(hoy()))||'';pinta()};
@@ -1000,7 +1015,7 @@ $('mov').addEventListener('submit',async e=>{e.preventDefault();const n=num($('m
  catch{error('No se guardó. Revisa que tu dispositivo tenga espacio e intenta otra vez.')}
  $('guardar').disabled=false});
 $('lista').addEventListener('click',e=>{const b=e.target.closest('[data-id]'),m=b&&movs.find(x=>x.id===b.dataset.id);if(!m)return;
- limpia();pon('tipo',m.tipo);if(m.cat)pon('cat',m.cat);if(m.semanas)pon('sem',m.semanas);$('monto').value=m.monto;$('nota').value=m.nota||'';$('fecha').value=m.dia;ctaPon(m.cuenta||'');tipo();modoEdit(m.id);$('ft').scrollIntoView({block:'start'})});
+ limpia();pon('tipo',m.tipo);if(m.cat)pon('cat',m.cat);if(m.semanas)pon('sem',m.semanas);$('monto').value=m.monto;$('nota').value=m.nota||'';$('fecha').value=m.dia;ctaPon(m.cuenta||'');tipo();modoEdit(m.id);muestra('ft')});
 $('borrar').onclick=async()=>{const m=movs.find(x=>x.id===edit);if(!m)return limpia();
  try{await db.doc('movimientos/'+m.id).delete();limpia();const{id,...o}=m;toast('Borrado.',async()=>{await db.doc('movimientos/'+id).set(o);toast('Recuperado.')})}catch{error('No se pudo borrar. Intenta otra vez.')}};
 $('undo').onclick=async()=>{const f=deshace;deshace=null;$('toast').hidden=true;try{await f?.()}catch{toast('No se pudo recuperar.')}};
@@ -1031,7 +1046,14 @@ const TODO=['movimientos','config','habitos','rutinas','sesiones','comidas','enf
 let vista='hoy';
 // Cambia el HTML solo si es distinto y devuelve el foco
 function html(id,s){const e=$(id);if(e._s===s)return;const f=e.contains(document.activeElement)&&document.activeElement.id;e.innerHTML=e._s=s;if(f)$(f)?.focus()}
-function ver(v){if(!V.includes(v))v='hoy';if(v==='juego'&&!jQ){v='juegos';history.replaceState(null,'','#juegos')}if(v==='leer'&&!lbQ){v='biblioteca';history.replaceState(null,'','#biblioteca')}const an=vista;if(v!==vista)scrollTo(0,0);vista=v;V.forEach(x=>$('v-'+x).hidden=x!==v);
+// Pestañas dentro de cada sección: solo se ve una parte a la vez. Al editar se cambia sola y luego regresa
+const pvAn={};let pvSig=null;
+const pvHay=v=>document.querySelector(`#ps-${v} [data-pk][aria-current]`)?.dataset.pk;
+function pv(v,k){const t=$('ps-'+v);if(!t)return;if(!t.querySelector(`[data-pk="${k}"]`))k=t.querySelector('[data-pk]').dataset.pk;t.querySelectorAll('[data-pk]').forEach(b=>b.dataset.pk===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));$('v-'+v).querySelectorAll('[data-p]').forEach(e=>e.classList.toggle('pn',e.dataset.p!==k));$('v-'+v).dataset.k=k}
+function muestra(id){const e=$(id),v=e.closest('.v').id.slice(2),k=e.closest('[data-p]')?.dataset.p,h=pvHay(v);if(k&&k!==h){pvAn[v]=h;pv(v,k)}e.scrollIntoView({block:'start'})}
+function regresa(v){const k=pvAn[v];delete pvAn[v];if(k){pv(v,k);if(vista===v)$('ps-'+v).scrollIntoView({block:'nearest'})}}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-pv],[data-ip]');if(!b)return;if(b.dataset.ip){pvSig=b.dataset.ip;return}const v=b.dataset.pv,y=$('ps-'+v).getBoundingClientRect().top;delete pvAn[v];pv(v,b.dataset.pk);if(y<0)$('ps-'+v).scrollIntoView();if(v==='comida'&&b.dataset.pk==='graf'&&carg.comidas)gPinta()},true);
+function ver(v){if(!V.includes(v))v='hoy';if(v==='juego'&&!jQ){v='juegos';history.replaceState(null,'','#juegos')}if(v==='leer'&&!lbQ){v='biblioteca';history.replaceState(null,'','#biblioteca')}const an=vista;if(v!==vista){scrollTo(0,0);if($('ps-'+v)&&!pvAn[v])pv(v,v==='perfil'&&!$('pf-r').hidden?pvSig||'meta':v==='perfil'?'datos':pvSig)}pvSig=null;vista=v;V.forEach(x=>$('v-'+x).hidden=x!==v);
  if(v==='analisis'&&TODO.every(c=>carg[c])){if(new Set(D.diario.map(x=>x.dia)).size>=8){graba('rumbo-analisis',Date.now());$('h-ana').hidden=true}pintaAna()}
  if(v==='calendario'&&carg.eventos){qBaja=true;pintaCal()}
  nivelVe(v==='nivel');letreroVe(v==='letrero');brujulaVe(v==='brujula');if(v!=='notas')oCierra();if(v!==an&&(v==='juego'||an==='juego'))juegoVe(v==='juego');if(v==='juegos')setTimeout(pintaJue,an==='juego'?120:0);if(v!==an)mdAu.pause();if(v!==an&&(v==='leer'||an==='leer'))leerVe(v==='leer');if(an==='biblioteca')lbMu=false;if(v==='biblioteca')setTimeout(lbVe,an==='leer'?150:0);if(v!==an){dCierra();if(v==='diario')lvPinta()}if(v!==an)animVe(v);descubreVe(v==='descubre');if(v==='perfil'&&v!==an)setTimeout(pfPinta);if(v==='comida'&&v!==an)setTimeout(()=>carg.comidas&&gPinta());if(v!==an&&(v==='ruleta'||an==='ruleta'))setTimeout(()=>ruVe(v==='ruleta'))
@@ -1069,15 +1091,15 @@ function pintaHab(){const H=hoy(),hs=D.habitos,rs=hs.map(h=>({h,r:racha(h)})),to
  const t=rs.filter(x=>toca(x.h,H)||x.h.hechos?.includes(H)),k=t.filter(x=>x.h.hechos?.includes(H)).length;
  const f=dt(H).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});$('h-fecha').textContent=f[0].toUpperCase()+f.slice(1);
  $('h-num').textContent=`${k} de ${t.length}`;
- html('h-lista',t.map(({h,r})=>{const o=h.hechos?.includes(H);return`<button type="button" id="ht-${esc(h.id)}" class="hk ${o?'on':''}" data-m="${esc(h.id)}" data-d="${H}" aria-pressed="${!!o}"><i>✓</i><span>${esc(h.nombre)}</span><span class="em">${pl(r.n,'día','días')}</span></button>`}).join('')||`<p class="em">${hs.length?'Hoy no toca ninguna tarea.':'Agrega las tareas que quieras llevar.'}</p><button type="button" class="pri" data-ir="habitos" style="margin-top:12px">${hs.length?'Ver mis tareas':'Crear mi primera tarea'}</button>`)}
-function hLimpia(){hEd=null;$('hb-form').reset();$('hb-t').textContent='Nueva tarea';$('hb-ok').textContent='Agregar tarea';$('hb-no').hidden=$('hb-del').hidden=true}
+ html('h-lista',t.map(({h,r})=>{const o=h.hechos?.includes(H);return`<button type="button" id="ht-${esc(h.id)}" class="hk ${o?'on':''}" data-m="${esc(h.id)}" data-d="${H}" aria-pressed="${!!o}"><i>✓</i><span>${esc(h.nombre)}</span><span class="em">${pl(r.n,'día','días')}</span></button>`}).join('')||`<p class="em">${hs.length?'Hoy no toca ninguna tarea.':'Agrega las tareas que quieras llevar.'}</p><button type="button" class="pri" data-ir="habitos" data-ip="${hs.length?'lista':'nueva'}" style="margin-top:12px">${hs.length?'Ver mis tareas':'Crear mi primera tarea'}</button>`)}
+function hLimpia(){hEd=null;regresa('habitos');$('hb-form').reset();$('hb-t').textContent='Nueva tarea';$('hb-ok').textContent='Agregar tarea';$('hb-no').hidden=$('hb-del').hidden=true}
 function hModo(id){hEd=id;$('hb-t').textContent='Editar tarea';$('hb-ok').textContent='Guardar cambios';$('hb-no').hidden=$('hb-del').hidden=false}
-$('hb-lista').addEventListener('click',e=>{const h=D.habitos.find(x=>x.id===e.target.closest('[data-he]')?.dataset.he);if(!h)return;$('hb-nom').value=h.nombre;DL.forEach((_,i)=>$('hd-'+i).checked=h.dias.includes(i));hModo(h.id);$('hb-t').scrollIntoView()});
+$('hb-lista').addEventListener('click',e=>{const h=D.habitos.find(x=>x.id===e.target.closest('[data-he]')?.dataset.he);if(!h)return;$('hb-nom').value=h.nombre;DL.forEach((_,i)=>$('hd-'+i).checked=h.dias.includes(i));hModo(h.id);muestra('hb-t')});
 $('hb-no').onclick=hLimpia;
 $('hb-del').onclick=async()=>{const h=D.habitos.find(x=>x.id===hEd);if(!h)return hLimpia();try{await quita('habitos',h);hLimpia()}catch{toast('No se pudo borrar.')}};
 $('hb-form').addEventListener('submit',async e=>{e.preventDefault();if(!listo('habitos'))return;const nombre=$('hb-nom').value.trim(),dias=DL.map((_,i)=>i).filter(i=>$('hd-'+i).checked);
  if(!nombre)return toast('Escribe el nombre de la tarea.');if(!dias.length)return toast('Elige al menos un día.');
- $('hb-ok').disabled=true;try{if(hEd)await col('habitos').doc(hEd).update({nombre,dias});else await col('habitos').doc().set({nombre,dias,hechos:[],ts:Date.now()});hLimpia();toast('Tarea guardada.')}catch{toast('No se guardó. Intenta otra vez.')}$('hb-ok').disabled=false});
+ $('hb-ok').disabled=true;try{if(hEd)await col('habitos').doc(hEd).update({nombre,dias});else await col('habitos').doc().set({nombre,dias,hechos:[],ts:Date.now()});const nv=!hEd;hLimpia();if(nv)pv('habitos','lista');toast('Tarea guardada.')}catch{toast('No se guardó. Intenta otra vez.')}$('hb-ok').disabled=false});
 
 // ---- Ejercicio
 const NE=()=>({n:'',s:'3',r:'12',p:''});let rEd=null,rEj=[NE()],ent=lee('rumbo-entreno',null),fin=0;
@@ -1100,7 +1122,7 @@ $('r-lista').addEventListener('click',e=>{const b=e.target.closest('[data-r]'),r
  const u=D.sesiones.find(s=>s.rid===r.id); // repite lo de la última vez
  ent={rid:r.id,nombre:r.nombre,ini:Date.now(),ej:r.ejercicios.map(x=>{const a=u?.ej.find(y=>y.n===x.n);return{n:x.n,sets:Array.from({length:x.s},(_,i)=>{const z=a?.sets[i]||a?.sets.at(-1);return{r:z?.r??x.r,p:String(z?z.p??'':x.p??''),ok:false}})}})};
  fin=0;graba('rumbo-entreno',ent);pintaEnt();$('e-act').scrollIntoView()});
-function pintaEnt(){$('e-act').hidden=!ent;if(!ent)return;$('e-nom').textContent=ent.nombre;
+function pintaEnt(){$('e-act').hidden=!ent;$('v-ejercicio').classList.toggle('ent',!!ent);if(!ent)return;$('e-nom').textContent=ent.nombre;
  html('e-sets',ent.ej.map((x,i)=>`<h3>${esc(x.n)}</h3>`+x.sets.map((s,j)=>`<div class="st"><span>Serie ${j+1}</span><input type="text" id="wr-${i}-${j}" data-i="${i}" data-j="${j}" data-k="r" maxlength="8" value="${esc(s.r)}" placeholder="reps" aria-label="Repeticiones, ${esc(x.n)}, serie ${j+1}"><input type="text" inputmode="decimal" id="wp-${i}-${j}" data-i="${i}" data-j="${j}" data-k="p" maxlength="6" value="${esc(s.p)}" placeholder="lb" aria-label="Peso en libras, ${esc(x.n)}, serie ${j+1}"><button type="button" id="wo-${i}-${j}" data-i="${i}" data-j="${j}" class="${s.ok?'on':''}" aria-pressed="${s.ok}" aria-label="Serie ${j+1} hecha">✓</button></div>`).join('')).join(''))}
 $('e-sets').addEventListener('input',e=>{const d=e.target.dataset;if(!d.k)return;ent.ej[d.i].sets[d.j][d.k]=e.target.value;graba('rumbo-entreno',ent)});
 $('e-sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=ent.ej[b.dataset.i].sets[b.dataset.j];s.ok=!s.ok;fin=s.ok?Date.now()+val('desc')*1000:0;graba('rumbo-entreno',ent);pintaEnt();tic()});
@@ -1236,7 +1258,7 @@ function dPon(o){$('d-texto').value=o.t||'';document.querySelectorAll('[name=ani
 function dModo(id){dEd=id;$('d-cual').hidden=!!id;$('dd-0').checked=true;dQue(id);$('d-ok').textContent=id?'Guardar cambios':'Guardar en mi diario';$('d-no').hidden=$('d-del').hidden=!id}
 function dQue(id){$('d-t').textContent=id?'Editar lo que escribiste':$('dd-1').checked?'¿Qué hiciste ayer?':'¿Qué hiciste hoy?'}
 document.querySelectorAll('[name=ddia]').forEach(r=>r.addEventListener('change',()=>dQue(dEd)));
-function dLimpia(){$('d-otra').value='';dPon({});$('d-err').hidden=true;graba('rumbo-diario-b',null)}
+function dLimpia(){regresa('diario');$('d-otra').value='';dPon({});$('d-err').hidden=true;graba('rumbo-diario-b',null)}
 {const b=lee('rumbo-diario-b',null);if(b)dPon(b)}
 $('d-form').addEventListener('input',dBorr);$('d-no').onclick=dLimpia;
 const dReloj=()=>{const n=new Date(),f=n.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});$('d-reloj').textContent=`${f[0].toUpperCase()+f.slice(1)}, ${hora(n)}`};dReloj();setInterval(dReloj,10000);
@@ -1246,7 +1268,7 @@ $('d-form').addEventListener('submit',async e=>{e.preventDefault();if(!listo('di
 $('d-del').onclick=async()=>{const x=D.diario.find(o=>o.id===dEd);if(!x)return dLimpia();try{await quita('diario',x);dLimpia()}catch{toast('No se pudo borrar.')}};
 $('d-mas').onclick=()=>{dTope+=30;pintaDia()};
 dAct();
-$('d-lista').addEventListener('click',e=>{const x=D.diario.find(o=>o.id===e.target.closest('[data-di]')?.dataset.di);if(!x)return;if(!dEd&&($('d-texto').value.trim()||dMd.l.length||dMd.ocupado))return toast('Primero guarda lo que estás escribiendo.');dPon({t:x.texto,a:x.animo,s:x.sent,x:x.ctx,f:x.fotos,e:x.id});dBorr();$('d-t').scrollIntoView()});
+$('d-lista').addEventListener('click',e=>{const x=D.diario.find(o=>o.id===e.target.closest('[data-di]')?.dataset.di);if(!x)return;if(!dEd&&($('d-texto').value.trim()||dMd.l.length||dMd.ocupado))return toast('Primero guarda lo que estás escribiendo.');dPon({t:x.texto,a:x.animo,s:x.sent,x:x.ctx,f:x.fotos,e:x.id});dBorr();muestra('d-t')});
 const prom=l=>l.reduce((a,b)=>a+b,0)/l.length,r1=n=>n.toLocaleString('es-MX',{minimumFractionDigits:1,maximumFractionDigits:1});
 function pintaDia(){dAct();{const u=D.diario[0];graba('rumbo-ult-animo',u?{a:u.animo,t:u.ts}:null);window.fraseHoy?.()}const H=hoy(),h=D.diario.filter(x=>x.dia===H);$('h-dia').textContent=h.length?ANIMO[Math.round(prom(h.map(x=>x.animo)))-1]:'Sin escribir';
  html('d-days',[6,5,4,3,2,1,0].map(i=>{const d=add(H,-i),l=D.diario.filter(x=>x.dia===d).map(x=>x.animo),m=l.length?prom(l):0;return`<div class="${d===H?'h':''}"><div class="c"><span>${m?r1(m):''}</span><i style="height:${m/5*80}px"></i></div><b>${DL[dsem(d)]}</b></div>`}).join(''));
@@ -1338,7 +1360,7 @@ function pintaEnf(){const H=hoy(),su=d=>D.enfoques.filter(x=>x.dia===d).reduce((
 let perf=null;const PF=window.CompendiumPerfil||null,pfR=()=>PF&&perf?PF.calcula(perf,D.comidas,D.sesiones,hoy()):null,pfNum=i=>num($(i).value.trim().replace(',','.')),pfV=n=>document.querySelector(`[name=${n}]:checked`)?.value||'',pfErr=(i,t)=>{$(i).textContent=t;$(i).hidden=!t};
 const pfGuarda=o=>db.doc('config/perfil').set({...o,planes:[]}); // «planes» va vacío para que las copias viejas también lo acepten
 let pfSucio=false;
-function pfPinta(){if(!PF)return;const r=pfR(),n=x=>Math.round(x).toLocaleString('es-MX');$('pf-r').hidden=!r;$('pf-i').hidden=!!r;$('pf-kw').hidden=!!(perf&&PF.pesos(perf).length);if(!r)$('pf-d').open=true;
+function pfPinta(){if(!PF)return;const r=pfR(),n=x=>Math.round(x).toLocaleString('es-MX');$('pf-r').hidden=$('ps-perfil').hidden=!r;if(!r)pv('perfil','datos');else if(!pfPinta.ya)pv('perfil','meta');pfPinta.ya=!!r;$('pf-i').hidden=!!r;$('pf-kw').hidden=!!(perf&&PF.pesos(perf).length);if(!r)$('pf-d').open=true;
  if(perf&&!pfSucio){$('pf-a').value=perf.alto||'';$('pf-n').value=perf.nac||'';[['pfx','sexo'],['pfa','act'],['pfo','obj'],['pfr','rit']].forEach(([a,b])=>pon(a,perf[b]))}$('pf-rw').hidden=pfV('pfo')!=='bajar';if(!r)return;
  $('pf-m').textContent=`${r.meta.toLocaleString('es-MX')} kcal`;$('pf-s').textContent=(r.obj==='bajar'?'Para bajar grasa poco a poco.':r.obj==='subir'?'Para subir músculo sin tanta grasa.':'Para mantener tu peso.')+` Busca entre ${r.prote[0]} y ${r.prote[1]} g de proteína.`;
  const aj=r.gasto-r.formula,fi=[['Tu cuerpo en reposo',r.reposo],['Tu día normal',r.diario],['Tu ejercicio, en promedio',r.ejer],...(Math.abs(aj)>=10?[['Ajuste según tu peso real',aj]]:[]),...(Math.abs(r.dif)>=5?[[r.dif<0?'Para bajar grasa':'Para subir músculo',r.dif]]:[])];
@@ -1350,7 +1372,7 @@ $('pf-f').addEventListener('input',()=>{pfSucio=true;$('pf-rw').hidden=pfV('pfo'
 const pfKg=v=>v>=30&&v<=300,pfCi=(i,e)=>{const t=$(i).value.trim();if(!t)return null;const v=pfNum(i);if(!(v>=40&&v<=200)){pfErr(e,'Revisa tu cintura: va en centímetros.');return NaN}return v};
 $('pf-f').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;let a=pfNum('pf-a');if(a<3)a=Math.round(a*100);const nac=$('pf-n').value,w=PF.pesos(perf),k=pfNum('pf-k'),ed=nac?PF.edad(nac,hoy()):0;
  if(!(a>=100&&a<=230))return pfErr('pf-e','Revisa tu altura. Por ejemplo: 170.');if(!w.length&&!pfKg(k))return pfErr('pf-e','Revisa tu peso en kilos. Por ejemplo: 70.');if(!(ed>=10&&ed<=100))return pfErr('pf-e','Revisa tu fecha de nacimiento.');if(!pfV('pfx')||!pfV('pfa')||!pfV('pfo'))return pfErr('pf-e','Te falta escoger una opción.');pfErr('pf-e','');
- try{await pfGuarda({alto:a,nac,sexo:pfV('pfx'),act:pfV('pfa'),obj:pfV('pfo'),rit:pfV('pfr')||'normal',pesos:w.length?w:[{d:hoy(),kg:k}]});pfSucio=false;$('pf-d').open=false;pfPinta();scrollTo(0,0);toast('Listo, ya tienes tu meta.')}catch{pfErr('pf-e','No se guardó. Intenta otra vez.')}});
+ try{await pfGuarda({alto:a,nac,sexo:pfV('pfx'),act:pfV('pfa'),obj:pfV('pfo'),rit:pfV('pfr')||'normal',pesos:w.length?w:[{d:hoy(),kg:k}]});pfSucio=false;pfPinta();pv('perfil','meta');scrollTo(0,0);toast('Listo, ya tienes tu meta.')}catch{pfErr('pf-e','No se guardó. Intenta otra vez.')}});
 $('pp-f').addEventListener('submit',async e=>{e.preventDefault();const k=pfNum('pp-k'),c=pfCi('pp-c','pp-e');if(Number.isNaN(c))return;if(!pfKg(k))return pfErr('pp-e','Revisa tu peso en kilos. Por ejemplo: 84.5.');pfErr('pp-e','');const ant=perf;
  try{await pfGuarda({...perf,pesos:[...PF.pesos(perf).filter(x=>x.d!==hoy()),{d:hoy(),kg:k,...(c?{ci:c}:{})}].slice(-400)});$('pp-k').value=$('pp-c').value='';toast('Peso guardado.',async()=>{await pfGuarda(ant);toast('Quitado.')})}catch{pfErr('pp-e','No se guardó. Intenta otra vez.')}});
 $('pf-l').addEventListener('click',async e=>{const d=e.target.closest('[data-pq]')?.dataset.pq;if(!d)return;const ant=perf;try{await pfGuarda({...perf,pesos:PF.pesos(perf).filter(x=>x.d!==d)});toast('Peso borrado.',async()=>pfGuarda(ant))}catch{toast('No se pudo borrar.')}});
@@ -1400,8 +1422,8 @@ $('c-chips').addEventListener('click',e=>{const a=D.alimentos.find(x=>x.id===e.t
  if(p){const t=$('c-nom').value,m=[...t.matchAll(/\s*(?:[;+]|,(?!\d)|\s(?:y|e|más)\s)\s*/gi)].at(-1);$('c-nom').value=m?t.slice(0,m.index):''}$('c-nota').textContent='';cChips()});
 function sinFoto(){if($('c-prev').src)URL.revokeObjectURL($('c-prev').src);foto=null;$('c-prev').removeAttribute('src');$('c-prev').hidden=$('c-sin').hidden=true;$('c-foto').value=''}
 const cErr=t=>{$('c-err').textContent=t;$('c-err').hidden=!t};
-function cLimpia(){ctl?.abort();cEd=null;cOri='manual';cIt=[];cItems();sinFoto();$('c-form').reset();$('c-nota').textContent='';$('c-con').hidden=$('c-man').hidden=true;cErr('');$('c-t').textContent='Anotar comida';$('c-ok').textContent='Guardar';$('c-no').hidden=$('c-del').hidden=$('c-otra').hidden=true;if(carg.comidas)cChips()}
-function cModo(id){cEd=id;$('c-t').textContent='Editar comida';$('c-ok').textContent='Guardar cambios';$('c-no').hidden=$('c-del').hidden=false;$('c-otra').hidden=!D.comidas.some(c=>c.id===id&&!c.pend)}
+function cLimpia(){ctl?.abort();regresa('comida');$('c-dt').open=false;cEd=null;cOri='manual';cIt=[];cItems();sinFoto();$('c-form').reset();$('c-nota').textContent='';$('c-con').hidden=$('c-man').hidden=true;cErr('');$('c-t').textContent='Anotar comida';$('c-ok').textContent='Guardar';$('c-no').hidden=$('c-del').hidden=$('c-otra').hidden=true;if(carg.comidas)cChips()}
+function cModo(id){cEd=id;$('c-dt').open=true;$('c-t').textContent='Editar comida';$('c-ok').textContent='Guardar cambios';$('c-no').hidden=$('c-del').hidden=false;$('c-otra').hidden=!D.comidas.some(c=>c.id===id&&!c.pend)}
 $('c-cam').onclick=()=>$('c-foto').click();$('c-sin').onclick=sinFoto;$('c-no').onclick=()=>{cLimpia();cCola()};$('c-con').onclick=()=>abreConf('cf-ia');
 $('c-foto').onchange=e=>{const f=e.target.files[0];if(!f)return;if($('c-prev').src)URL.revokeObjectURL($('c-prev').src);foto=f;$('c-prev').src=URL.createObjectURL(f);$('c-prev').hidden=$('c-sin').hidden=false;estima()};
 const IAE={sin_llave:'Primero conecta tu IA gratis. Solo se hace una vez.',llave_mala:'Google no aceptó tu llave. Conéctala otra vez en Configuración.',sin_red:'Sin internet. Guarda la comida sin calorías y las calculo cuando vuelva la conexión.',not_granted:'No diste permiso para usar la IA. Puedes escribir las calorías tú.',rate_limited:'Llegaste al límite de uso por ahora. Escribe las calorías tú o intenta más tarde.',image_rejected:'Esa foto no se pudo leer. Prueba con otra.',images_unavailable:'Aquí no se pueden usar fotos. Escribe qué comiste.',refused:'La IA no pudo analizar esto. Escribe las calorías tú.'};
@@ -1448,7 +1470,7 @@ if(LIA){const ya=()=>{cEsp=Math.min(cEsp,Date.now()+500);if(carg.comidas)pintaCo
  setTimeout(async()=>{cCola();if(!carg.comidas)return;for(const i of await LIA.foto.ids().catch(()=>[]))if(!D.comidas.some(c=>c.id===i&&c.pend==='si'))LIA.foto.quita(i)},4000)}
 // Las comidas de antes no tienen alimentos separados: si es una sola cosa se lee directo; si no, queda como conjunto
 function cDesarma(c){if(c.items)return c.items.map(({kc,...x})=>({...x}));if(c.pend)return[];const p=CC.separa(c.nombre),q=p[0];return p.length===1&&q.u!=='g'?[{n:q.n,c:q.c||1,u:q.u||(q.c?'pieza':'porción'),k:c.kcal/(q.c||1)}]:[{n:c.nombre,c:1,u:'porción',k:c.kcal,cj:true}]}
-$('c-lista').addEventListener('click',e=>{const c=D.comidas.find(x=>x.id===e.target.closest('[data-c]')?.dataset.c);if(!c)return;cLimpia();cIt=cDesarma(c);cItems();$('c-nom').value=c.pend?cTxt(c):'';$('c-dia').value=c.dia;$('c-hora').value=cHora(c);marcadas('c-tipos',c.tipos);cModo(c.id);cChips();$('c-t').scrollIntoView()});
+$('c-lista').addEventListener('click',e=>{const c=D.comidas.find(x=>x.id===e.target.closest('[data-c]')?.dataset.c);if(!c)return;cLimpia();cIt=cDesarma(c);cItems();$('c-nom').value=c.pend?cTxt(c):'';$('c-dia').value=c.dia;$('c-hora').value=cHora(c);marcadas('c-tipos',c.tipos);cModo(c.id);cChips();muestra('c-t')});
 $('c-mas').onclick=()=>{cDias+=7;pintaCom()};
 $('c-del').onclick=async()=>{const c=D.comidas.find(x=>x.id===cEd);if(!c)return cLimpia();try{await quita('comidas',c);cLimpia()}catch{cErr('No se pudo borrar.')}};
 $('c-otra').onclick=async()=>{const c=D.comidas.find(x=>x.id===cEd);if(!c)return;const{id,...o}=c,r=col('comidas').doc();try{await r.set({...o,dia:hoy(),hora:ahoraH(),ts:Date.now()});cLimpia();toast('Agregada a hoy.',async()=>{await r.delete();toast('Quitada.')})}catch{toast('No se guardó.')}};
@@ -1487,6 +1509,7 @@ $('m-cta').addEventListener('change',e=>ctaQ=e.target.value);
 const kPide=(id,v,min=0)=>{const n=num($(id).value);return isNaN(n)||n<min?NaN:n};
 function pintaCta(){const cs=D.cuentas,s=t=>cen(cs.filter(c=>c.tipo===t).reduce((a,c)=>a+saldo(c),0)),deb=s('credito'),tot=cen(s('efectivo')+s('debito')+s('inversion'));
  $('k-tot').textContent=fmt(tot);$('h-tot').textContent=cs.length?fmt(tot):'Agregar';$('k-sub').textContent=!cs.length?'Agrega tu primera cuenta aquí abajo.':deb>0?`Debes ${fmt(deb)}. Ya pagando eso, te ${tot>=deb?`quedarían ${fmt(cen(tot-deb))}`:`faltarían ${fmt(cen(deb-tot))}`}.`:'Sin deudas registradas.';
+ if(!pfPinta.k){pfPinta.k=1;$('k-d').open=!cs.length}
  html('k-lista',KT.map(([t,n])=>{const l=cs.filter(c=>c.tipo===t);return l.length?`<div class="kg ${t==='credito'?'de':''}"><h2>${n}<b>${fmt(s(t))}</b></h2>${l.map(c=>`<button type="button" class="li" id="kc-${esc(c.id)}" data-k="${esc(c.id)}"><span>${esc(c.nombre)}<small>Toca para actualizar</small></span><span class="num">${fmt(saldo(c))}</span></button>`).join('')}</div>`:''}).join('')||'<p class="em">Por ejemplo: Efectivo, Nu, Banamex, GBM y tu tarjeta de crédito.</p>');
  const op=cs.map(c=>`<option value="${esc(c.id)}">${esc(c.nombre)}${c.tipo==='credito'?' (crédito)':''}</option>`).join('');['k-de','k-a'].forEach((i,k)=>{const e=$(i),v=e.value;if(e._s!==op){e.innerHTML=e._s=op;if(cs.some(c=>c.id===v))e.value=v;else if(k&&cs[1])e.value=cs[1].id}});
  $('k-mueve').hidden=cs.length<2;$('m-cf').hidden=!cs.length;
@@ -1497,8 +1520,8 @@ const kFija=(c,n)=>{const{id,...o}=c;return col('cuentas').doc(id).set({...o,sal
 const kTipo=()=>$('k-sl').textContent=val('kt')==='credito'?'¿Cuánto debes?':'¿Cuánto tienes ahí?';
 document.querySelectorAll('[name=kt]').forEach(r=>r.addEventListener('change',kTipo));
 const kErr=t=>{$('k-err').textContent=t;$('k-err').hidden=!t};
-function kModo(id){kEd=id;$('k-t').textContent=id?'Actualizar cuenta':'Agregar cuenta';$('k-ok').textContent=id?'Guardar cambios':'Agregar cuenta';$('k-no').hidden=$('k-del').hidden=!id}
-function kLimpia(){$('k-form').reset();kErr('');kTipo();kModo(null)}
+function kModo(id){kEd=id;if(id)$('k-d').open=true;$('k-t').textContent=id?'Actualizar cuenta':'Agregar cuenta';$('k-ok').textContent=id?'Guardar cambios':'Agregar cuenta';$('k-no').hidden=$('k-del').hidden=!id}
+function kLimpia(){if(D.cuentas.length)$('k-d').open=false;$('k-form').reset();kErr('');kTipo();kModo(null)}
 $('k-no').onclick=kLimpia;
 $('k-lista').addEventListener('click',e=>{const c=D.cuentas.find(x=>x.id===e.target.closest('[data-k]')?.dataset.k);if(!c)return;kErr('');$('k-nom').value=c.nombre;$('k-sal').value=saldo(c);pon('kt',c.tipo);kTipo();kModo(c.id);$('k-t').scrollIntoView()});
 $('k-form').addEventListener('submit',async e=>{e.preventDefault();if(!listo('cuentas')||!listo('movimientos'))return;const t=$('k-sal').value.trim(),neg=t.startsWith('-'),n=t?num(neg?t.slice(1):t)*(neg?-1:1):0,nombre=$('k-nom').value.trim()||(val('kt')==='efectivo'?'Efectivo':'');
@@ -2183,7 +2206,7 @@ function pintaRacha(){const H=hoy(),ay=add(H,-1),va=rDoc(H).activa,k=RUB.filter(
  $('rc-s').textContent=va?`Encendida por hoy. Tu mejor racha: ${rMejor()}.`:k===RUB.length?'Todo al día. Ya puedes encenderla.':`${k} de ${RUB.length} secciones al día.`;
  html('rc-l',RUB.map(([r,t,no])=>{const o=rHecho(r,H),s=rDoc(H).no.includes(r),c=rCuenta(d=>rHecho(r,d)&&(r!=='habitos'||!!D.habitos.length));return`<div class="rf"><button type="button" class="ir ${o?'on':''}" id="ri-${r}" data-ir="${r}" aria-label="${t}, ${o?'al día':'pendiente'}, racha de ${pl(c,'día','días')}"><i>✓</i><span>${t}</span><small>${pl(c,'día','días')}</small></button>${no&&!va&&(s||!o)?`<button type="button" class="no" id="rx-${r}" data-no="${r}" aria-pressed="${s}">${no}</button>`:''}</div>`}).join(''));
  $('rc-ok').hidden=va;$('rc-ok').disabled=k<RUB.length;$('rc-ok').textContent=k<RUB.length?`Te ${RUB.length-k===1?'falta 1 sección':`faltan ${RUB.length-k} secciones`}`:'Activar racha de hoy';
- $('rc-ay').hidden=rDoc(ay).activa||!rTodo(ay)}
+ $('rc-ay').hidden=rDoc(ay).activa||!rTodo(ay);document.querySelector('[data-pk=racha]').classList.toggle('avi',!va&&k===RUB.length||!$('rc-ay').hidden)}
 function rActiva(d){if(!listo('racha')||!rTodo(d))return;rGuarda(d,o=>o.activa=true).then(()=>{if(!rDoc(d).activa)return;const r=$('rc');r.classList.remove('ya');void r.offsetWidth;r.classList.add('ya');toast(`¡Racha de ${pl(rCuenta(x=>rDoc(x).activa),'día','días')}!`)})}
 $('rc-ok').onclick=()=>rActiva(hoy());$('rc-ay').onclick=()=>rActiva(add(hoy(),-1));
 $('rc-l').addEventListener('click',e=>{const b=e.target.closest('[data-no]');if(b&&listo('racha')){const r=b.dataset.no;rGuarda(hoy(),o=>o.no=o.no.includes(r)?o.no.filter(x=>x!==r):[...o.no,r])}});

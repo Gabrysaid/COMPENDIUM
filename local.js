@@ -82,7 +82,7 @@
     };
   });
   // Versión y arranque: guarda cuánto tardaron las últimas veces, solo en este teléfono
-  const VER = 84, KT = 'compendium-arranques', hist = () => { try { return JSON.parse(localStorage.getItem(KT)) || []; } catch { return []; } };
+  const VER = 85, KT = 'compendium-arranques', hist = () => { try { return JSON.parse(localStorage.getItem(KT)) || []; } catch { return []; } };
   const seg = m => (m / 1000).toLocaleString('es-MX', { maximumFractionDigits: 1 }) + ' s';
   window.COMP_LISTA = () => {
     const x = performance.getEntriesByType('navigation')[0], c = navigator.connection;

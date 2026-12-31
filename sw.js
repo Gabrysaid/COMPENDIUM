@@ -1,6 +1,6 @@
 // Compendium abre siempre desde la copia guardada en el teléfono y no espera a la red.
 // Cada versión nueva se baja completa en segundo plano (hay que subir el número de V) y local.js avisa cuando está lista.
-const V = 'compendium-v84', LECTOR = 'compendium-lector-1', LETRAS = 'compendium-letras', MIAS = [V, LECTOR, LETRAS];
+const V = 'compendium-v85', LECTOR = 'compendium-lector-1', LETRAS = 'compendium-letras', MIAS = [V, LECTOR, LETRAS];
 const BASE = ['./', 'index.html', 'app.html', 'local.js', 'nube.js', 'ia.js', 'google.js', 'descubre.js', 'perfil.js', 'comida.js', 'dibujo.js', 'ruleta.js', 'calendario-conector.txt', 'manifest.webmanifest', 'compendium-192.png', 'compendium-512.png'];
 const PDF = ['pdf/pdf.min.js', 'pdf/pdf.worker.min.js', ...['FoxitDingbats.pfb', 'FoxitFixed.pfb', 'FoxitFixedBold.pfb', 'FoxitFixedBoldItalic.pfb', 'FoxitFixedItalic.pfb', 'FoxitSerif.pfb', 'FoxitSerifBold.pfb', 'FoxitSerifBoldItalic.pfb', 'FoxitSerifItalic.pfb', 'FoxitSymbol.pfb', 'LiberationSans-Bold.ttf', 'LiberationSans-BoldItalic.ttf', 'LiberationSans-Italic.ttf', 'LiberationSans-Regular.ttf'].map(f => 'pdf/fuentes/' + f)];
 const esLetra = u => /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
