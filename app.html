@@ -638,8 +638,8 @@ html:not([data-ayudas]) .ayx{display:none!important}.ayh{display:flex;align-item
   <div class="crono"><b class="num" id="e-crono" role="timer">Descanso</b><div class="chips"><label><input type="radio" name="desc" id="d-1" value="60"><span>1 min</span></label><label><input type="radio" name="desc" id="d-2" value="120"><span>2 min</span></label><label><input type="radio" name="desc" id="d-3" value="180" checked><span>3 min</span></label></div></div>
   <div id="e-sets"></div><div class="act"><button type="button" class="pri" id="e-fin">Terminar y guardar</button><button type="button" id="e-can">Descartar</button></div></div></div>
  <div class="band"><div class="in"><h2>Mis rutinas</h2><div id="r-lista"></div></div></div>
- <div class="band soft"><div class="in"><h2>Otra actividad<button type="button" class="ayb" data-ay="ay-ej" aria-expanded="false" aria-controls="ay-ej" aria-label="Explicación: qué cuenta">?</button></h2>
-  <form id="x-form" class="f"><p class="ay" id="ay-ej">¿Corriste, jugaste o hiciste calistenia? También es ejercicio.</p>
+ <div class="band"><div class="in"><details class="cfs" id="x-d"><summary>Hice otro ejercicio<small id="x-ds"></small></summary><div class="cfb">
+  <form id="x-form" class="f">
   <div id="x-ia" hidden><label class="lb" for="x-des">Cuéntalo con tus palabras (opcional)</label><textarea id="x-des" rows="2" maxlength="400" placeholder="Ej. Ayudé en una mudanza hora y media y subí escaleras con cajas"></textarea><div class="act"><button type="button" id="x-llena">Llenar con IA</button><button type="button" id="x-con" hidden>Conectar IA</button></div><p id="x-inota" role="status"></p></div>
   <fieldset><legend>¿Qué hiciste?</legend><div class="chips" id="x-tip"></div></fieldset>
   <div id="x-otw" hidden><label class="lb" for="x-ot">¿Cuál?</label><input id="x-ot" type="text" maxlength="30" autocomplete="off" placeholder="Ej. Escalar"></div>
@@ -648,11 +648,11 @@ html:not([data-ayudas]) .ayx{display:none!important}.ayh{display:flex;align-item
   <fieldset><legend>¿Cuándo?</legend><div class="chips"><label><input type="radio" name="xdia" id="xd-0" value="0" checked><span>Hoy</span></label><label><input type="radio" name="xdia" id="xd-1" value="1"><span>Ayer</span></label></div></fieldset>
   <div><label class="lb" for="x-nota">Detalles (opcional)</label><input id="x-nota" type="text" maxlength="120" autocomplete="off" placeholder="Ej. 4 series de dominadas y lagartijas"></div>
   <p id="x-av" role="status" style="font-weight:600;margin:0"></p>
-  <button class="pri" id="x-ok">Guardar actividad</button></form></div></div>
- <div class="band soft"><div class="in"><h2 id="r-t">Nueva rutina</h2>
+  <button class="pri" id="x-ok">Guardar actividad</button></form></div></details>
+ <details class="cfs" id="r-d"><summary><span id="r-t">Nueva rutina</span></summary><div class="cfb">
   <form id="r-form" class="f"><div><label class="lb" for="r-nom">Nombre</label><input id="r-nom" type="text" maxlength="50" autocomplete="off" placeholder="Ej. Pecho y tríceps"></div>
   <div id="r-ej"></div><button type="button" id="r-mas" class="claro">Agregar ejercicio</button>
-  <div class="act"><button class="pri" id="r-ok">Guardar rutina</button><button type="button" id="r-no" hidden>Cancelar</button><button type="button" id="r-del" hidden>Borrar</button></div></form></div></div>
+  <div class="act"><button class="pri" id="r-ok">Guardar rutina</button><button type="button" id="r-no" hidden>Cancelar</button><button type="button" id="r-del" hidden>Borrar</button></div></form></div></details></div></div>
  <div class="band"><div class="in"><h2>Historial</h2><div id="s-lista"></div></div></div>
 </section>
 
@@ -1085,8 +1085,8 @@ function pintaREj(){html('r-ej',rEj.map((x,i)=>`<div class="er"><label class="n"
 $('r-ej').addEventListener('input',e=>{const d=e.target.dataset;if(d.k)rEj[d.i][d.k]=e.target.value});
 $('r-ej').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){rEj.splice(q.dataset.q,1);if(!rEj.length)rEj=[NE()];$('r-ej')._s=null;pintaREj()}});
 $('r-mas').onclick=()=>{rEj.push(NE());$('r-ej')._s=null;pintaREj();$('rn-'+(rEj.length-1)).focus()};
-function rLimpia(){rEd=null;rEj=[NE()];$('r-nom').value='';$('r-ej')._s=null;pintaREj();$('r-t').textContent='Nueva rutina';$('r-no').hidden=$('r-del').hidden=true}
-function rModo(id){rEd=id;$('r-t').textContent='Editar rutina';$('r-no').hidden=$('r-del').hidden=false}
+function rLimpia(){if(D.rutinas.length)$('r-d').open=false;rEd=null;rEj=[NE()];$('r-nom').value='';$('r-ej')._s=null;pintaREj();$('r-t').textContent='Nueva rutina';$('r-no').hidden=$('r-del').hidden=true}
+function rModo(id){rEd=id;$('r-d').open=true;$('r-t').textContent='Editar rutina';$('r-no').hidden=$('r-del').hidden=false}
 $('r-no').onclick=rLimpia;
 $('r-del').onclick=async()=>{const r=D.rutinas.find(x=>x.id===rEd);if(!r)return rLimpia();try{await quita('rutinas',r);rLimpia()}catch{toast('No se pudo borrar.')}};
 $('r-form').addEventListener('submit',async e=>{e.preventDefault();if(!listo('rutinas'))return;const nombre=$('r-nom').value.trim(),ej=rEj.filter(x=>x.n.trim());
@@ -1124,7 +1124,7 @@ $('x-form').addEventListener('input',xVe);$('x-form').addEventListener('change',
 $('x-form').addEventListener('submit',async e=>{e.preventDefault();if(!listo('sesiones'))return;let t=xTipo();if(!t)return toast('Elige qué hiciste.');if(t==='otra'){t=$('x-ot').value.trim().replace(/\s+/g,' ');if(!t)return toast('Escribe qué actividad fue.');t=t[0].toUpperCase()+t.slice(1)}
  const min=xMin(),k=$('x-km').value.trim(),km=k&&XKM.includes(t)?num(k):null;if(!(min>=1&&min<=600))return toast('Escribe los minutos, de 1 a 600.');if(km!==null&&!(km>0&&km<=500))return toast('Revisa los kilómetros.');
  const ay=val('xdia')==='1',dia=add(hoy(),ay?-1:0);$('x-ok').disabled=true;const tot=ejMin(dia)+min,si=ejCumple(dia)||tot>=EJ_MIN;
- try{await col('sesiones').doc().set({rid:'',nombre:t,dia,ts:Date.now()-(ay?864e5:0),min,ej:[],esf:val('xesf'),km,nota:$('x-nota').value.trim(),...(xMet&&xMet.n===t&&xMet.e===val('xesf')?{met:xMet.m}:{})});xMet=null;$('x-inota').textContent='';$('x-form').reset();xVe();toast(si?`${t}: ${pl(min,'minuto','minutos')}. Cuenta para tu racha.`:`Guardado. Te faltan ${EJ_MIN-tot} min para la racha.`)}catch{toast('No se guardó. Intenta otra vez.')}$('x-ok').disabled=false});
+ try{await col('sesiones').doc().set({rid:'',nombre:t,dia,ts:Date.now()-(ay?864e5:0),min,ej:[],esf:val('xesf'),km,nota:$('x-nota').value.trim(),...(xMet&&xMet.n===t&&xMet.e===val('xesf')?{met:xMet.m}:{})});xMet=null;$('x-inota').textContent='';$('x-form').reset();xVe();$('x-d').open=false;toast(si?`${t}: ${pl(min,'minuto','minutos')}. Cuenta para tu racha.`:`Guardado. Te faltan ${EJ_MIN-tot} min para la racha.`)}catch{toast('No se guardó. Intenta otra vez.')}$('x-ok').disabled=false});
 // IA opcional: convierte lo que cuentas en actividad, minutos y esfuerzo. Tú revisas y guardas
 let xMet=null,xCtl=null;
 $('x-con').onclick=()=>abreConf('cf-ia');
@@ -1139,8 +1139,9 @@ Responde solo con JSON: {"es_actividad":true,"nombre":"nombre corto en español,
  finally{if(xCtl===c)xCtl=null;$('x-llena').textContent='Llenar con IA'}};
 const xDet=s=>{const p=s.km&&s.min/s.km;return[s.km?`${s.km.toLocaleString('es-MX')} km`:'',p&&['Correr','Caminar'].includes(s.nombre)?`${Math.floor(Math.round(p*60)/60)}:${String(Math.round(p*60)%60).padStart(2,'0')} por km`:'',s.esf?`esfuerzo ${s.esf.toLowerCase()}`:'',s.nota?esc(s.nota):''].filter(Boolean).join(', ')};
 function pintaEj(){xOps();xVe();const w=lunes(hoy()),s=D.sesiones.filter(x=>x.dia>=w),H=D.sesiones.filter(x=>x.dia===hoy());
- $('e-num').textContent=pl(s.length,'sesión','sesiones');{const se=s.reduce((a,x)=>a+x.ej.reduce((b,y)=>b+y.sets.length,0),0),km=Math.round(s.reduce((a,x)=>a+(x.km||0),0)*10)/10;$('e-sub').textContent=s.length?[pl(s.reduce((a,x)=>a+x.min,0),'minuto','minutos'),se&&pl(se,'serie','series'),km&&`${km.toLocaleString('es-MX')} km`].filter(Boolean).join(', ')+'.':'Elige una rutina o anota otra actividad.'}
+ $('e-num').textContent=pl(s.length,'sesión','sesiones');{const se=s.reduce((a,x)=>a+x.ej.reduce((b,y)=>b+y.sets.length,0),0),km=Math.round(s.reduce((a,x)=>a+(x.km||0),0)*10)/10;$('e-sub').textContent=s.length?[pl(s.reduce((a,x)=>a+x.min,0),'minuto','minutos'),se&&pl(se,'serie','series'),km&&`${km.toLocaleString('es-MX')} km`].filter(Boolean).join(', ')+'.':D.rutinas.length?'Elige tu rutina para empezar.':'Crea tu primera rutina para empezar.'}
  if(carg.comidas)pintaCom();$('h-ej').textContent=H.length?H[0].nombre:ent?'En curso':'Sin registrar';
+ {const o=H.filter(x=>!x.ej.length).map(x=>x.nombre);$('x-ds').textContent=o.length?`Hoy: ${o[0].slice(0,18)}${o.length>1?` y ${o.length-1} más`:''}`:''}if(!pintaEj.ya){pintaEj.ya=1;if(!D.rutinas.length)$('r-d').open=true}
  html('r-lista',D.rutinas.map(r=>`<div class="rt"><div><b>${esc(r.nombre)}</b><small>${r.ejercicios.map(x=>`${esc(x.n)} ${x.s}×${esc(x.r)}`).join(', ')}</small></div><button type="button" id="ra-${esc(r.id)}" data-r="${esc(r.id)}" data-a="e" aria-label="Editar ${esc(r.nombre)}">Editar</button><button type="button" id="rb-${esc(r.id)}" class="pri" data-r="${esc(r.id)}" data-a="i" aria-label="Empezar ${esc(r.nombre)}">Empezar</button></div>`).join('')||'<p class="em">Crea tu primera rutina aquí abajo.</p>');
  html('s-lista',D.sesiones.slice(0,30).map(s=>`<div class="rt"><div><b>${esc(s.nombre)}</b><small>${cuando(s.dia)}, ${s.min} min${s.ej.length?'. ':xDet(s)?', ':'.'}${s.ej.length?'':xDet(s)}${s.ej.map(x=>{const p=Math.max(...x.sets.map(z=>z.p||0));return esc(x.n)+' '+pl(x.sets.length,'serie','series')+(p?` (${p} lb)`:'')}).join(', ')}</small></div><button type="button" data-s="${esc(s.id)}" aria-label="Borrar ${esc(s.nombre)} de ${cuando(s.dia)}">Borrar</button></div>`).join('')||'<p class="em">Aquí verás tus entrenamientos terminados.</p>')}
 
